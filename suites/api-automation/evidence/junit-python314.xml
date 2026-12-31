@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="OrderFlow API contract" tests="24" failures="0" errors="0" skipped="0" time="0.07">
+  <testcase classname="test_contract.TestContract" name="test_01_health" time="0.000608" />
+  <testcase classname="test_contract.TestContract" name="test_02_missing_and_invalid_auth" time="0.003255" />
+  <testcase classname="test_contract.TestContract" name="test_03_product_catalog" time="0.000319" />
+  <testcase classname="test_contract.TestContract" name="test_04_seeded_order_detail" time="0.0020510000000000003" />
+  <testcase classname="test_contract.TestContract" name="test_05_viewer_read_and_create_forbidden" time="0.0028090000000000003" />
+  <testcase classname="test_contract.TestContract" name="test_06_viewer_cancel_does_not_write" time="0.0025729999999999998" />
+  <testcase classname="test_contract.TestContract" name="test_07_tenant_list_and_search_isolation" time="0.003176" />
+  <testcase classname="test_contract.TestContract" name="test_08_tenant_detail_events_and_cancel_isolation" time="0.00337" />
+  <testcase classname="test_contract.TestContract" name="test_09_unknown_order_is_404" time="0.0016040000000000002" />
+  <testcase classname="test_contract.TestContract" name="test_10_create_and_persisted_totals" time="0.001767" />
+  <testcase classname="test_contract.TestContract" name="test_11_idempotent_replay_creates_one_event" time="0.002232" />
+  <testcase classname="test_contract.TestContract" name="test_12_changed_idempotency_payload_conflict" time="0.002908" />
+  <testcase classname="test_contract.TestContract" name="test_13_idempotency_key_is_tenant_scoped" time="0.0024100000000000002" />
+  <testcase classname="test_contract.TestContract" name="test_14_invalid_payloads_no_order" time="0.002388" />
+  <testcase classname="test_contract.TestContract" name="test_15_invalid_customer_or_missing_key" time="0.001638" />
+  <testcase classname="test_contract.TestContract" name="test_16_malformed_json" time="0.0007379999999999999" />
+  <testcase classname="test_contract.TestContract" name="test_17_quantity_boundaries" time="0.0012720000000000001" />
+  <testcase classname="test_contract.TestContract" name="test_18_invalid_query_contract" time="0.0014119999999999998" />
+  <testcase classname="test_contract.TestContract" name="test_19_search_pagination_filter" time="0.0055650000000000005" />
+  <testcase classname="test_contract.TestContract" name="test_20_cancel_requires_explicit_confirm" time="0.002202" />
+  <testcase classname="test_contract.TestContract" name="test_21_shipped_order_cannot_cancel" time="0.001905" />
+  <testcase classname="test_contract.TestContract" name="test_22_cancel_lifecycle_and_audit" time="0.004562" />
+  <testcase classname="test_contract.TestContract" name="test_23_parallel_replay_is_atomic" time="0.016953" />
+  <testcase classname="test_contract.TestContract" name="test_24_read_only_storage_reconciliation" time="0.002765" />
+</testsuite>

@@ -1,0 +1,9 @@
+node_modules/
+runs/
+playwright-report/
+test-results/
+*.sqlite*
+
+evidence/local-run/
+evidence/firefox-local/
+evidence/webkit-local/

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="Appium-Selenium" tests="4" failures="0" errors="0"><testcase name="MOB-01-tenant-login" time="2.251" /><testcase name="MOB-02-create-mobile-web" time="7.149" /><testcase name="MOB-03-confirmed-cancel" time="2.705" /><testcase name="MOB-04-viewer-role" time="2.091" /></testsuite>

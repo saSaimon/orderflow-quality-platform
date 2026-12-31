@@ -1,0 +1,13 @@
+test_auth (test_service.ServiceContract.test_auth) ... ok
+test_browser_entrypoint (test_service.ServiceContract.test_browser_entrypoint) ... ok
+test_cancellation_audit (test_service.ServiceContract.test_cancellation_audit) ... ok
+test_health (test_service.ServiceContract.test_health) ... ok
+test_parallel_idempotency (test_service.ServiceContract.test_parallel_idempotency) ... ok
+test_roles (test_service.ServiceContract.test_roles) ... ok
+test_seed_and_tenant (test_service.ServiceContract.test_seed_and_tenant) ... ok
+test_validation (test_service.ServiceContract.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.576s
+
+OK

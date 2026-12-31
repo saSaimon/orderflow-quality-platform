@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="orderflow_synthetic_api36" tests="1" failures="0" time="10.054" timestamp="2027-01-01T03:58:43">
+    <testcase id="Native Android - review and dismiss web-created order cancellation" name="Native Android - review and dismiss web-created order cancellation" classname="Native Android - review and dismiss web-created order cancellation" file="flows/dismiss-web-order.yaml" time="10.048" timestamp="2027-01-01T03:58:43" status="SUCCESS">
+      <properties>
+        <property name="tags" value="cross-surface"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

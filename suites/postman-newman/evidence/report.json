@@ -1,0 +1,773 @@
+{
+  "summary": {
+    "project": "OrderFlow Newman collection regression",
+    "timestamp_utc": "2026-12-31T21:58:39.514824+00:00",
+    "scope": "Actual local HTTP/SQLite synthetic fixture, sequential collection flow; no production claims",
+    "python": "3.14.11",
+    "node": "v26.15.0",
+    "newman": "6.2.3",
+    "expected_requests": 39,
+    "expected_assertions": 117,
+    "requests": {
+      "total": 39,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 117,
+      "pending": 0,
+      "failed": 0
+    },
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "failure_count": 0,
+    "exit_code": 0,
+    "gate": "PASS"
+  },
+  "cases": [
+    {
+      "request": "01 \u2022 Health and initialize flow",
+      "http_status": 200,
+      "elapsed_ms": 12,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Service healthy",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "02 \u2022 Missing authentication",
+      "http_status": 401,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "03 \u2022 Invalid authentication",
+      "http_status": 401,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "04 \u2022 Product catalog",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Exact catalog SKU, product and cents",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "05 \u2022 Viewer can list tenant orders",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Viewer results scoped to alpha",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "06 \u2022 Viewer write denied",
+      "http_status": 403,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "07 \u2022 Alpha seed and shipped status",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Seed order detail",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "08 \u2022 Tenant isolation: beta cannot read seed",
+      "http_status": 404,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "09 \u2022 Create real order and capture ID",
+      "http_status": 201,
+      "elapsed_ms": 3,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Create body reflects product, tenant, customer and total",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "10 \u2022 Read persisted order independently",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Read-back equals created snapshot",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "11 \u2022 Same-key replay returns original order",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Replay same ID and body",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "12 \u2022 Changed payload with same key conflicts",
+      "http_status": 409,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "13 \u2022 Search confirms one stored order",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "One matching persisted order, not a duplicate",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "14 \u2022 Creation audit reconciliation",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Exactly one create event",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "15 \u2022 Tenant isolation: detail",
+      "http_status": 404,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "16 \u2022 Tenant isolation: search",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "No foreign data",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "17 \u2022 Tenant isolation: cancellation",
+      "http_status": 404,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "18 \u2022 Tenant isolation: audit events",
+      "http_status": 404,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "19 \u2022 Viewer cannot cancel",
+      "http_status": 403,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "20 \u2022 Explicit confirmation required",
+      "http_status": 400,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "21 \u2022 Denied writes leave persisted status unchanged",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Status remains processing",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "22 \u2022 Invalid SKU",
+      "http_status": 400,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "23 \u2022 Invalid quantity (zero)",
+      "http_status": 400,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "24 \u2022 Missing idempotency header",
+      "http_status": 400,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "25 \u2022 Invalid JSON rejected",
+      "http_status": 400,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "26 \u2022 Invalid writes create no rows",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "No invalid orders persisted",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "27 \u2022 Create pagination fixture 1",
+      "http_status": 201,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Pagination record created",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "28 \u2022 Create pagination fixture 2",
+      "http_status": 201,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Pagination record created",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "29 \u2022 Create pagination fixture 3",
+      "http_status": 201,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Pagination record created",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "30 \u2022 Search and pagination page one",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "First page metadata and two results",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "31 \u2022 Search and pagination page two",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "No overlap, complete created set",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "32 \u2022 Invalid page rejected",
+      "http_status": 400,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "33 \u2022 Shipped order cannot be cancelled",
+      "http_status": 409,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "34 \u2022 Confirm cancellation",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Cancellation responds with new state",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "35 \u2022 Reconcile cancelled state in independent read",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Stored state cancelled",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "36 \u2022 Second cancellation conflicts",
+      "http_status": 409,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Structured error",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "37 \u2022 Audit reconciles one create and one cancel",
+      "http_status": 200,
+      "elapsed_ms": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Exactly two actual writes and matching tenant",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "38 \u2022 Cancelled filter includes the record",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "Exactly one cancelled match",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    {
+      "request": "39 \u2022 Processing filter excludes cancelled record",
+      "http_status": 200,
+      "elapsed_ms": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "outcome": "PASS"
+        },
+        {
+          "name": "JSON response",
+          "outcome": "PASS"
+        },
+        {
+          "name": "No processing match",
+          "outcome": "PASS"
+        }
+      ]
+    }
+  ]
+}

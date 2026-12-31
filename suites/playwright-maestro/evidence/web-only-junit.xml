@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="1.351884">
+<testsuite name="web-smoke.spec.ts" timestamp="2026-12-31T21:56:01.493Z" hostname="" tests="2" failures="0" skipped="0" time="0.816" errors="0">
+<testcase name="Web manager: create, dismiss cancellation, then confirm; independent API verifies persisted order and audit" classname="web-smoke.spec.ts" time="0.566">
+</testcase>
+<testcase name="Viewer sees own seeded order but cannot create or cancel; cross-tenant order is not in UI or API" classname="web-smoke.spec.ts" time="0.25">
+</testcase>
+</testsuite>
+</testsuites>

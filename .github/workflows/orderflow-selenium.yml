@@ -1,0 +1,61 @@
+name: Selenium Grid browser quality
+on:
+  push:
+    paths:
+      - 'app/**'
+      - 'suites/selenium-grid/**'
+      - '.github/workflows/orderflow-selenium.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'suites/selenium-grid/**'
+      - '.github/workflows/orderflow-selenium.yml'
+  workflow_dispatch:
+jobs:
+  grid:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Launch genuine Selenium standalone Grid (Linux host network)
+        run: |
+          docker run -d --name orderflow-grid --network host --shm-size=2g \
+            -e SE_NODE_MAX_SESSIONS=2 -e SE_NODE_OVERRIDE_MAX_SESSIONS=true \
+            selenium/standalone-${{ matrix.browser }}:4.40.0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4444/status | python -c 'import sys,json; assert json.load(sys.stdin)["value"]["ready"]' 2>/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs orderflow-grid
+          exit 1
+      - name: Execute parallel browser sessions against real loopback application
+        env:
+          ORDERFLOW_PYTHON: python
+          ORDERFLOW_BROWSER: ${{ matrix.browser }}
+          ORDERFLOW_GRID_URL: http://127.0.0.1:4444
+          ORDERFLOW_WORKERS: 2
+          ORDERFLOW_PORT: 8771
+          ORDERFLOW_EVIDENCE_DIR: ${{ github.workspace }}/suites/selenium-grid/runs/grid-${{ matrix.browser }}
+        run: bash suites/selenium-grid/run.sh
+      - name: Capture Grid logs
+        if: always()
+        run: docker logs orderflow-grid > selenium-grid-${{ matrix.browser }}.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selenium-grid-${{ matrix.browser }}
+          path: |
+            suites/selenium-grid/runs/
+            selenium-grid-${{ matrix.browser }}.log
+          if-no-files-found: warn
+      - name: Stop only this job's browser container
+        if: always()
+        run: docker rm -f orderflow-grid || true

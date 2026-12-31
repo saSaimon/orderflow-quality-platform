@@ -1,0 +1,30 @@
+{
+  "suite": "Playwright TypeScript + Maestro cross-surface",
+  "mode": "web-only",
+  "started_utc": "2026-12-31T21:56:00.937Z",
+  "completed_utc": "2026-12-31T21:56:02.815Z",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "test_counts": {
+    "expected": 2,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "duration_ms": 1351.884
+  },
+  "browser": "chrome",
+  "maestro_version": null,
+  "note": "Actual web/API smoke only; no mobile test executed.",
+  "test_cases": [
+    {
+      "name": "Web manager: create, dismiss cancellation, then confirm; independent API verifies persisted order and audit",
+      "status": "passed",
+      "duration_ms": 566
+    },
+    {
+      "name": "Viewer sees own seeded order but cannot create or cancel; cross-tenant order is not in UI or API",
+      "status": "passed",
+      "duration_ms": 250
+    }
+  ]
+}

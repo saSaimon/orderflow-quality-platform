@@ -1,0 +1,49 @@
+{
+  "project": "Appium native Android + Selenium web",
+  "scope": "isolated local synthetic OrderFlow HTTP/SQLite application",
+  "timestamp_utc": "2026-12-31T21:58:17.506806+00:00",
+  "base": "http://127.0.0.1:8776",
+  "device": "emulator-5580",
+  "passed": 4,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "case": "MOB-01-tenant-login",
+      "order": "ORD-A-1002",
+      "web_status": "processing",
+      "foreign_http": 404,
+      "verdict": "PASS",
+      "duration_ms": 2251
+    },
+    {
+      "case": "MOB-02-create-mobile-web",
+      "order_id": "ORD-A-8E84AB21992B",
+      "mobile_status": "processing",
+      "web_status": "processing",
+      "total_cents": 5000,
+      "cross_tenant_http": 404,
+      "verdict": "PASS",
+      "duration_ms": 7149
+    },
+    {
+      "case": "MOB-03-confirmed-cancel",
+      "order_id": "ORD-A-8E84AB21992B",
+      "dismiss_status": "processing",
+      "web_status": "cancelled",
+      "events": [
+        "created",
+        "cancelled"
+      ],
+      "verdict": "PASS",
+      "duration_ms": 2705
+    },
+    {
+      "case": "MOB-04-viewer-role",
+      "viewer_write_http": 403,
+      "order_status": "processing",
+      "verdict": "PASS",
+      "duration_ms": 2091
+    }
+  ]
+}

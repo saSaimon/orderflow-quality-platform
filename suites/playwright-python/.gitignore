@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+runs/
+*.sqlite*
+
+.pw-browsers/
+
+.tmp/
+
+evidence/local-run/
+evidence/firefox-local/
+evidence/webkit-local/

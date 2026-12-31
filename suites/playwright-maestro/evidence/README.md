@@ -1,0 +1,12 @@
+# Actual local execution evidence
+
+Execution date: 2027-01-01 local (UTC+06). Synthetic localhost OrderFlow service only.
+
+- **Web/API smoke:** 2/2 Playwright Chromium cases passed; no mobile coverage claimed.
+- **Cross-surface:** 1/1 actual Playwright TypeScript orchestration case passed. Inside this case, **both Maestro 2.14.0 native Android flows passed** on an isolated disposable Android API 36 emulator.
+- The identical web-created order is present in all three API state snapshots: processing (created), processing (after mobile dismiss), cancelled (after mobile confirm) with exactly one additional cancelled audit event. Browser screenshot confirms final reconciliation, and native screenshots show actual app UI.
+- The XML files are actual JUnit artifacts; the JSON summaries contain actual result counts, timing and state. Report timestamps differ by UTC/local timezone.
+- Native flow counts are constituent steps, not extra independent cross-surface Playwright cases.
+- GitHub Actions run status is not asserted in local evidence.
+
+All records, IDs and credentials are synthetic. No employer/client material is included. Full run reports are generated in locally ignored `.runs/` with private local filesystem detail; these selected public artifacts omit local environment paths.

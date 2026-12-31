@@ -1,0 +1,33 @@
+appId: io.orderflow.qa
+name: Native Android - review and dismiss web-created order cancellation
+tags:
+  - cross-surface
+---
+- launchApp:
+    clearState: true
+    arguments:
+      baseUrl: ${BASE_URL}
+- extendedWaitUntil:
+    visible: "alpha-manager"
+    timeout: 20000
+- tapOn: "alpha-manager"
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Signed in: alpha-manager"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "Cancel ${ORDER_ID}"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Cancel ${ORDER_ID}"
+- tapOn: "Cancel ${ORDER_ID}"
+- assertVisible: "Confirm cancellation"
+- tapOn: "Keep order"
+- scrollUntilVisible:
+    element:
+      text: "Cancel ${ORDER_ID}"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "Cancel ${ORDER_ID}"
+- takeScreenshot: native-dismissed

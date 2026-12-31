@@ -1,0 +1,50 @@
+version: 1
+scenarios:
+  - id: WALK-01-mobile-lifecycle
+    purpose: Create and cancel through native Android; reconcile web and API/audit.
+    steps:
+      - {op: sign_in, account: alpha-manager}
+      - {op: expect_text, id: status-ORD-A-1002, text: processing}
+      - {op: tap, id: product-CABLE}
+      - {op: fill, id: quantity, text: '3'}
+      - {op: fill, id: customer, text: 'Walker-${run_id}'}
+      - {op: hide_keyboard}
+      - {op: tap, id: create-order}
+      - {op: capture_created_order, var: order_id}
+      - {op: expect_text, id: 'status-${order_id}', text: processing}
+      - {op: api_order, account: alpha-manager, order_id: '${order_id}', expected: {status: processing, sku: CABLE, quantity: 3, total_cents: 2400}}
+      - {op: web_login, account: alpha-manager}
+      - {op: web_status, order_id: '${order_id}', status: processing}
+      - {op: tap, id: 'cancel-${order_id}'}
+      - {op: tap, id: dismiss-cancel}
+      - {op: api_order, account: alpha-manager, order_id: '${order_id}', expected: {status: processing}}
+      - {op: tap, id: 'cancel-${order_id}'}
+      - {op: tap, id: confirm-cancel}
+      - {op: expect_text, id: message, text: 'Cancelled ${order_id}'}
+      - {op: expect_text, id: 'status-${order_id}', text: cancelled}
+      - {op: api_order, account: alpha-manager, order_id: '${order_id}', expected: {status: cancelled}}
+      - {op: web_status, order_id: '${order_id}', status: cancelled}
+      - {op: events, account: alpha-manager, order_id: '${order_id}', expected: [created, cancelled]}
+  - id: WALK-02-tenant-role
+    purpose: Validate native and web tenant-scoped beta viewer access.
+    steps:
+      - {op: sign_in, account: beta-viewer}
+      - {op: expect_text, id: identity, text: 'Signed in: beta-viewer'}
+      - {op: expect_text, id: status-ORD-B-1001, text: processing}
+      - {op: expect_absent, id: order-ORD-A-1001}
+      - {op: expect_absent, id: create-order}
+      - {op: expect_absent, id: cancel-ORD-B-1001}
+      - {op: api_http, account: beta-viewer, path: /api/orders/ORD-A-1001, expected_status: 404}
+      - {op: api_http, account: beta-viewer, path: /api/orders/ORD-B-1001/cancel, method: POST, body: {confirmed: true}, expected_status: 403}
+      - {op: web_login, account: beta-viewer}
+      - {op: web_status, order_id: ORD-B-1001, status: processing}
+  - id: WALK-03-invalid-order
+    purpose: Invalid quantity must report API validation and create no record.
+    steps:
+      - {op: sign_in, account: alpha-manager}
+      - {op: fill, id: quantity, text: '11'}
+      - {op: fill, id: customer, text: 'Invalid-Walker-${run_id}'}
+      - {op: hide_keyboard}
+      - {op: tap, id: create-order}
+      - {op: expect_contains, id: message, text: 'Error:'}
+      - {op: api_search_empty, account: alpha-manager, search: 'Invalid-Walker-${run_id}'}

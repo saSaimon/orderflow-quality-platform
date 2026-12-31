@@ -1,0 +1,52 @@
+name: OrderFlow • k6 performance gates
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app/**'
+      - 'suites/k6-performance/**'
+      - '.github/workflows/orderflow-k6.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'suites/k6-performance/**'
+      - '.github/workflows/orderflow-k6.yml'
+permissions:
+  contents: read
+jobs:
+  local-synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: suites/k6-performance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install checksum-pinned official k6
+        run: bash install-k6.sh
+      - name: Smoke • seed contract and read-only
+        run: bash run-local.sh smoke evidence/run-ci-smoke.json
+      - name: Baseline • three concurrent VUs, read-only
+        run: bash run-local.sh baseline evidence/run-ci-baseline.json
+      - name: Peak • bounded ramp to five VUs, read-only
+        run: bash run-local.sh peak evidence/run-ci-peak.json
+      - name: Two controlled lifecycle iterations • fresh ephemeral fixture
+        env:
+          ALLOW_SYNTHETIC_WRITES: '1'
+        run: bash run-local.sh lifecycle evidence/run-ci-lifecycle.json
+      - name: Reject unsafe remote target without requests
+        run: |
+          if ./bin/k6 inspect -e BASE_URL=https://example.com orderflow.k6.js; then
+            echo "Remote target guard unexpectedly accepted external URL" >&2
+            exit 1
+          fi
+      - name: Upload execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orderflow-k6-ci-evidence
+          path: suites/k6-performance/evidence/run-ci-*.json
+          if-no-files-found: warn

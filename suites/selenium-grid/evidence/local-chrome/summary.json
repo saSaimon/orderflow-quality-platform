@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2026-12-31T21:57:44.244444+00:00",
+  "synthetic_only": true,
+  "execution": "local webdriver",
+  "browser": "chrome",
+  "elapsed_seconds": 5.49,
+  "exit_status": 0,
+  "counts": {
+    "PASSED": 7,
+    "FAILED": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "test": "tests/test_orderflow_ui.py::test_role_viewer_cannot_write",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.411,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_ui_create_reconciles_with_api_and_relogin",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.581,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_tenant_isolation_and_switch",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 1.024,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_cancel_confirmation_dismiss_then_commit",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.771,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_pagination_matches_api_order_set",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.446,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_status_and_search_filters",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.68,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_invalid_quantity_has_no_persisted_order",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.442,
+      "error": null
+    }
+  ],
+  "diagnostic_probe": false
+}

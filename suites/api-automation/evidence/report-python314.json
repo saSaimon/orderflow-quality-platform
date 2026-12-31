@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "project": "OrderFlow API contract",
+    "timestamp_utc": "2026-12-31T21:58:38.108682+00:00",
+    "python": "3.14.11",
+    "scope": "Real HTTP + one read-only storage oracle on fresh disposable SQLite; synthetic test data only",
+    "scheduled": 24,
+    "passed": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gate": "PASS"
+  },
+  "cases": [
+    {
+      "case": "test_contract.TestContract.test_01_health",
+      "outcome": "PASS",
+      "milliseconds": 0.608,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_02_missing_and_invalid_auth",
+      "outcome": "PASS",
+      "milliseconds": 3.255,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_03_product_catalog",
+      "outcome": "PASS",
+      "milliseconds": 0.319,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_04_seeded_order_detail",
+      "outcome": "PASS",
+      "milliseconds": 2.051,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_05_viewer_read_and_create_forbidden",
+      "outcome": "PASS",
+      "milliseconds": 2.809,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_06_viewer_cancel_does_not_write",
+      "outcome": "PASS",
+      "milliseconds": 2.573,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_07_tenant_list_and_search_isolation",
+      "outcome": "PASS",
+      "milliseconds": 3.176,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_08_tenant_detail_events_and_cancel_isolation",
+      "outcome": "PASS",
+      "milliseconds": 3.37,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_09_unknown_order_is_404",
+      "outcome": "PASS",
+      "milliseconds": 1.604,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_10_create_and_persisted_totals",
+      "outcome": "PASS",
+      "milliseconds": 1.767,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_11_idempotent_replay_creates_one_event",
+      "outcome": "PASS",
+      "milliseconds": 2.232,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_12_changed_idempotency_payload_conflict",
+      "outcome": "PASS",
+      "milliseconds": 2.908,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_13_idempotency_key_is_tenant_scoped",
+      "outcome": "PASS",
+      "milliseconds": 2.41,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_14_invalid_payloads_no_order",
+      "outcome": "PASS",
+      "milliseconds": 2.388,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_15_invalid_customer_or_missing_key",
+      "outcome": "PASS",
+      "milliseconds": 1.638,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_16_malformed_json",
+      "outcome": "PASS",
+      "milliseconds": 0.738,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_17_quantity_boundaries",
+      "outcome": "PASS",
+      "milliseconds": 1.272,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_18_invalid_query_contract",
+      "outcome": "PASS",
+      "milliseconds": 1.412,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_19_search_pagination_filter",
+      "outcome": "PASS",
+      "milliseconds": 5.565,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_20_cancel_requires_explicit_confirm",
+      "outcome": "PASS",
+      "milliseconds": 2.202,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_21_shipped_order_cannot_cancel",
+      "outcome": "PASS",
+      "milliseconds": 1.905,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_22_cancel_lifecycle_and_audit",
+      "outcome": "PASS",
+      "milliseconds": 4.562,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_23_parallel_replay_is_atomic",
+      "outcome": "PASS",
+      "milliseconds": 16.953,
+      "detail": ""
+    },
+    {
+      "case": "test_contract.TestContract.test_24_read_only_storage_reconciliation",
+      "outcome": "PASS",
+      "milliseconds": 2.765,
+      "detail": ""
+    }
+  ]
+}

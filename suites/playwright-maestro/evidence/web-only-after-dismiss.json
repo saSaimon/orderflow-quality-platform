@@ -1,0 +1,19 @@
+{
+  "order": {
+    "id": "ORD-A-B445E52F7403",
+    "tenant": "alpha",
+    "customer": "Web smoke fixture",
+    "sku": "LAMP",
+    "product": "Desk Lamp",
+    "quantity": 2,
+    "total_cents": 5000,
+    "status": "processing"
+  },
+  "events": [
+    {
+      "order_id": "ORD-A-B445E52F7403",
+      "event": "created",
+      "tenant": "alpha"
+    }
+  ]
+}

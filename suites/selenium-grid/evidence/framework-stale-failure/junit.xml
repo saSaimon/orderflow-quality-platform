@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="7.567" timestamp="2027-01-01T03:55:51.729762+06:00" hostname="synthetic-local"><testcase classname="tests.test_orderflow_ui" name="test_ui_create_reconciles_with_api_and_relogin" time="3.678"><failure message="selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found in the current frame&#10;  (Session info: chrome=159.0.8154.113); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception&#10;Stacktrace:&#10;0   chromedriver                        0x00000001045f3cc4 chromedriver + 3013828&#10;1   chromedriver                        0x0000000104955b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288&#10;2   chromedriver                        0x000000010495a6b0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 167660&#10;3   chromedriver                        0x000000010495c25c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 174744&#10;4   chromedriver                        0x00000001049bf920 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581980&#10;5   chromedriver                        0x000000010493aa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496&#10;6   chromedriver                        0x00000001049bf0f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888&#10;7   chromedriver                        0x000000010493aa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496&#10;8   chromedriver                        0x0000000104985738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924&#10;9   chromedriver                        0x00000001045b3c74 chromedriver + 2751604&#10;10  chromedriver                        0x00000001045c6030 chromedriver + 2826288&#10;11  chromedriver                        0x00000001045ab9f4 chromedriver + 2718196&#10;12  chromedriver                        0x00000001045c68f8 chromedriver + 2828536&#10;13  chromedriver                        0x000000010459f0cc chromedriver + 2666700&#10;14  chromedriver                        0x00000001045e2d44 chromedriver + 2944324&#10;15  chromedriver                        0x00000001045e2eb8 chromedriver + 2944696&#10;16  chromedriver                        0x00000001045f3850 chromedriver + 3012688&#10;17  libsystem_pthread.dylib             0x000000019a4a9ce0 _pthread_start + 132&#10;18  libsystem_pthread.dylib             0x000000019a4a4ccc thread_start + 4">page = &lt;pages.orderflow.OrderFlowPage object at 0x10c073620&gt;
+alpha_api = &lt;api_client.API object at 0x10c11c1a0&gt;
+
+    def test_ui_create_reconciles_with_api_and_relogin(page,alpha_api):
+        customer=unique("create")
+        page.login("alpha-manager")
+        page.submit_order("LAMP",2,customer)
+        order=alpha_api.wait_order(customer)
+        assert (order["quantity"],order["total_cents"],order["status"],order["sku"],order["tenant"])==(2,5000,"processing","LAMP","alpha")
+&gt;       page.search(customer,expected_ids=[order["id"]])
+
+tests/test_orderflow_ui.py:36:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages/orderflow.py:62: in search
+    previous=self.rows()
+             ^^^^^^^^^^^
+pages/orderflow.py:54: in rows
+    return [r for r in self.driver.find_elements(*testid("order-row")) if r.is_displayed()]
+                                                                          ^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/selenium/webdriver/remote/webelement.py:308: in is_displayed
+    return self.parent.execute_script(f"/* isDisplayed */return ({isDisplayed_js}).apply(null, arguments);", self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/selenium/webdriver/remote/webdriver.py:518: in execute_script
+    return self.execute(command, {"script": script, "args": converted_args})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.15/site-packages/selenium/webdriver/remote/webdriver.py:432: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x10c11d010&gt;
+response = {'status': 404, 'value': '{"value":{"error":"stale element reference","message":"stale element reference: stale elemen...00019a4a9ce0 _pthread_start + 132\\n18  libsystem_pthread.dylib             0x000000019a4a4ccc thread_start + 4\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -&gt; None:
+        """Check that a JSON response from the WebDriver does not have an error.
+
+        Args:
+            response: The JSON response from the WebDriver server as a dictionary
+                object.
+
+        Raises:
+            WebDriverException: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message") if isinstance(message, dict) else None
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found in the current frame
+E         (Session info: chrome=159.0.8154.113); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+E       Stacktrace:
+E       0   chromedriver                        0x00000001045f3cc4 chromedriver + 3013828
+E       1   chromedriver                        0x0000000104955b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288
+E       2   chromedriver                        0x000000010495a6b0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 167660
+E       3   chromedriver                        0x000000010495c25c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 174744
+E       4   chromedriver                        0x00000001049bf920 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581980
+E       5   chromedriver                        0x000000010493aa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496
+E       6   chromedriver                        0x00000001049bf0f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888
+E       7   chromedriver                        0x000000010493aa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496
+E       8   chromedriver                        0x0000000104985738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924
+E       9   chromedriver                        0x00000001045b3c74 chromedriver + 2751604
+E       10  chromedriver                        0x00000001045c6030 chromedriver + 2826288
+E       11  chromedriver                        0x00000001045ab9f4 chromedriver + 2718196
+E       12  chromedriver                        0x00000001045c68f8 chromedriver + 2828536
+E       13  chromedriver                        0x000000010459f0cc chromedriver + 2666700
+E       14  chromedriver                        0x00000001045e2d44 chromedriver + 2944324
+E       15  chromedriver                        0x00000001045e2eb8 chromedriver + 2944696
+E       16  chromedriver                        0x00000001045f3850 chromedriver + 3012688
+E       17  libsystem_pthread.dylib             0x000000019a4a9ce0 _pthread_start + 132
+E       18  libsystem_pthread.dylib             0x000000019a4a4ccc thread_start + 4
+
+.venv/lib/python3.15/site-packages/selenium/webdriver/remote/errorhandler.py:232: StaleElementReferenceException</failure></testcase><testcase classname="tests.test_orderflow_ui" name="test_role_viewer_cannot_write" time="3.911" /><testcase classname="tests.test_orderflow_ui" name="test_tenant_isolation_and_switch" time="1.607" /><testcase classname="tests.test_orderflow_ui" name="test_cancel_confirmation_dismiss_then_commit" time="1.516" /><testcase classname="tests.test_orderflow_ui" name="test_status_and_search_filters" time="1.053" /><testcase classname="tests.test_orderflow_ui" name="test_pagination_matches_api_order_set" time="1.170" /><testcase classname="tests.test_orderflow_ui" name="test_invalid_quantity_has_no_persisted_order" time="0.661" /></testsuite></testsuites>

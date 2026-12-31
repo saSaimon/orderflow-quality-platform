@@ -1,0 +1,25 @@
+{
+  "name": "orderflow-playwright-maestro",
+  "version": "1.0.0",
+  "description": "Independent cross-surface Playwright TypeScript + Maestro Android QA suite",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node scripts/run.mjs --cross",
+    "test:web": "node scripts/run.mjs --web-only",
+    "test:cross": "node scripts/run.mjs --cross",
+    "typecheck": "tsc --noEmit",
+    "list": "playwright test --list"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

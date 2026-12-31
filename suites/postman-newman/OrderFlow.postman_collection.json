@@ -1,0 +1,1583 @@
+{
+  "info": {
+    "name": "OrderFlow | REST lifecycle & contract regression",
+    "description": "Independent synthetic API project. Runs a real loopback HTTP/SQLite service. A GUID-scoped lifecycle chain asserts the wire contract, independent state reads and audit events. No client credentials or data. Use only the included scratch fixture.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const target = pm.environment.get(\"baseUrl\");",
+          "if (!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(target || \"\")) {",
+          "  if (pm.execution && typeof pm.execution.skipRequest === \"function\") pm.execution.skipRequest();",
+          "  throw new Error(\"OrderFlow regression is restricted to the isolated loopback fixture.\");",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 • Health and initialize flow",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/health",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const nonce = pm.variables.replaceIn(\"{{$guid}}\");",
+              "pm.environment.set(\"runId\", nonce);",
+              "pm.environment.set(\"flowCustomer\", \"Collection-\" + nonce);",
+              "pm.environment.set(\"flowKey\", \"flow-\" + nonce);",
+              "pm.environment.unset(\"flowOrderId\");",
+              "pm.environment.unset(\"firstPageIds\");",
+              "pm.environment.unset(\"paginationIds\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Service healthy\", () => pm.expect(body.status).to.eql(\"ok\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 • Missing authentication",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 401"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 • Invalid authentication",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{invalidToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 401"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 • Product catalog",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/products",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Exact catalog SKU, product and cents\", () => {",
+              "  const p = Object.fromEntries(body.items.map(x => [x.sku,[x.name,x.price_cents]]));",
+              "  pm.expect(p).to.deep.equal({LAMP:[\"Desk Lamp\",2500],MUG:[\"Travel Mug\",1500],CABLE:[\"USB Cable\",800]});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 • Viewer can list tenant orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{viewerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Viewer results scoped to alpha\", () => { pm.expect(body.items.length).to.be.above(0); body.items.forEach(x => pm.expect(x.tenant).to.eql(\"alpha\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 • Viewer write denied",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{viewerToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "viewer-{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 403",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"LAMP\", \"quantity\": 2, \"customer\": \"{{flowCustomer}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 • Alpha seed and shipped status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/ORD-A-1001",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Seed order detail\", () => { pm.expect(body.id).to.eql(\"ORD-A-1001\"); pm.expect(body.status).to.eql(\"shipped\"); pm.expect(body.tenant).to.eql(\"alpha\"); pm.expect(body.total_cents).to.eql(2500); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 • Tenant isolation: beta cannot read seed",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{betaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/ORD-A-1001",
+        "description": "Synthetic loopback fixture, expected HTTP 404"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 • Create real order and capture ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 201",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"LAMP\", \"quantity\": 2, \"customer\": \"{{flowCustomer}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Create body reflects product, tenant, customer and total\", () => {",
+              "  pm.expect(body.id).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(body.tenant).to.eql(\"alpha\");",
+              "  pm.expect(body.sku).to.eql(\"LAMP\"); pm.expect(body.product).to.eql(\"Desk Lamp\");",
+              "  pm.expect(body.customer).to.eql(pm.environment.get(\"flowCustomer\"));",
+              "  pm.expect(body.quantity).to.eql(2); pm.expect(body.total_cents).to.eql(5000);",
+              "  pm.expect(body.status).to.eql(\"processing\");",
+              "});",
+              "if (pm.response.code === 201 && typeof body.id===\"string\") {",
+              "  pm.environment.set(\"flowOrderId\", body.id);",
+              "  pm.environment.set(\"flowOrderSnapshot\", JSON.stringify(body));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 • Read persisted order independently",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Read-back equals created snapshot\", () => pm.expect(body).to.deep.equal(JSON.parse(pm.environment.get(\"flowOrderSnapshot\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 • Same-key replay returns original order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 200",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"LAMP\", \"quantity\": 2, \"customer\": \"{{flowCustomer}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Replay same ID and body\", () => pm.expect(body).to.deep.equal(JSON.parse(pm.environment.get(\"flowOrderSnapshot\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 • Changed payload with same key conflicts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 409",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"MUG\", \"quantity\": 3, \"customer\": \"{{flowCustomer}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 • Search confirms one stored order",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?search={{flowCustomer}}&status=processing&page=1&limit=5",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"One matching persisted order, not a duplicate\", () => { pm.expect(body.total).to.eql(1); pm.expect(body.items.length).to.eql(1); pm.expect(body.items[0].id).to.eql(pm.environment.get(\"flowOrderId\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 • Creation audit reconciliation",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/events",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Exactly one create event\", () => { pm.expect(body.items.length).to.eql(1); pm.expect(body.items[0]).to.include({order_id:pm.environment.get(\"flowOrderId\"),event:\"created\",tenant:\"alpha\"}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 • Tenant isolation: detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{betaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}",
+        "description": "Synthetic loopback fixture, expected HTTP 404"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 • Tenant isolation: search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{betaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?search={{flowCustomer}}",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"No foreign data\", () => { pm.expect(body.total).to.eql(0); pm.expect(body.items).to.deep.equal([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 • Tenant isolation: cancellation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{betaToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/cancel",
+        "description": "Synthetic loopback fixture, expected HTTP 404",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"confirmed\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 • Tenant isolation: audit events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{betaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/events",
+        "description": "Synthetic loopback fixture, expected HTTP 404"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 • Viewer cannot cancel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{viewerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/cancel",
+        "description": "Synthetic loopback fixture, expected HTTP 403",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"confirmed\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 • Explicit confirmation required",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/cancel",
+        "description": "Synthetic loopback fixture, expected HTTP 400",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"confirmed\":false}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 • Denied writes leave persisted status unchanged",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Status remains processing\", () => pm.expect(body.status).to.eql(\"processing\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 • Invalid SKU",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "badsku-{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 400",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"BAD\", \"quantity\": 2, \"customer\": \"Invalid-{{runId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 • Invalid quantity (zero)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "badqty-{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 400",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"LAMP\", \"quantity\": 0, \"customer\": \"Invalid-{{runId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 • Missing idempotency header",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 400",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"LAMP\", \"quantity\": 2, \"customer\": \"Invalid-{{runId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 • Invalid JSON rejected",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "badjson-{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 400",
+        "body": {
+          "mode": "raw",
+          "raw": "{malformed",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 • Invalid writes create no rows",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?search=Invalid-{{runId}}",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"No invalid orders persisted\", () => { pm.expect(body.total).to.eql(0); pm.expect(body.items).to.deep.equal([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 • Create pagination fixture 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "page-1-{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 201",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"MUG\", \"quantity\": 1, \"customer\": \"Page-{{runId}}-1\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Pagination record created\", () => { pm.expect(body.status).to.eql(\"processing\"); pm.expect(body.tenant).to.eql(\"alpha\"); });",
+              "if (pm.response.code === 201) {",
+              "  const ids = JSON.parse(pm.environment.get(\"paginationIds\") || \"[]\");",
+              "  ids.push(body.id); pm.environment.set(\"paginationIds\", JSON.stringify(ids));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 • Create pagination fixture 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "page-2-{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 201",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"MUG\", \"quantity\": 1, \"customer\": \"Page-{{runId}}-2\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Pagination record created\", () => { pm.expect(body.status).to.eql(\"processing\"); pm.expect(body.tenant).to.eql(\"alpha\"); });",
+              "if (pm.response.code === 201) {",
+              "  const ids = JSON.parse(pm.environment.get(\"paginationIds\") || \"[]\");",
+              "  ids.push(body.id); pm.environment.set(\"paginationIds\", JSON.stringify(ids));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 • Create pagination fixture 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "page-3-{{flowKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "description": "Synthetic loopback fixture, expected HTTP 201",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"MUG\", \"quantity\": 1, \"customer\": \"Page-{{runId}}-3\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Pagination record created\", () => { pm.expect(body.status).to.eql(\"processing\"); pm.expect(body.tenant).to.eql(\"alpha\"); });",
+              "if (pm.response.code === 201) {",
+              "  const ids = JSON.parse(pm.environment.get(\"paginationIds\") || \"[]\");",
+              "  ids.push(body.id); pm.environment.set(\"paginationIds\", JSON.stringify(ids));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 • Search and pagination page one",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?search=Page-{{runId}}&status=processing&page=1&limit=2",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"First page metadata and two results\", () => { pm.expect(body.page).to.eql(1); pm.expect(body.limit).to.eql(2); pm.expect(body.total).to.eql(3); pm.expect(body.items.length).to.eql(2); body.items.forEach(x => pm.expect(x.status).to.eql(\"processing\")); });",
+              "pm.environment.set(\"firstPageIds\", JSON.stringify(body.items.map(x=>x.id)));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 • Search and pagination page two",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?search=Page-{{runId}}&status=processing&page=2&limit=2",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"No overlap, complete created set\", () => { pm.expect(body.page).to.eql(2); pm.expect(body.limit).to.eql(2); pm.expect(body.total).to.eql(3); pm.expect(body.items.length).to.eql(1); const all=JSON.parse(pm.environment.get(\"firstPageIds\")).concat(body.items.map(x=>x.id)); pm.expect(new Set(all).size).to.eql(3); pm.expect(all.sort()).to.deep.equal(JSON.parse(pm.environment.get(\"paginationIds\")).sort()); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32 • Invalid page rejected",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?page=0&limit=5",
+        "description": "Synthetic loopback fixture, expected HTTP 400"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33 • Shipped order cannot be cancelled",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/ORD-A-1001/cancel",
+        "description": "Synthetic loopback fixture, expected HTTP 409",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"confirmed\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34 • Confirm cancellation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/cancel",
+        "description": "Synthetic loopback fixture, expected HTTP 200",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"confirmed\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Cancellation responds with new state\", () => { pm.expect(body.id).to.eql(pm.environment.get(\"flowOrderId\")); pm.expect(body.status).to.eql(\"cancelled\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "35 • Reconcile cancelled state in independent read",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Stored state cancelled\", () => { pm.expect(body.status).to.eql(\"cancelled\"); pm.expect(body.total_cents).to.eql(5000); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "36 • Second cancellation conflicts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/cancel",
+        "description": "Synthetic loopback fixture, expected HTTP 409",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"confirmed\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Structured error\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "37 • Audit reconciles one create and one cancel",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{flowOrderId}}/events",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Exactly two actual writes and matching tenant\", () => {",
+              "  pm.expect(body.items.length).to.eql(2);",
+              "  pm.expect(body.items.map(x=>x.event).sort()).to.deep.equal([\"cancelled\",\"created\"]);",
+              "  body.items.forEach(x=>pm.expect(x).to.include({order_id:pm.environment.get(\"flowOrderId\"),tenant:\"alpha\"}));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "38 • Cancelled filter includes the record",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?search={{flowCustomer}}&status=cancelled",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"Exactly one cancelled match\", () => { pm.expect(body.total).to.eql(1); pm.expect(body.items[0].status).to.eql(\"cancelled\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "39 • Processing filter excludes cancelled record",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{alphaToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/orders?search={{flowCustomer}}&status=processing",
+        "description": "Synthetic loopback fixture, expected HTTP 200"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const body = pm.response.json();",
+              "pm.test(\"No processing match\", () => { pm.expect(body.total).to.eql(0); pm.expect(body.items).to.deep.equal([]); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

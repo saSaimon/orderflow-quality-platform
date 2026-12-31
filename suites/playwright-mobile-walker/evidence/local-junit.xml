@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="YAML-Walker" tests="3" failures="0" errors="0"><testcase name="WALK-01-mobile-lifecycle" time="8.684" /><testcase name="WALK-02-tenant-role" time="2.107" /><testcase name="WALK-03-invalid-order" time="5.209" /></testsuite>

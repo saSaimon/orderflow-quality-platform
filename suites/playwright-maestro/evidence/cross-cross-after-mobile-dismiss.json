@@ -1,0 +1,19 @@
+{
+  "order": {
+    "id": "ORD-A-BF8B2A761E2F",
+    "tenant": "alpha",
+    "customer": "Cross-surface fixture",
+    "sku": "LAMP",
+    "product": "Desk Lamp",
+    "quantity": 2,
+    "total_cents": 5000,
+    "status": "processing"
+  },
+  "events": [
+    {
+      "order_id": "ORD-A-BF8B2A761E2F",
+      "event": "created",
+      "tenant": "alpha"
+    }
+  ]
+}

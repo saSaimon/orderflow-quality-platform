@@ -1,0 +1,45 @@
+name: OrderFlow Playwright Python
+on:
+  push:
+    paths: ['app/**', 'suites/playwright-python/**', '.github/workflows/orderflow-playwright-python.yml']
+  pull_request:
+    paths: ['app/**', 'suites/playwright-python/**', '.github/workflows/orderflow-playwright-python.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            profile: both
+          - engine: firefox
+            profile: desktop
+          - engine: webkit
+            profile: desktop
+    defaults:
+      run:
+        working-directory: suites/playwright-python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: suites/playwright-python/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps "${{ matrix.engine }}"
+      - run: python run.py --engine "${{ matrix.engine }}" --profile "${{ matrix.profile }}" --out runs/ci
+        env:
+          PW_CHANNEL: ''
+      - name: Upload authentic execution artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-python-${{ matrix.engine }}-${{ matrix.profile }}
+          path: suites/playwright-python/runs/ci
+          if-no-files-found: warn

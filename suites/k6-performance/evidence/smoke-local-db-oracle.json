@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "timestampUtc": "2026-12-31T21:55:48.405309+00:00",
+  "profile": "smoke",
+  "gate": "PASS",
+  "checkedAssertions": {
+    "seed_orders_unchanged": true,
+    "seed_audit_exactly_one_created": true,
+    "no_new_orders": true,
+    "no_write_requests": true,
+    "seed_audit_only": true,
+    "beta_tenant_unchanged": true
+  },
+  "persistedCounts": {
+    "orders": 3,
+    "auditEvents": 3,
+    "idempotencyRows": 0
+  },
+  "scope": "Fresh local synthetic SQLite fixture. No production inference."
+}

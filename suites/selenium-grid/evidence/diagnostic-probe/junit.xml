@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.085" timestamp="2027-01-01T03:56:21.488078+06:00" hostname="synthetic-local"><testcase classname="tests.test_orderflow_ui" name="test_intentional_failure_probe" time="0.668"><failure message="AssertionError: Intentional diagnostics capture probe; not a product defect&#10;assert 'Processing' == 'intentionally-wrong'&#10;  &#10;  - intentionally-wrong&#10;  + Processing">page = &lt;pages.orderflow.OrderFlowPage object at 0x107403b60&gt;
+
+    @pytest.mark.diagnostic
+    def test_intentional_failure_probe(page):
+        page.login("alpha-manager")
+        page.search("ORD-A-1002",expected_ids=["ORD-A-1002"])
+&gt;       assert page.value("ORD-A-1002","order-status")=="intentionally-wrong", "Intentional diagnostics capture probe; not a product defect"
+E       AssertionError: Intentional diagnostics capture probe; not a product defect
+E       assert 'Processing' == 'intentionally-wrong'
+E
+E         - intentionally-wrong
+E         + Processing
+
+tests/test_orderflow_ui.py:105: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,10 @@
+[
+  {
+    "test": "tests_test_orderflow_ui.py__test_intentional_failure_probe",
+    "browserName": "chrome",
+    "browserVersion": "159.0.8154.113",
+    "platformName": "mac",
+    "se:cdpVersion": null,
+    "execution": "local webdriver"
+  }
+]

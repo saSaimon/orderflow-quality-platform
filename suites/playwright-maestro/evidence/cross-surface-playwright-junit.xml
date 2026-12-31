@@ -1,0 +1,17 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="24.654607">
+<testsuite name="cross-surface.spec.ts" timestamp="2026-12-31T21:58:39.572Z" hostname="" tests="1" failures="0" skipped="0" time="23.854" errors="0">
+<testcase name="Cross-surface: Playwright web creates, native Android Maestro dismisses then cancels, API and browser reconcile" classname="cross-surface.spec.ts" time="23.854">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cross-surface-Cross-surfac-fe712-s-API-and-browser-reconcile/attachments/dismiss-web-order-console-9758acb471a882bf2651b967e4a1f4cfaaab93b2.log]]
+
+[[ATTACHMENT|artifacts/cross-surface-Cross-surfac-fe712-s-API-and-browser-reconcile/attachments/dismiss-web-order-junit-a1cc6b58582f12d50f83f4337fa30f9508f81e5a.xml]]
+
+[[ATTACHMENT|artifacts/cross-surface-Cross-surfac-fe712-s-API-and-browser-reconcile/attachments/cancel-web-order-console-6802af25de4776b3e5920911fb4f9d05cd40fcd4.log]]
+
+[[ATTACHMENT|artifacts/cross-surface-Cross-surfac-fe712-s-API-and-browser-reconcile/attachments/cancel-web-order-junit-33f22495baff0de9000750fdf056aad6f84ad4e9.xml]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

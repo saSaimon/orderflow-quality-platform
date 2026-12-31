@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-31T21:56:22.573647+00:00",
+  "synthetic_only": true,
+  "execution": "local webdriver",
+  "browser": "chrome",
+  "elapsed_seconds": 1.1,
+  "exit_status": 1,
+  "counts": {
+    "PASSED": 0,
+    "FAILED": 1,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "test": "tests/test_orderflow_ui.py::test_intentional_failure_probe",
+      "phase": "call",
+      "verdict": "FAILED",
+      "seconds": 0.164,
+      "error": "page = <pages.orderflow.OrderFlowPage object at 0x107403b60>\n\n    @pytest.mark.diagnostic\n    def test_intentional_failure_probe(page):\n        page.login(\"alpha-manager\")\n        page.search(\"ORD-A-1002\",expected_ids=[\"ORD-A-1002\"])\n>       assert page.value(\"ORD-A-1002\",\"order-status\")==\"intentionally-wrong\", \"Intentional diagnostics capture probe; not a product defect\"\nE       AssertionError: Intentional diagnostics capture probe; not a product defect\nE       assert 'Processing' == 'intentionally-wrong'\nE         \nE         - intentionally-wrong\nE         + Processing\n\ntests/test_orderflow_ui.py:105: AssertionError"
+    }
+  ],
+  "diagnostic_probe": true
+}

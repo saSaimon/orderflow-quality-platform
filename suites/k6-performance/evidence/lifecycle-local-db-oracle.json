@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "timestampUtc": "2026-12-31T21:56:45.950530+00:00",
+  "profile": "lifecycle",
+  "gate": "PASS",
+  "checkedAssertions": {
+    "seed_orders_unchanged": true,
+    "seed_audit_exactly_one_created": true,
+    "exactly_two_new_orders": true,
+    "each_new_order_cancelled_with_correct_total": true,
+    "each_new_order_audit_exactly_created_cancelled": true,
+    "idempotency_no_duplicate_request_rows": true,
+    "total_audit_events": true,
+    "beta_tenant_unchanged": true
+  },
+  "persistedCounts": {
+    "orders": 5,
+    "auditEvents": 7,
+    "idempotencyRows": 2
+  },
+  "scope": "Fresh local synthetic SQLite fixture. No production inference."
+}

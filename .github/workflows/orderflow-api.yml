@@ -1,0 +1,54 @@
+name: OrderFlow · API contract and Newman
+on:
+  push:
+    paths:
+      - 'app/**'
+      - 'suites/api-automation/**'
+      - 'suites/postman-newman/**'
+      - '.github/workflows/orderflow-api.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'suites/api-automation/**'
+      - 'suites/postman-newman/**'
+      - '.github/workflows/orderflow-api.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Real HTTP contract regression
+        run: python suites/api-automation/run.py --output suites/api-automation/runs/ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-contract-evidence
+          path: suites/api-automation/runs/ci/
+  newman-flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: suites/postman-newman/package-lock.json
+      - run: npm ci --prefix suites/postman-newman
+      - name: Real Postman collection flow
+        run: python suites/postman-newman/run.py --output suites/postman-newman/runs/ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newman-flow-evidence
+          path: suites/postman-newman/runs/ci/

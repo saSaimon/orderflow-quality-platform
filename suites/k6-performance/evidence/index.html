@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderFlow • Executed K6 Performance Evidence</title>
+<style>
+body{margin:0;background:#f8f7f4;color:#202226;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:32px 20px}h1{font-size:clamp(25px,4vw,42px);margin-bottom:5px}.scope{color:#555;max-width:720px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:28px 0}.tile{background:white;border:1px solid #d9d4cd;padding:16px;border-radius:9px}.tile b{font-size:26px;display:block;color:#18543d}table{border-collapse:collapse;width:100%;font-size:14px;background:white}th,td{padding:11px;text-align:left;border-bottom:1px solid #ddd;white-space:nowrap}th{font-weight:600}thead{background:#e3e9e3}.table{overflow:auto}a{color:#145d49}code{overflow-wrap:anywhere}footer{margin-top:24px;color:#555;font-size:14px}
+</style><main>
+<p>ORDERFLOW / K6 / EXECUTION RECORD</p><h1>Local performance & contract gates</h1>
+<p class="scope">Fresh local synthetic fixtures; no production capacity or SLA claim. Bounded read-only workloads and a separate opt-in lifecycle run. These are measured samples, not a benchmark of production scalability.</p>
+<div class="tiles">
+<div class="tile"><b>631</b>HTTP requests</div>
+<div class="tile"><b>87</b>Iterations</div>
+<div class="tile"><b>1250/1250</b>Checks passed</div>
+<div class="tile"><b>4/4</b>Profile + SQLite gates</div>
+</div>
+<div class="table"><table><thead><tr><th>Profile</th><th>Requests</th><th>Iterations</th><th>Checks</th><th>p95 ms</th><th>Unexpected HTTP errors</th><th>Tenant integrity</th><th>DB oracle</th><th>Gate</th><th>Evidence</th></tr></thead>
+<tbody><tr><th scope="row">smoke</th><td>26</td><td>3</td><td>49/49</td><td>1.52</td><td>0.00%</td><td>100%</td><td>PASS</td><td>PASS</td><td><a href="smoke-local.json">k6 JSON</a> · <a href="smoke-local-db-oracle.json">DB oracle</a></td></tr><tr><th scope="row">baseline</th><td>215</td><td>30</td><td>427/427</td><td>3.16</td><td>0.00%</td><td>100%</td><td>PASS</td><td>PASS</td><td><a href="baseline-local.json">k6 JSON</a> · <a href="baseline-local-db-oracle.json">DB oracle</a></td></tr><tr><th scope="row">peak</th><td>369</td><td>52</td><td>735/735</td><td>0.65</td><td>0.00%</td><td>100%</td><td>PASS</td><td>PASS</td><td><a href="peak-local.json">k6 JSON</a> · <a href="peak-local-db-oracle.json">DB oracle</a></td></tr><tr><th scope="row">lifecycle</th><td>21</td><td>2</td><td>39/39</td><td>0.55</td><td>0.00%</td><td>100%</td><td>PASS</td><td>PASS</td><td><a href="lifecycle-local.json">k6 JSON</a> · <a href="lifecycle-local-db-oracle.json">DB oracle</a></td></tr></tbody></table></div>
+<p>Separate SQLite oracle: 26 assertions across all profiles. Request counts include setup and teardown. Expected denial statuses are explicitly verified.</p>
+<footer>Darwin arm64 · Python 3.15.3 · k6 v1.8.3 (commit/58bbfd8e48, go1.26.11, darwin/arm64)<br><a href="summary.json">Machine-readable summary</a> · <a href="environment.json">Environment metadata</a></footer>
+</main></html>

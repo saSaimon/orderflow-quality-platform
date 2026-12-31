@@ -1,0 +1,22 @@
+{
+  "test": "tests/test_orderflow_ui.py::test_intentional_failure_probe",
+  "observed_verdict": "FAIL",
+  "intentional_probe": true,
+  "model": "qwen2.5:1.5b",
+  "ai_diagnostic_only": true,
+  "authoritative_verdict": "Original pytest result, unchanged",
+  "model_raw": "{\n  \"observed_failure\": \"AssertionError: Intentional diagnostics capture probe; not a product defect\",\n  \"possible_causes\": [\n    \"The intentional failure probe was not properly configured or executed.\",\n    \"The test environment was not set up correctly for the intentional failure.\",\n    \"The test case was not properly isolated from the production environment.\"\n  ],\n  \"next_checks\": [\n    \"Verify the intentional failure probe is correctly configured and executed.\",\n    \"Ensure the test environment is properly isolated from the production environment.\",\n    \"Reproduce the test case in a controlled environment to confirm the failure is intentional.\"\n  ]\n}",
+  "draft": {
+    "observed_failure": "AssertionError: Intentional diagnostics capture probe; not a product defect",
+    "possible_causes": [
+      "The intentional failure probe was not properly configured or executed.",
+      "The test environment was not set up correctly for the intentional failure.",
+      "The test case was not properly isolated from the production environment."
+    ],
+    "next_checks": [
+      "Verify the intentional failure probe is correctly configured and executed.",
+      "Ensure the test environment is properly isolated from the production environment.",
+      "Reproduce the test case in a controlled environment to confirm the failure is intentional."
+    ]
+  }
+}

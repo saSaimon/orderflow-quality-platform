@@ -1,0 +1,50 @@
+name: OrderFlow Playwright TypeScript
+on:
+  push:
+    paths: ['app/**', 'suites/playwright-typescript/**', '.github/workflows/orderflow-playwright-typescript.yml']
+  pull_request:
+    paths: ['app/**', 'suites/playwright-typescript/**', '.github/workflows/orderflow-playwright-typescript.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            projects: chromium-desktop,chromium-mobile
+          - engine: firefox
+            projects: firefox-desktop
+          - engine: webkit
+            projects: webkit-desktop
+    defaults:
+      run:
+        working-directory: suites/playwright-typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: suites/playwright-typescript/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps "${{ matrix.engine }}"
+      - run: npm test -- --projects "${{ matrix.projects }}" --out runs/ci
+        env:
+          PW_CHANNEL: ''
+          ORDERFLOW_PYTHON: python
+      - name: Upload authentic execution artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-typescript-${{ matrix.engine }}
+          path: suites/playwright-typescript/runs/ci
+          if-no-files-found: warn

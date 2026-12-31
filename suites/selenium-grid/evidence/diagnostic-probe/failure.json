@@ -1,0 +1,10 @@
+{
+  "test": "tests/test_orderflow_ui.py::test_intentional_failure_probe",
+  "phase": "call",
+  "verdict": "FAIL",
+  "intentional_probe": true,
+  "error": "page = <pages.orderflow.OrderFlowPage object at 0x107403b60>\n\n    @pytest.mark.diagnostic\n    def test_intentional_failure_probe(page):\n        page.login(\"alpha-manager\")\n        page.search(\"ORD-A-1002\",expected_ids=[\"ORD-A-1002\"])\n>       assert page.value(\"ORD-A-1002\",\"order-status\")==\"intentionally-wrong\", \"Intentional diagnostics capture probe; not a product defect\"\nE       AssertionError: Intentional diagnostics capture probe; not a product defect\nE       assert 'Processing' == 'intentionally-wrong'\nE         \nE         - intentionally-wrong\nE         + Processing\n\ntests/test_orderflow_ui.py:105: AssertionError",
+  "synthetic_only": true,
+  "url": "http://127.0.0.1:8771/",
+  "title": "OrderFlow QA Platform"
+}

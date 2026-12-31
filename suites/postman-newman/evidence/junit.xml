@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="OrderFlow | REST lifecycle &amp; contract regression" tests="39" time="0.071">
+  <testsuite name="01 • Health and initialize flow" id="7c224a44-e2e2-4c53-9d9f-7aca4747660a" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200" time="0.012" classname="01HealthAndInitializeFlow"/>
+    <testcase name="JSON response" time="0.012" classname="01HealthAndInitializeFlow"/>
+    <testcase name="Service healthy" time="0.012" classname="01HealthAndInitializeFlow"/>
+  </testsuite>
+  <testsuite name="02 • Missing authentication" id="fdc81d6e-39ce-4bd8-9511-0e4064b33927" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 401" time="0.001" classname="02MissingAuthentication"/>
+    <testcase name="JSON response" time="0.001" classname="02MissingAuthentication"/>
+    <testcase name="Structured error" time="0.001" classname="02MissingAuthentication"/>
+  </testsuite>
+  <testsuite name="03 • Invalid authentication" id="c10fe848-83b0-4ca9-8d5b-2273f92e9823" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 401" time="0.002" classname="03InvalidAuthentication"/>
+    <testcase name="JSON response" time="0.002" classname="03InvalidAuthentication"/>
+    <testcase name="Structured error" time="0.002" classname="03InvalidAuthentication"/>
+  </testsuite>
+  <testsuite name="04 • Product catalog" id="0dbcdfd3-8678-48e1-8db1-172f54d1cd41" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="04ProductCatalog"/>
+    <testcase name="JSON response" time="0.001" classname="04ProductCatalog"/>
+    <testcase name="Exact catalog SKU, product and cents" time="0.001" classname="04ProductCatalog"/>
+  </testsuite>
+  <testsuite name="05 • Viewer can list tenant orders" id="42127846-a09c-4633-a1ef-d8d41618eb6d" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="05ViewerCanListTenantOrders"/>
+    <testcase name="JSON response" time="0.001" classname="05ViewerCanListTenantOrders"/>
+    <testcase name="Viewer results scoped to alpha" time="0.001" classname="05ViewerCanListTenantOrders"/>
+  </testsuite>
+  <testsuite name="06 • Viewer write denied" id="39b14693-f654-4885-bb04-29e98461ee02" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 403" time="0.002" classname="06ViewerWriteDenied"/>
+    <testcase name="JSON response" time="0.002" classname="06ViewerWriteDenied"/>
+    <testcase name="Structured error" time="0.002" classname="06ViewerWriteDenied"/>
+  </testsuite>
+  <testsuite name="07 • Alpha seed and shipped status" id="f7382d8d-be96-48ba-bab8-f1273397ecf5" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="07AlphaSeedAndShippedStatus"/>
+    <testcase name="JSON response" time="0.002" classname="07AlphaSeedAndShippedStatus"/>
+    <testcase name="Seed order detail" time="0.002" classname="07AlphaSeedAndShippedStatus"/>
+  </testsuite>
+  <testsuite name="08 • Tenant isolation: beta cannot read seed" id="47729a94-5e1c-4680-88d9-b1ba37940528" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 404" time="0.002" classname="08TenantIsolationBetaCannotReadSeed"/>
+    <testcase name="JSON response" time="0.002" classname="08TenantIsolationBetaCannotReadSeed"/>
+    <testcase name="Structured error" time="0.002" classname="08TenantIsolationBetaCannotReadSeed"/>
+  </testsuite>
+  <testsuite name="09 • Create real order and capture ID" id="7db6a5d2-8ce9-41fa-a86c-d2f7e697d096" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 201" time="0.003" classname="09CreateRealOrderAndCaptureId"/>
+    <testcase name="JSON response" time="0.003" classname="09CreateRealOrderAndCaptureId"/>
+    <testcase name="Create body reflects product, tenant, customer and total" time="0.003" classname="09CreateRealOrderAndCaptureId"/>
+  </testsuite>
+  <testsuite name="10 • Read persisted order independently" id="3c14dd0f-aa2d-45b0-ba49-c42bf57541d5" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="10ReadPersistedOrderIndependently"/>
+    <testcase name="JSON response" time="0.002" classname="10ReadPersistedOrderIndependently"/>
+    <testcase name="Read-back equals created snapshot" time="0.002" classname="10ReadPersistedOrderIndependently"/>
+  </testsuite>
+  <testsuite name="11 • Same-key replay returns original order" id="e4a7b087-e7c4-40c5-8d46-b277f9accc04" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="11SameKeyReplayReturnsOriginalOrder"/>
+    <testcase name="JSON response" time="0.002" classname="11SameKeyReplayReturnsOriginalOrder"/>
+    <testcase name="Replay same ID and body" time="0.002" classname="11SameKeyReplayReturnsOriginalOrder"/>
+  </testsuite>
+  <testsuite name="12 • Changed payload with same key conflicts" id="779baba6-11df-4027-b13c-910d294e987e" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 409" time="0.001" classname="12ChangedPayloadWithSameKeyConflicts"/>
+    <testcase name="JSON response" time="0.001" classname="12ChangedPayloadWithSameKeyConflicts"/>
+    <testcase name="Structured error" time="0.001" classname="12ChangedPayloadWithSameKeyConflicts"/>
+  </testsuite>
+  <testsuite name="13 • Search confirms one stored order" id="d6a2f120-32f9-4764-a8f3-d6ae6cf7ec57" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="13SearchConfirmsOneStoredOrder"/>
+    <testcase name="JSON response" time="0.002" classname="13SearchConfirmsOneStoredOrder"/>
+    <testcase name="One matching persisted order, not a duplicate" time="0.002" classname="13SearchConfirmsOneStoredOrder"/>
+  </testsuite>
+  <testsuite name="14 • Creation audit reconciliation" id="7a575dcb-1fd8-4527-b3ca-f4995db2ab72" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="14CreationAuditReconciliation"/>
+    <testcase name="JSON response" time="0.002" classname="14CreationAuditReconciliation"/>
+    <testcase name="Exactly one create event" time="0.002" classname="14CreationAuditReconciliation"/>
+  </testsuite>
+  <testsuite name="15 • Tenant isolation: detail" id="97ab6f2d-c5d5-4784-b377-05d510d3403b" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 404" time="0.002" classname="15TenantIsolationDetail"/>
+    <testcase name="JSON response" time="0.002" classname="15TenantIsolationDetail"/>
+    <testcase name="Structured error" time="0.002" classname="15TenantIsolationDetail"/>
+  </testsuite>
+  <testsuite name="16 • Tenant isolation: search" id="94ae5c59-964e-47c5-be09-0dc4fe608e98" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="16TenantIsolationSearch"/>
+    <testcase name="JSON response" time="0.001" classname="16TenantIsolationSearch"/>
+    <testcase name="No foreign data" time="0.001" classname="16TenantIsolationSearch"/>
+  </testsuite>
+  <testsuite name="17 • Tenant isolation: cancellation" id="ac019194-9d70-4326-8513-f55e2a494e33" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 404" time="0.002" classname="17TenantIsolationCancellation"/>
+    <testcase name="JSON response" time="0.002" classname="17TenantIsolationCancellation"/>
+    <testcase name="Structured error" time="0.002" classname="17TenantIsolationCancellation"/>
+  </testsuite>
+  <testsuite name="18 • Tenant isolation: audit events" id="08729fdc-d79a-47c6-a09f-dbc963aa944c" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 404" time="0.001" classname="18TenantIsolationAuditEvents"/>
+    <testcase name="JSON response" time="0.001" classname="18TenantIsolationAuditEvents"/>
+    <testcase name="Structured error" time="0.001" classname="18TenantIsolationAuditEvents"/>
+  </testsuite>
+  <testsuite name="19 • Viewer cannot cancel" id="51588bf7-dde7-4893-abdf-5a33efaeab8b" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 403" time="0.001" classname="19ViewerCannotCancel"/>
+    <testcase name="JSON response" time="0.001" classname="19ViewerCannotCancel"/>
+    <testcase name="Structured error" time="0.001" classname="19ViewerCannotCancel"/>
+  </testsuite>
+  <testsuite name="20 • Explicit confirmation required" id="93ece18a-3836-4c75-8eff-89aee140813b" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 400" time="0.001" classname="20ExplicitConfirmationRequired"/>
+    <testcase name="JSON response" time="0.001" classname="20ExplicitConfirmationRequired"/>
+    <testcase name="Structured error" time="0.001" classname="20ExplicitConfirmationRequired"/>
+  </testsuite>
+  <testsuite name="21 • Denied writes leave persisted status unchanged" id="aa06f4c5-5e14-4bf8-8f91-92c3c1fd5032" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="21DeniedWritesLeavePersistedStatusUnchanged"/>
+    <testcase name="JSON response" time="0.001" classname="21DeniedWritesLeavePersistedStatusUnchanged"/>
+    <testcase name="Status remains processing" time="0.001" classname="21DeniedWritesLeavePersistedStatusUnchanged"/>
+  </testsuite>
+  <testsuite name="22 • Invalid SKU" id="cd9a90f9-da5b-449a-8a5d-672b5c7941f8" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 400" time="0.001" classname="22InvalidSku"/>
+    <testcase name="JSON response" time="0.001" classname="22InvalidSku"/>
+    <testcase name="Structured error" time="0.001" classname="22InvalidSku"/>
+  </testsuite>
+  <testsuite name="23 • Invalid quantity (zero)" id="459fdf38-afe8-4020-b960-b0ae14382e29" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 400" time="0.001" classname="23InvalidQuantityZero"/>
+    <testcase name="JSON response" time="0.001" classname="23InvalidQuantityZero"/>
+    <testcase name="Structured error" time="0.001" classname="23InvalidQuantityZero"/>
+  </testsuite>
+  <testsuite name="24 • Missing idempotency header" id="1e6dfd77-878e-49e3-9bdc-14afa3d7c027" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 400" time="0.001" classname="24MissingIdempotencyHeader"/>
+    <testcase name="JSON response" time="0.001" classname="24MissingIdempotencyHeader"/>
+    <testcase name="Structured error" time="0.001" classname="24MissingIdempotencyHeader"/>
+  </testsuite>
+  <testsuite name="25 • Invalid JSON rejected" id="4037001d-cb89-4ee6-93b1-05a3b60a9868" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 400" time="0.002" classname="25InvalidJsonRejected"/>
+    <testcase name="JSON response" time="0.002" classname="25InvalidJsonRejected"/>
+    <testcase name="Structured error" time="0.002" classname="25InvalidJsonRejected"/>
+  </testsuite>
+  <testsuite name="26 • Invalid writes create no rows" id="85ef3317-a4f1-4b19-b696-f5be1b8832dc" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="26InvalidWritesCreateNoRows"/>
+    <testcase name="JSON response" time="0.001" classname="26InvalidWritesCreateNoRows"/>
+    <testcase name="No invalid orders persisted" time="0.001" classname="26InvalidWritesCreateNoRows"/>
+  </testsuite>
+  <testsuite name="27 • Create pagination fixture 1" id="d63cd7ea-74c1-447c-98c8-b8f8d383bdf9" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 201" time="0.002" classname="27CreatePaginationFixture1"/>
+    <testcase name="JSON response" time="0.002" classname="27CreatePaginationFixture1"/>
+    <testcase name="Pagination record created" time="0.002" classname="27CreatePaginationFixture1"/>
+  </testsuite>
+  <testsuite name="28 • Create pagination fixture 2" id="e5ac0c65-0157-47ef-a087-c5454788d09e" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 201" time="0.002" classname="28CreatePaginationFixture2"/>
+    <testcase name="JSON response" time="0.002" classname="28CreatePaginationFixture2"/>
+    <testcase name="Pagination record created" time="0.002" classname="28CreatePaginationFixture2"/>
+  </testsuite>
+  <testsuite name="29 • Create pagination fixture 3" id="04eee953-1a8c-414f-a293-545a254de9e3" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 201" time="0.002" classname="29CreatePaginationFixture3"/>
+    <testcase name="JSON response" time="0.002" classname="29CreatePaginationFixture3"/>
+    <testcase name="Pagination record created" time="0.002" classname="29CreatePaginationFixture3"/>
+  </testsuite>
+  <testsuite name="30 • Search and pagination page one" id="4117c238-d034-401e-a3f0-0e250ff09e4d" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="30SearchAndPaginationPageOne"/>
+    <testcase name="JSON response" time="0.001" classname="30SearchAndPaginationPageOne"/>
+    <testcase name="First page metadata and two results" time="0.001" classname="30SearchAndPaginationPageOne"/>
+  </testsuite>
+  <testsuite name="31 • Search and pagination page two" id="82239b65-2ba9-4b59-b42e-ab5d64948332" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="31SearchAndPaginationPageTwo"/>
+    <testcase name="JSON response" time="0.002" classname="31SearchAndPaginationPageTwo"/>
+    <testcase name="No overlap, complete created set" time="0.002" classname="31SearchAndPaginationPageTwo"/>
+  </testsuite>
+  <testsuite name="32 • Invalid page rejected" id="ec294371-6056-4ff6-893c-02011e0e4478" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 400" time="0.001" classname="32InvalidPageRejected"/>
+    <testcase name="JSON response" time="0.001" classname="32InvalidPageRejected"/>
+    <testcase name="Structured error" time="0.001" classname="32InvalidPageRejected"/>
+  </testsuite>
+  <testsuite name="33 • Shipped order cannot be cancelled" id="1d0fd212-6e11-4127-9210-4ff7455e3d30" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 409" time="0.002" classname="33ShippedOrderCannotBeCancelled"/>
+    <testcase name="JSON response" time="0.002" classname="33ShippedOrderCannotBeCancelled"/>
+    <testcase name="Structured error" time="0.002" classname="33ShippedOrderCannotBeCancelled"/>
+  </testsuite>
+  <testsuite name="34 • Confirm cancellation" id="83da189f-c4c8-414f-9287-f2a104b44f16" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="34ConfirmCancellation"/>
+    <testcase name="JSON response" time="0.001" classname="34ConfirmCancellation"/>
+    <testcase name="Cancellation responds with new state" time="0.001" classname="34ConfirmCancellation"/>
+  </testsuite>
+  <testsuite name="35 • Reconcile cancelled state in independent read" id="206a3b95-1f42-4c07-b65b-c28405b83ae9" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="35ReconcileCancelledStateInIndependentRead"/>
+    <testcase name="JSON response" time="0.002" classname="35ReconcileCancelledStateInIndependentRead"/>
+    <testcase name="Stored state cancelled" time="0.002" classname="35ReconcileCancelledStateInIndependentRead"/>
+  </testsuite>
+  <testsuite name="36 • Second cancellation conflicts" id="33fc0cfd-5056-4171-b48f-e5e2a1c2c10b" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 409" time="0.001" classname="36SecondCancellationConflicts"/>
+    <testcase name="JSON response" time="0.001" classname="36SecondCancellationConflicts"/>
+    <testcase name="Structured error" time="0.001" classname="36SecondCancellationConflicts"/>
+  </testsuite>
+  <testsuite name="37 • Audit reconciles one create and one cancel" id="81a1b28b-55c6-4aa6-a171-53633ce98273" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="37AuditReconcilesOneCreateAndOneCancel"/>
+    <testcase name="JSON response" time="0.001" classname="37AuditReconcilesOneCreateAndOneCancel"/>
+    <testcase name="Exactly two actual writes and matching tenant" time="0.001" classname="37AuditReconcilesOneCreateAndOneCancel"/>
+  </testsuite>
+  <testsuite name="38 • Cancelled filter includes the record" id="a8cbc2e9-a01c-43a9-a6bb-e29b632f8051" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="38CancelledFilterIncludesTheRecord"/>
+    <testcase name="JSON response" time="0.002" classname="38CancelledFilterIncludesTheRecord"/>
+    <testcase name="Exactly one cancelled match" time="0.002" classname="38CancelledFilterIncludesTheRecord"/>
+  </testsuite>
+  <testsuite name="39 • Processing filter excludes cancelled record" id="3875bd7d-5090-4d7b-8c40-f2cdf9a9f280" timestamp="2026-12-31T21:58:38.993Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="39ProcessingFilterExcludesCancelledRecord"/>
+    <testcase name="JSON response" time="0.002" classname="39ProcessingFilterExcludesCancelledRecord"/>
+    <testcase name="No processing match" time="0.002" classname="39ProcessingFilterExcludesCancelledRecord"/>
+  </testsuite>
+</testsuites>

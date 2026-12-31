@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local synthetic fixture; no production or shared environment performance claim.",
+  "profile": "lifecycle",
+  "origin": "http://127.0.0.1:8778",
+  "configuredScenario": {
+    "executor": "shared-iterations",
+    "vus": 1,
+    "iterations": 2,
+    "maxDuration": "15s"
+  },
+  "gate": "PASS",
+  "thresholdFailures": [],
+  "metrics": {
+    "requests": 21,
+    "requestsPerSecond": 20.72009227347759,
+    "iterations": 2,
+    "completedJourneys": 2,
+    "checksPassed": 39,
+    "checksFailed": 0,
+    "checkRate": 1,
+    "unexpectedHttpFailureRate": 0,
+    "tenantIntegrityRate": 1,
+    "contractIntegrityRate": 1,
+    "meanMs": 0.3727142857142857,
+    "p90Ms": 0.484,
+    "p95Ms": 0.55,
+    "maxMs": 1.228,
+    "journeyP95Ms": 5
+  },
+  "raw": {
+    "contract_integrity": {
+      "thresholds": {
+        "rate==1": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 39,
+        "fails": 0
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 21,
+        "rate": 20.72009227347759
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 505.279175,
+        "max": 505.29975,
+        "min": 504.88825,
+        "avg": 505.09400000000005,
+        "med": 505.09400000000005,
+        "p(90)": 505.2586
+      }
+    },
+    "tenant_integrity": {
+      "values": {
+        "rate": 1,
+        "passes": 12,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate==1": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.0880952380952381,
+        "med": 0.075,
+        "p(90)": 0.128,
+        "p(95)": 0.135,
+        "max": 0.213,
+        "min": 0.054
+      }
+    },
+    "checks": {
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 39,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate==1": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "journey_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 5,
+        "avg": 5,
+        "med": 5,
+        "p(90)": 5,
+        "p(95)": 5,
+        "max": 5
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.3727142857142857,
+        "med": 0.338,
+        "p(90)": 0.484,
+        "p(95)": 0.55,
+        "max": 1.228,
+        "min": 0.118
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "data_received": {
+      "values": {
+        "count": 7458,
+        "rate": 7358.59277026647
+      },
+      "type": "counter",
+      "contains": "data"
+    },
+    "http_req_receiving": {
+      "values": {
+        "med": 0.018,
+        "p(90)": 0.044,
+        "p(95)": 0.044,
+        "max": 0.047,
+        "min": 0.01,
+        "avg": 0.023428571428571434
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 0.3727142857142857,
+        "med": 0.338,
+        "p(90)": 0.484,
+        "p(95)": 0.55,
+        "max": 1.228,
+        "min": 0.118
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0.3,
+        "p(90)": 0.425,
+        "p(95)": 0.5,
+        "max": 1.151,
+        "min": 0.09,
+        "avg": 0.3287619047619047
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.020523809523809527,
+        "med": 0.015,
+        "p(90)": 0.039,
+        "p(95)": 0.039,
+        "max": 0.058,
+        "min": 0.009
+      }
+    },
+    "operation_latency": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.118,
+        "avg": 0.3727142857142857,
+        "med": 0.338,
+        "p(90)": 0.484,
+        "p(95)": 0.55,
+        "max": 1.228
+      }
+    },
+    "http_req_connecting": {
+      "values": {
+        "med": 0.055,
+        "p(90)": 0.092,
+        "p(95)": 0.111,
+        "max": 0.172,
+        "min": 0.043,
+        "avg": 0.06671428571428571
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "rate": 4453.833167737041,
+        "count": 4514
+      }
+    },
+    "completed_journeys": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 1.9733421212835802,
+        "count": 2
+      },
+      "thresholds": {
+        "count>0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 21
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "avg": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "max": 0
+      }
+    },
+    "iterations": {
+      "values": {
+        "rate": 1.9733421212835802,
+        "count": 2
+      },
+      "type": "counter",
+      "contains": "default"
+    }
+  }
+}

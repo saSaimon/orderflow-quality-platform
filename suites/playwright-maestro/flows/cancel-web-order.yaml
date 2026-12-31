@@ -1,0 +1,27 @@
+appId: io.orderflow.qa
+name: Native Android - confirm cancellation of same web-created order
+tags:
+  - cross-surface
+---
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element:
+      text: "Cancel ${ORDER_ID}"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Cancel ${ORDER_ID}"
+- assertVisible: "Confirm cancellation"
+- tapOn: "Confirm cancellation"
+- extendedWaitUntil:
+    visible: "Cancelled ${ORDER_ID}"
+    timeout: 20000
+- assertNotVisible: "Confirm cancellation"
+- scrollUntilVisible:
+    element:
+      text: "cancelled"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "cancelled"
+- assertNotVisible: "Cancel ${ORDER_ID}"
+- takeScreenshot: native-cancelled

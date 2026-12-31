@@ -1,0 +1,12 @@
+{
+  "name": "orderflow-postman-regression",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated local OrderFlow REST regression through Newman",
+  "scripts": {
+    "test": "python3 run.py"
+  },
+  "dependencies": {
+    "newman": "6.2.3"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "test": "tests/test_orderflow_ui.py::test_ui_create_reconciles_with_api_and_relogin",
+  "observed_verdict": "FAIL",
+  "intentional_probe": false,
+  "model": "qwen2.5:1.5b",
+  "ai_diagnostic_only": true,
+  "authoritative_verdict": "Original pytest result, unchanged",
+  "model_raw": "{\n  \"observed_failure\": \"The test case 'test_ui_create_reconciles_with_api_and_relogin' failed with a StaleElementReferenceException. The element 'order-row' is not found in the current frame, which is expected to be displayed after the page is reloaded.\",\n  \"possible_causes\": [\n    \"The element 'order-row' is not being properly reloaded after the page is reloaded.\",\n    \"There is a race condition where the element is not being reloaded before the test attempts to interact with it.\",\n    \"The element 'order-row' is being removed or modified after the page is reloaded, causing the test to fail.\"\n  ],\n  \"next_checks\": [\n    \"Verify that the element 'order-row' is being properly reloaded after the page is reloaded.\",\n    \"Check for any modifications or removals of the element 'order-row' after the page is reloaded.\",\n    \"Ensure that the test is not interacting with the element 'order-row' before it is reloaded.\"\n  ]\n}",
+  "draft": {
+    "observed_failure": "The test case 'test_ui_create_reconciles_with_api_and_relogin' failed with a StaleElementReferenceException. The element 'order-row' is not found in the current frame, which is expected to be displayed after the page is reloaded.",
+    "possible_causes": [
+      "The element 'order-row' is not being properly reloaded after the page is reloaded.",
+      "There is a race condition where the element is not being reloaded before the test attempts to interact with it.",
+      "The element 'order-row' is being removed or modified after the page is reloaded, causing the test to fail."
+    ],
+    "next_checks": [
+      "Verify that the element 'order-row' is being properly reloaded after the page is reloaded.",
+      "Check for any modifications or removals of the element 'order-row' after the page is reloaded.",
+      "Ensure that the test is not interacting with the element 'order-row' before it is reloaded."
+    ]
+  }
+}
