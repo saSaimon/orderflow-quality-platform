@@ -1,0 +1,466 @@
+{
+  "source_run": "https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53049470830",
+  "source_environment": "Google APIs Android API35, pixel_5, emulator-5554; synthetic public app only",
+  "classification": "Hosted emulator infrastructure, not confirmed product defect. Original source verdicts remain unchanged.",
+  "shard_1": {
+    "job": "https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53049470830/job/164268014459",
+    "selected": 55,
+    "attempted": 0,
+    "source_passed": 0,
+    "source_failed": 0,
+    "source_not_run": 55,
+    "case_ids": [
+      "PW-RISK-002",
+      "PW-RISK-006",
+      "PW-RISK-010",
+      "PW-RISK-014",
+      "PW-RISK-018",
+      "PW-RISK-022",
+      "PW-RISK-026",
+      "PW-RISK-030",
+      "PW-RISK-034",
+      "PW-RISK-038",
+      "PW-RISK-042",
+      "PW-RISK-046",
+      "PW-RISK-050",
+      "PW-RISK-054",
+      "PW-RISK-058",
+      "PW-RISK-062",
+      "PW-RISK-066",
+      "PW-RISK-070",
+      "PW-RISK-074",
+      "PW-RISK-078",
+      "PW-RISK-082",
+      "PW-RISK-086",
+      "PW-RISK-090",
+      "PW-RISK-094",
+      "PW-RISK-098",
+      "PW-RISK-102",
+      "PW-RISK-106",
+      "PW-RISK-110",
+      "PW-RISK-114",
+      "PW-RISK-118",
+      "PW-RISK-122",
+      "PW-RISK-126",
+      "PW-RISK-130",
+      "PW-RISK-134",
+      "PW-RISK-138",
+      "PW-RISK-142",
+      "PW-RISK-146",
+      "PW-RISK-150",
+      "PW-RISK-154",
+      "PW-RISK-158",
+      "PW-RISK-162",
+      "PW-RISK-166",
+      "PW-RISK-170",
+      "PW-RISK-174",
+      "PW-RISK-178",
+      "PW-RISK-182",
+      "PW-RISK-186",
+      "PW-RISK-190",
+      "PW-RISK-194",
+      "PW-RISK-198",
+      "PW-RISK-202",
+      "PW-RISK-206",
+      "PW-RISK-210",
+      "PW-RISK-214",
+      "PW-RISK-218"
+    ],
+    "setup_error": "WebDriverException: Message: Error executing adbExec. Original error: 'Command '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell settings delete global hidden_api_policy_pre_p_apps \\; settings delete global hidden_api_policy_p_apps \\; settings delete global hidden_api_policy \\;' exited with code 1'; Command output: adb: device offline",
+    "observation": "Emulator briefly offline before boot, reported booted, then ADB offline again during Appium session setup; no logical test began."
+  },
+  "shard_3": {
+    "job": "https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53049470830/job/164268014511",
+    "selected": 54,
+    "attempted": 54,
+    "source_passed": 0,
+    "source_failed": 54,
+    "source_not_run": 0,
+    "actual_failed_cases": [
+      {
+        "id": "PW-RISK-212",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 19125
+      },
+      {
+        "id": "PW-RISK-004",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18772
+      },
+      {
+        "id": "PW-RISK-008",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18459
+      },
+      {
+        "id": "PW-RISK-012",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18579
+      },
+      {
+        "id": "PW-RISK-016",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18272
+      },
+      {
+        "id": "PW-RISK-020",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18565
+      },
+      {
+        "id": "PW-RISK-024",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18535
+      },
+      {
+        "id": "PW-RISK-028",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18357
+      },
+      {
+        "id": "PW-RISK-032",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18373
+      },
+      {
+        "id": "PW-RISK-036",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18278
+      },
+      {
+        "id": "PW-RISK-040",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18238
+      },
+      {
+        "id": "PW-RISK-044",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18526
+      },
+      {
+        "id": "PW-RISK-048",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18532
+      },
+      {
+        "id": "PW-RISK-052",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18352
+      },
+      {
+        "id": "PW-RISK-056",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18514
+      },
+      {
+        "id": "PW-RISK-060",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18534
+      },
+      {
+        "id": "PW-RISK-064",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18502
+      },
+      {
+        "id": "PW-RISK-068",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18666
+      },
+      {
+        "id": "PW-RISK-072",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18495
+      },
+      {
+        "id": "PW-RISK-076",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18499
+      },
+      {
+        "id": "PW-RISK-080",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18466
+      },
+      {
+        "id": "PW-RISK-084",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18516
+      },
+      {
+        "id": "PW-RISK-088",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18331
+      },
+      {
+        "id": "PW-RISK-092",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18572
+      },
+      {
+        "id": "PW-RISK-096",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18551
+      },
+      {
+        "id": "PW-RISK-100",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18526
+      },
+      {
+        "id": "PW-RISK-104",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18350
+      },
+      {
+        "id": "PW-RISK-108",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18535
+      },
+      {
+        "id": "PW-RISK-112",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18512
+      },
+      {
+        "id": "PW-RISK-116",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18450
+      },
+      {
+        "id": "PW-RISK-120",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18216
+      },
+      {
+        "id": "PW-RISK-124",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18426
+      },
+      {
+        "id": "PW-RISK-128",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18522
+      },
+      {
+        "id": "PW-RISK-132",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-viewer",
+        "duration_ms": 18500
+      },
+      {
+        "id": "PW-RISK-136",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-viewer",
+        "duration_ms": 18541
+      },
+      {
+        "id": "PW-RISK-140",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18515
+      },
+      {
+        "id": "PW-RISK-144",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18363
+      },
+      {
+        "id": "PW-RISK-148",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-viewer",
+        "duration_ms": 18511
+      },
+      {
+        "id": "PW-RISK-152",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-viewer",
+        "duration_ms": 18550
+      },
+      {
+        "id": "PW-RISK-156",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18382
+      },
+      {
+        "id": "PW-RISK-160",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18515
+      },
+      {
+        "id": "PW-RISK-164",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18523
+      },
+      {
+        "id": "PW-RISK-168",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18509
+      },
+      {
+        "id": "PW-RISK-172",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18409
+      },
+      {
+        "id": "PW-RISK-176",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18514
+      },
+      {
+        "id": "PW-RISK-180",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18609
+      },
+      {
+        "id": "PW-RISK-184",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18565
+      },
+      {
+        "id": "PW-RISK-188",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18505
+      },
+      {
+        "id": "PW-RISK-192",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18508
+      },
+      {
+        "id": "PW-RISK-196",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18391
+      },
+      {
+        "id": "PW-RISK-200",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18408
+      },
+      {
+        "id": "PW-RISK-204",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity alpha-manager",
+        "duration_ms": 18505
+      },
+      {
+        "id": "PW-RISK-208",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18535
+      },
+      {
+        "id": "PW-RISK-216",
+        "original_verdict": "FAIL",
+        "error": "TimeoutException: Message: \n",
+        "failed_check": "Native account identity beta-manager",
+        "duration_ms": 18501
+      }
+    ],
+    "observation": "Every failed case timed out at Native account identity; screenshots at first and last failures show the external Pixel Launcher isn't responding modal covering OrderFlow's real synthetic login screen. Some API fixture setup steps passed before identity; the full case did not pass.",
+    "representative_screenshots": [
+      "PW-RISK-212-launcher-anr.png",
+      "PW-RISK-216-launcher-anr.png"
+    ]
+  },
+  "planned_retest": "Separate manual workflow on lean AOSP Android API34/default pixel_2, synthetic APK min SDK 26; exact Walker shards 1 and 3 only (109 IDs); readiness gate and exact external ANR detection fail closed. Never dismiss dialogs or reclassify original 54 FAIL. No automatic result merge."
+}

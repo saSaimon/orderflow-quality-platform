@@ -13,6 +13,7 @@ from uuid import uuid4
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from risk_matrix import catalogue, validate, PRODUCTS
 from risk_shards import select as select_shard, digest
+from native_readiness import create_ready_mobile, has_launcher_anr
 from mobile_driver import Mobile, SeleniumWeb, api, BASE, DEVICE
 from selenium.webdriver.common.by import By
 from appium.webdriver.common.appiumby import AppiumBy
@@ -261,15 +262,23 @@ def run_matrix(rows,web_factory,folder,argv=None):
         print(f"Validated {len(rows)} logical scenarios; selected {len(selected)}; native/browser NOT run")
         return 0
     if not args.output:p.error("--output required")
-    out=Path(args.output);out.mkdir(parents=True,exist_ok=False);m=w=None;results=[];setup_error=None
+    out=Path(args.output);out.mkdir(parents=True,exist_ok=False);m=w=None;results=[];setup_error=None;readiness=None
     try:
-        m=Mobile();w=web_factory()
+        m,readiness=create_ready_mobile(Mobile,out);w=web_factory()
         for row in selected:
             case=RiskCase(m,w,row);result={**row};started=time.monotonic()
             try:case.run();result["verdict"]="PASS"
             except Exception as exc:
                 err=f"{type(exc).__name__}: {exc}".split("\nStacktrace:")[0]
-                result.update(verdict="BLOCKED" if any(x in err.lower() for x in ("device offline","socket hang up","instrumentation process","invalid session id","connection refused")) else "FAIL",error=err)
+                infrastructure=any(x in err.lower() for x in ("device offline","socket hang up","instrumentation process","invalid session id","connection refused"))
+                # A product TimeoutException stays FAIL unless an exact external system modal is observed.
+                if "timeoutexception" in err.lower():
+                    try:
+                        if has_launcher_anr(m):
+                            infrastructure=True
+                            err+="; observed external Android Pixel Launcher ANR covering synthetic app"
+                    except Exception:pass
+                result.update(verdict="BLOCKED" if infrastructure else "FAIL",error=err)
                 try:m.d.save_screenshot(str(out/(row["id"]+"-native.png")));w.screenshot(out/(row["id"]+"-web.png"))
                 except Exception:pass
             result["checks"]=case.steps;result["duration_ms"]=round((time.monotonic()-started)*1000);results.append(result)
@@ -289,7 +298,7 @@ def run_matrix(rows,web_factory,folder,argv=None):
             "manifest_sha256":digest(rows),"shard_index":args.shard_index,"shard_count":args.shard_count,"attempted":len(results),
             "passed":sum(r["verdict"]=="PASS" for r in results),"failed":sum(r["verdict"]=="FAIL" for r in results),
             "blocked":sum(r["verdict"]=="BLOCKED" for r in results),"not_executed":len(remaining),
-            "selected_not_executed":len(selected)-len(results),"setup_error":setup_error,"results":results+remaining}
+            "selected_not_executed":len(selected)-len(results),"setup_error":setup_error,"native_readiness":readiness,"results":results+remaining}
     (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     suite=Element("testsuite",name=folder.name,tests=str(len(results)),failures=str(report["failed"]),errors=str(report["blocked"]))
     for r in results:

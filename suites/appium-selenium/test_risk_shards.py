@@ -62,6 +62,15 @@ class AggregationTest(unittest.TestCase):
             result=aggregate(t)
         self.assertEqual(result["suite_summary"][e["suite"]]["infrastructure_blocked"],55)
         self.assertEqual(result["suite_summary"][e["suite"]]["not_run"],219)
+    def test_targeted_retest_does_not_merge_prior_results(self):
+        target=[e for e in plan() if e["suite"]=="playwright-mobile-walker" and e["shard"] in (1,3)]
+        with tempfile.TemporaryDirectory() as t:
+            for e in target:
+                path=Path(t)/f"risk-{e['suite']}-{e['shard']}";path.mkdir();(path/"report.json").write_text(json.dumps(synthetic_report(e)))
+            result=aggregate(t,"walker-shards-1-3")
+        self.assertTrue(result["target_pass"]);self.assertFalse(result["complete_pass"])
+        self.assertEqual(result["targeted"],109);self.assertEqual(result["target_passed"],109)
+        self.assertEqual(sum(r["source_verdict"]=="NOT_SELECTED_RETEST" for r in result["cases"]),329)
     def test_failed_case_not_pass(self):
         e=plan()[0]
         with tempfile.TemporaryDirectory() as t:

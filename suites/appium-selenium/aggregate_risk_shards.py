@@ -51,12 +51,21 @@ def verify_report(raw,entry):
         raise ValueError("Summary counts do not match actual case rows")
     return observed
 
-def aggregate(artifacts):
+def aggregate(artifacts,scope="all"):
+    if scope not in ("all","walker-shards-1-3"):raise ValueError("Unknown aggregate scope")
     artifacts=Path(artifacts);all_results=[];shards=[];errors=[];expected_names=set()
     for entry in plan():
-        name=f"risk-{entry['suite']}-{entry['shard']}";expected_names.add(name)
+        name=f"risk-{entry['suite']}-{entry['shard']}"
         shard={k:v for k,v in entry.items() if k!="case_ids"};shard["artifact"]=name
         raw=None;observed={}
+        targeted=scope=="all" or (entry["suite"]=="playwright-mobile-walker" and entry["shard"] in (1,3))
+        if not targeted:
+            shard["status"]="NOT_SELECTED_RETEST"
+            for cid in entry["case_ids"]:
+                all_results.append({"suite":entry["suite"],"shard":entry["shard"],"id":cid,"verdict":"NOT_RUN","source_verdict":"NOT_SELECTED_RETEST","duration_ms":None,"error":None})
+            shards.append(shard)
+            continue
+        expected_names.add(name)
         try:
             file=report_path(artifacts/name)
             if not file:raise FileNotFoundError("No report from this shard; setup/timeout/cancellation may have occurred")
@@ -84,22 +93,25 @@ def aggregate(artifacts):
         rows=[r for r in all_results if r["suite"]==suite]
         suites[suite]={"designed":len(rows),**{k:sum(r["verdict"]==status for r in rows) for k,status in (("passed","PASS"),("failed","FAIL"),("not_run","NOT_RUN"))},
                        "infrastructure_blocked":sum(r["source_verdict"]=="BLOCKED" for r in rows)}
-    return {"timestamp_utc":datetime.now(timezone.utc).isoformat(),"scope":"actual hosted native/browser/API result artifacts only",
+    target_rows=[r for r in all_results if r["source_verdict"]!="NOT_SELECTED_RETEST"]
+    return {"timestamp_utc":datetime.now(timezone.utc).isoformat(),"scope":"actual hosted native/browser/API result artifacts only","selection_scope":scope,
+            "targeted":len(target_rows),"target_passed":sum(r["verdict"]=="PASS" for r in target_rows),"target_failed":sum(r["verdict"]=="FAIL" for r in target_rows),"target_not_run":sum(r["verdict"]=="NOT_RUN" for r in target_rows),
+            "target_pass":not errors and all(r["verdict"]=="PASS" for r in target_rows),
             "suite_summary":suites,"integrity_errors":errors,"shards":shards,"cases":all_results,
             "complete_pass":not errors and all(r["verdict"]=="PASS" for r in all_results)}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--artifacts",required=True,type=Path);p.add_argument("--output",required=True,type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--artifacts",required=True,type=Path);p.add_argument("--output",required=True,type=Path);p.add_argument("--scope",choices=("all","walker-shards-1-3"),default="all");args=p.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
-    summary=aggregate(args.artifacts)
+    summary=aggregate(args.artifacts,args.scope)
     (args.output/"aggregate.json").write_text(json.dumps(summary,indent=2)+"\n")
     with (args.output/"aggregate.csv").open("w",encoding="utf-8-sig",newline="") as f:
         writer=csv.DictWriter(f,fieldnames=["suite","shard","id","verdict","source_verdict","duration_ms","error"]);writer.writeheader();writer.writerows(summary["cases"])
     lines=["# Full native risk matrix — hosted aggregate","","No absent, blocked, unselected or invalid result is counted as passed.","","| Suite | Designed | Passed | Failed | Not run | Infra blocked subset |","|---|---:|---:|---:|---:|---:|"]
     for name,data in summary["suite_summary"].items():lines.append(f"| {name} | {data['designed']} | {data['passed']} | {data['failed']} | {data['not_run']} | {data['infrastructure_blocked']} |")
     lines+=["","## Shard integrity",""]+[f"- {s['artifact']}: {s['status']}"+(f" ({s['error']})" if s.get("error") else "") for s in summary["shards"]]
-    lines+=["",f"Complete pass: {summary['complete_pass']}"]
+    lines+=["",f"Selection scope: {summary['selection_scope']}; targeted {summary['targeted']}; targeted passed {summary['target_passed']}; targeted failed {summary['target_failed']}; targeted NOT_RUN {summary['target_not_run']}.",f"Target pass: {summary['target_pass']}",f"Complete full-matrix pass: {summary['complete_pass']}","", "This run is not automatically merged with the original source run."]
     (args.output/"aggregate.md").write_text("\n".join(lines)+"\n")
-    print(json.dumps({"suite_summary":summary["suite_summary"],"integrity_errors":summary["integrity_errors"],"complete_pass":summary["complete_pass"]},indent=2))
-    return int(not summary["complete_pass"])
+    print(json.dumps({"suite_summary":summary["suite_summary"],"integrity_errors":summary["integrity_errors"],"complete_pass":summary["complete_pass"],"targeted":summary["targeted"],"target_pass":summary["target_pass"]},indent=2))
+    return int(not summary["target_pass"])
 if __name__=="__main__":raise SystemExit(main())
