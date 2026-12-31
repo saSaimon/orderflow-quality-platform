@@ -119,7 +119,13 @@ try {
   const spec = matrix ? (cross ? 'cross-matrix.spec.ts' : 'web-matrix.spec.ts') : (cross ? 'cross-surface.spec.ts' : 'web-smoke.spec.ts');
   const args=[playwright,'test',spec];
   if(matrix && filter) args.push('--grep',filter);
-  const result = spawnSync(process.execPath, args, { cwd: suite, env: environment, stdio: 'inherit', timeout: matrix && cross ? 4*60*60_000 : 10*60_000 });
+  let processTimeout=matrix && cross ? 4*60*60_000 : 10*60_000;
+  if(matrix && cross && process.env.ORDERFLOW_MATRIX_GLOBAL_TIMEOUT_MS){
+    const limit=Number(process.env.ORDERFLOW_MATRIX_GLOBAL_TIMEOUT_MS);
+    if(!Number.isInteger(limit)||limit<60_000||limit>4*60*60_000)throw new Error('Invalid native matrix global timeout; choose 60000–14400000 ms.');
+    args.push('--global-timeout',String(limit));processTimeout=limit+60_000;
+  }
+  const result = spawnSync(process.execPath, args, { cwd: suite, env: environment, stdio: 'inherit', timeout: processTimeout });
   if (result.error) throw result.error;
   status = result.status ?? 1;
   let counts = {};

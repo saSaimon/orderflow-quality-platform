@@ -18,3 +18,7 @@ The new [matrix inventory](matrix-inventory.csv) contains 216 unique parameteriz
 ## Hosted failure diagnosis (run 53048245065)
 
 The web job succeeded, native smoke failed before the matrix, and the artifact proves an Android **Pixel Launcher ANR** overlay over the actual OrderFlow login. See `hosted-53048245065-failure.json` and `hosted-53048245065-launcher-anr.png`. This failure is retained; the AOSP/readiness fix requires a new hosted execution to establish success.
+
+## Corrected hosted verification (run 53049213282)
+
+Legacy native 1/1 and expanded native subset 4/4 passed; actual selected IDs are XM-020, XM-091, XM-109, XM-181. The five native Maestro flow JUnit files (XM-109 has two flows) and Playwright JUnit evidence are saved alongside `hosted-53049213282-success.json`. Remaining native matrix cases are not represented as passed.

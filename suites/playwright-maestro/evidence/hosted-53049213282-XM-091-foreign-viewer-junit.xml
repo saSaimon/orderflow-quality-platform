@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="12.082" timestamp="2026-12-31T22:38:01">
+    <testcase id="Native viewer reads own marker, foreign order absent" name="Native viewer reads own marker, foreign order absent" classname="Native viewer reads own marker, foreign order absent" file="flows/matrix/foreign-viewer.yaml" time="12.063" timestamp="2026-12-31T22:38:01" status="SUCCESS">
+      <properties>
+        <property name="tags" value="matrix"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

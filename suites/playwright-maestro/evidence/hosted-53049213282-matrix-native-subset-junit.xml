@@ -1,0 +1,44 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="143.408274">
+<testsuite name="cross-matrix.spec.ts" timestamp="2026-12-31T22:37:25.792Z" hostname="" tests="4" failures="0" skipped="0" time="142.515" errors="0">
+<testcase name="XM-020 web-native-cancel | alpha LAMP qty=2" classname="cross-matrix.spec.ts" time="25.916">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cross-matrix-XM-020-web-native-cancel-alpha-LAMP-qty-2/attachments/cancel-console-381b1cd48c036b4a8a6b279f18368c8e3954c641.log]]
+
+[[ATTACHMENT|artifacts/cross-matrix-XM-020-web-native-cancel-alpha-LAMP-qty-2/attachments/cancel-junit-bbeca522e5c8dbb9061c11d25868dd302a4fbc35.xml]]
+]]>
+</system-out>
+</testcase>
+<testcase name="XM-091 web-other-viewer | alpha LAMP qty=1" classname="cross-matrix.spec.ts" time="22.578">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cross-matrix-XM-091-web-other-viewer-alpha-LAMP-qty-1/attachments/foreign-viewer-console-d66fad5d9f85183c30fc61280c99fb2124a26dad.log]]
+
+[[ATTACHMENT|artifacts/cross-matrix-XM-091-web-other-viewer-alpha-LAMP-qty-1/attachments/foreign-viewer-junit-b41afe4831100b19e689730f8aa368a75049866f.xml]]
+]]>
+</system-out>
+</testcase>
+<testcase name="XM-109 native-web-manager-cancel | alpha LAMP qty=1" classname="cross-matrix.spec.ts" time="58.641">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cross-matrix-XM-109-native-2ffc5-ger-cancel-alpha-LAMP-qty-1/attachments/create-console-65d3baea4778b57c2a324f50c8cd3bd0da928001.log]]
+
+[[ATTACHMENT|artifacts/cross-matrix-XM-109-native-2ffc5-ger-cancel-alpha-LAMP-qty-1/attachments/create-junit-8cac9dc97d1fbc57f43a94c8a961cf42ab02901c.xml]]
+
+[[ATTACHMENT|artifacts/cross-matrix-XM-109-native-2ffc5-ger-cancel-alpha-LAMP-qty-1/attachments/cancelled-manager-console-cb7fb81f63611375a35759fe1ff2f725276f252e.log]]
+
+[[ATTACHMENT|artifacts/cross-matrix-XM-109-native-2ffc5-ger-cancel-alpha-LAMP-qty-1/attachments/cancelled-manager-junit-7f4547d12d42925570112358590c759703c1f745.xml]]
+]]>
+</system-out>
+</testcase>
+<testcase name="XM-181 native-invalid-web-check | alpha LAMP qty=0 zero" classname="cross-matrix.spec.ts" time="35.38">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cross-matrix-XM-181-native-813c9-check-alpha-LAMP-qty-0-zero/attachments/invalid-console-6abf7696610f5b5d7e4aaa0708fdea164a9df2e1.log]]
+
+[[ATTACHMENT|artifacts/cross-matrix-XM-181-native-813c9-check-alpha-LAMP-qty-0-zero/attachments/invalid-junit-e5e8d2b3233b85e6baf8398af364bb8eb2a4de5a.xml]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

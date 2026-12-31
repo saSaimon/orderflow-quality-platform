@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="26.7" timestamp="2026-12-31T22:38:23">
+    <testcase id="Native manager creates real order" name="Native manager creates real order" classname="Native manager creates real order" file="flows/matrix/create.yaml" time="26.687" timestamp="2026-12-31T22:38:23" status="SUCCESS">
+      <properties>
+        <property name="tags" value="matrix"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

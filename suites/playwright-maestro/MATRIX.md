@@ -57,3 +57,7 @@ node --experimental-strip-types scripts/export-inventory.mjs \
 ```
 
 The result per case is one Playwright test case with independently checked UI/API/data/audit evidence, not the number of individual Maestro commands. Overall native matrix execution status remains unverified until native case reports are obtained.
+
+## Corrected hosted run and optional full campaign
+
+[Hosted run 53049213282](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53049213282) passed the legacy native smoke and selected 4/4 expanded native cases (XM-020, XM-091, XM-109, XM-181). See `evidence/hosted-53049213282-success.json` and JUnit XML. Local matrix report remains a historical local-only observation; the remaining 194 native matrix cases are not yet executed in the corrected hosted campaign. See [HOSTED_FULL_MATRIX.md](HOSTED_FULL_MATRIX.md) for the optional manual full execution with strict per-case aggregation.
