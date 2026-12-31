@@ -60,3 +60,20 @@ suites/appium-selenium/.venv/bin/python suites/appium-selenium/risk_runner.py --
 `--group` selects named risk families; `--case` can be repeated for IDs. With no selection flags, the bounded 13-case CI subset is run. A complete matrix may take a long time; the CI intentionally does **not** imply that all 219 cases ran. The risk runner uses a dedicated real native UIAutomator session, Selenium Chromium and direct API/audit reconciliation. Web controls and native accessibility IDs must remain consistent with the app contract. The shipped seed check executes first to avoid the native top-10 list boundary. Each mutating scenario creates unique synthetic fixtures; suites never depend on each other's writes. The actual run writes JSON, JUnit and screenshots for failures. JSON explicitly includes NOT_EXECUTED for all unattempted inventory entries, and setup errors are separate. JUnit records only attempted cases plus any setup error.
 
 **Evidence boundary:** original local Appium/Selenium smoke remains 4/4 actual pass (see `evidence/local-report.json`). Expanded matrix was added afterward: 219 designed/runnable logical cases, 13 selected in CI, 0 expanded full native/browser cases executed locally as of the expansion. A fresh local backend projection independently passed 114 data-driven checks (60 valid price/quantity, 44 rejected inputs, 10 customer normalizations). That is **API-only partial evidence, not a full cross-surface run**. Runtime UI/browser claims require actual report artifacts. No existing or personal emulator was restarted for the expansion.
+
+### Manual hosted full-matrix workflow
+
+For a complete run without using the Mac's emulator, use GitHub Actions → **Native Android full risk matrix (manual shards)** → **Run workflow**. This uses eight independent standard Linux hosted jobs, four per suite, maximum parallelism two and a 60-minute timeout per shard. Each shard has a distinct 54/55-case ID set, fresh synthetic DB and dedicated disposable AVD. Original automatic push CI remains the bounded 13-case selection per suite.
+
+```bash
+# Owner-authorized manual dispatch, after review/publish:
+gh workflow run orderflow-native-full-matrix.yml --repo saSaimon/orderflow-quality-platform --ref main
+# Inspect the run, then download its evidence by verified run ID:
+gh run download <run-id> --repo saSaimon/orderflow-quality-platform --pattern 'risk-*' --dir shard-artifacts
+gh run download <run-id> --repo saSaimon/orderflow-quality-platform --name full-native-risk-aggregate --dir full-risk-aggregate
+# Reconcile independently (same commit as the workflow run):
+python3 suites/appium-selenium/risk_shards.py --output shard-plan.json
+python3 suites/appium-selenium/aggregate_risk_shards.py --artifacts shard-artifacts --output reconciled
+```
+
+Aggregate validates suite/shard metadata, manifest digest, exact selected IDs, no duplicate or off-shard executed IDs, observed verdicts and summary arithmetic. It emits per-suite PASS/FAIL/NOT_RUN totals and exact case IDs; BLOCKED is included in NOT_RUN and tracked separately as an infrastructure attempt. Missing artifacts or failed setups remain NOT_RUN and fail the complete-pass gate. The aggregate is produced even for partial or failed shards where the workflow remains able to run. Case-ID partitioning and aggregation unit fixtures were locally validated; no full hosted execution is implied by that validation.

@@ -37,3 +37,7 @@ suites/appium-selenium/.venv/bin/python suites/playwright-mobile-walker/risk_wal
 Defaults to the bounded 13-case CI selection; explicit `--selection all` or repeatable `--case` / `--group` are available. Isolated execution writes JUnit, JSON with attempted and unexecuted cases, and failure screenshots. This is not a claim of 219 passing tests.
 
 **Evidence boundary:** original local native/Playwright Walker proof remains 3/3 actual scenario passes (39/39 steps, see `evidence/local-report.json`). Expanded 219-case YAML catalogue passed static validation; 0 expanded full native/browser runs locally at the time of expansion. The shared local backend projection passed 114 complete API-only data checks, but those are not Playwright or native passes. The hosted CI subset and subsequent full isolated runs must produce real evidence before counting additional cross-surface cases.
+
+### Manual hosted full-matrix run
+
+The shared **Native Android full risk matrix (manual shards)** GitHub workflow executes this suite's 219 PW-RISK IDs in four disjoint 54/55-case standard hosted Linux jobs, separate from the four Appium/Selenium jobs. Max parallelism is two overall; fresh synthetic database and disposable AVD per shard. Automatic push CI stays bounded at 13 selected cases. See [Appium/Selenium manual workflow instructions](../appium-selenium/README.md#manual-hosted-full-matrix-workflow) for dispatch/download/reconciliation commands. No full-matrix pass is inferred from shard lints, setup, selected IDs or missing artifacts.

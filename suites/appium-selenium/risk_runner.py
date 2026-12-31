@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from uuid import uuid4
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from risk_matrix import catalogue, validate, PRODUCTS
+from risk_shards import select as select_shard, digest
 from mobile_driver import Mobile, SeleniumWeb, api, BASE, DEVICE
 from selenium.webdriver.common.by import By
 from appium.webdriver.common.appiumby import AppiumBy
@@ -237,9 +238,15 @@ class RiskCase:
 def run_matrix(rows,web_factory,folder,argv=None):
     p=argparse.ArgumentParser();p.add_argument("--selection",choices=("ci","all"),default="ci")
     p.add_argument("--case",action="append");p.add_argument("--group",action="append")
-    p.add_argument("--output");p.add_argument("--lint",action="store_true");args=p.parse_args(argv)
+    p.add_argument("--output");p.add_argument("--lint",action="store_true")
+    p.add_argument("--shard-index",type=int);p.add_argument("--shard-count",type=int);args=p.parse_args(argv)
     validate(rows)
-    if args.case:
+    if args.shard_index is not None or args.shard_count is not None:
+        if args.case or args.group or args.selection!="all" or args.shard_index is None or args.shard_count is None:
+            p.error("Sharding requires --selection all --shard-index 0..3 --shard-count 4, without case/group filters")
+        try:selected=select_shard(rows,args.shard_index,args.shard_count)
+        except ValueError as exc:p.error(str(exc))
+    elif args.case:
         invalid=set(args.case)-{r["id"] for r in rows}
         if invalid:p.error(f"Unknown IDs: {sorted(invalid)}")
         selected=[r for r in rows if r["id"] in args.case]
@@ -278,7 +285,8 @@ def run_matrix(rows,web_factory,folder,argv=None):
     executed={r["id"] for r in results}
     remaining=[{**r,"verdict":"NOT_EXECUTED"} for r in rows if r["id"] not in executed]
     report={"suite":folder.name,"timestamp_utc":datetime.now(timezone.utc).isoformat(),"base":BASE,"device":DEVICE,
-            "designed":len(rows),"selected":len(selected),"attempted":len(results),
+            "designed":len(rows),"selected":len(selected),"selected_ids":[r["id"] for r in selected],
+            "manifest_sha256":digest(rows),"shard_index":args.shard_index,"shard_count":args.shard_count,"attempted":len(results),
             "passed":sum(r["verdict"]=="PASS" for r in results),"failed":sum(r["verdict"]=="FAIL" for r in results),
             "blocked":sum(r["verdict"]=="BLOCKED" for r in results),"not_executed":len(remaining),
             "selected_not_executed":len(selected)-len(results),"setup_error":setup_error,"results":results+remaining}
