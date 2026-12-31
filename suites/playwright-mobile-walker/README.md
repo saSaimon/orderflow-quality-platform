@@ -41,3 +41,17 @@ Defaults to the bounded 13-case CI selection; explicit `--selection all` or repe
 ### Manual hosted full-matrix run
 
 The shared **Native Android full risk matrix (manual shards)** GitHub workflow executes this suite's 219 PW-RISK IDs in four disjoint 54/55-case standard hosted Linux jobs, separate from the four Appium/Selenium jobs. Max parallelism is two overall; fresh synthetic database and disposable AVD per shard. Automatic push CI stays bounded at 13 selected cases. See [Appium/Selenium manual workflow instructions](../appium-selenium/README.md#manual-hosted-full-matrix-workflow) for dispatch/download/reconciliation commands. No full-matrix pass is inferred from shard lints, setup, selected IDs or missing artifacts.
+
+### Hosted full matrix infrastructure diagnosis and targeted retest
+
+[Original run 53049470830](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53049470830): Walker 110 PASS, 54 FAIL, 55 NOT_RUN. All four Appium/Selenium shards passed (219/219). Original Walker shard 1 never entered a case because ADB went offline during Appium setup; shard 3's 54 recorded failures were identical native account identity timeouts. First and last failure screenshots show an unrelated **Pixel Launcher isn't responding** modal blocking the synthetic application's login page. These source verdicts remain unchanged; no case is retroactively converted to PASS. See [diagnosis and original screenshots](evidence/hosted-full-53049470830/diagnosis.json).
+
+Manual **Walker targeted infrastructure retest (109 cases)** uses the same unchanged case manifest IDs in shards 1 and 3, but a lean AOSP API34/default emulator image (APK minSDK 26), stable ADB/boot/package-manager and native login readiness checks. The driver fails closed if the exact launcher ANR is observed, saves evidence, and does **not** dismiss system or product dialogs. ADB offline during Appium session setup may be retried only once before any logical case executes. Other errors remain unchanged. A targeted run's aggregate is separate: 109 selected, 329 not selected; it never declares a complete 438-case pass or combines results across commits/environments automatically.
+
+```bash
+gh workflow run orderflow-native-walker-retest.yml --repo saSaimon/orderflow-quality-platform --ref main
+# After verified run completion:
+gh run download <run-id> --repo saSaimon/orderflow-quality-platform --name walker-targeted-retest-aggregate --dir walker-retest-evidence
+```
+
+[Actual targeted retest 53054817666](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53054817666) passed 109/109 selected cases. The original 110 passes and exact 109 targeted passes reconcile the 219 distinct IDs observed passing across both environments; not a single full clean run. See [case reconciliation](evidence/hosted-full-53054817666/reconciliation.json).

@@ -27,3 +27,8 @@ GET / serves a real browser UI. Stable test IDs:
 - [data-testid=previous-page], [data-testid=next-page] and [data-testid=page-label] for default page size 5.
 - [data-testid=message] shows successful action or API validation error; [data-testid=empty-state] no matching orders.
 - Page titles: OrderFlow QA Platform. Use these IDs instead of brittle coordinates.
+
+### Browser asynchronous response ownership
+- Every sign-in/sign-out boundary invalidates the prior session identity, even re-login to the same token. List rendering, pagination, status and error handling belong only to the latest list request in the current session.
+- `order-table` exposes `aria-busy`; `list-status` distinguishes loading and current network failure. Loading and failure clear previous rows and disable pagination, while `empty-state` is reserved for a successful empty result.
+- Delayed mutation responses may represent an already persisted write but must not modify a different session's UI; a successful creation preserves a filter applied after submission. This is a synthetic browser presentation contract, not a production security assertion.
