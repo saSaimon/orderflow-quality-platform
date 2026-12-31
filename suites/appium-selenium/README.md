@@ -22,3 +22,41 @@ Case-level JSON and JUnit XML contain observed status and duration; screenshots 
 
 ## Verified local result
 2026-12-31 UTC / Jan 1, 2027 local: **4/4 actual native Appium + Selenium + REST scenarios passed** on the dedicated Android API 36 emulator, Chromium/Chrome browser and fresh synthetic SQLite database. The second execution found a stale DOM row race in the Selenium test during asynchronous table refresh; explicit fresh-row polling corrected the test, and a third fresh DB execution passed all four cases. See [JSON](evidence/local-report.json) and [JUnit](evidence/local-junit.xml). This is local synthetic evidence, not employer QA, iOS, or additional untested browser/device configurations.
+
+## Expanded executable risk catalogue (219 logical cases)
+
+`risk-manifest.json` is a deterministic scenario inventory; `risk_matrix.py` generates it and the independently executable Playwright/Walker YAML catalogue. No case is inflated by counting individual assertions, browser/device permutations, or repetitions. Exhaustive combinations of the finite quantity domain, three product prices, and two authorization tenants are intentionally tested as actual distinct records. Direct API invalid JSON inputs are distinct from native-form validation because the mobile numeric keyboard cannot express them.
+
+| Group | Cases |
+|---|---:|
+| Valid order creation / exact quantity × SKU × tenant pricing | 60 |
+| Native invalid quantity | 10 |
+| Native invalid customer | 6 |
+| Native valid customer normalization/boundaries | 10 |
+| Cancellation confirmation, dismissal, replay and surface reconciliation | 36 |
+| Identity, roles, tenant isolation, session/account switching | 32 |
+| Direct API input-validation bypass cases | 44 |
+| Idempotency, collisions and viewer write denial | 12 |
+| State guards and immutable audit | 9 |
+| **Total** | **219** |
+
+Run from repository root with previously provisioned suite-local dependencies:
+
+```bash
+# No Android or browser execution: validate deterministic matrix and selection.
+suites/appium-selenium/.venv/bin/python suites/appium-selenium/risk_matrix.py
+suites/appium-selenium/.venv/bin/python suites/appium-selenium/risk_runner.py --lint --selection all
+# Actual local HTTP/SQLite projections, not native/browser runs.
+suites/appium-selenium/.venv/bin/python suites/appium-selenium/test_risk_matrix.py
+# Start only the dedicated synthetic emulator and use the existing isolated run script.
+# Executes original 4+3 scenarios and 13 targeted new cases for each project.
+suites/appium-selenium/run-both.sh
+# Explicit long-running run for both complete catalogues (fresh DB per suite).
+ORDERFLOW_RISK_SELECTION=all suites/appium-selenium/run-both.sh
+# With dedicated backend/Appium/emulator already running, execute chosen Appium cases.
+suites/appium-selenium/.venv/bin/python suites/appium-selenium/risk_runner.py --case AS-RISK-001 --output /tmp/orderflow-appium-example
+```
+
+`--group` selects named risk families; `--case` can be repeated for IDs. With no selection flags, the bounded 13-case CI subset is run. A complete matrix may take a long time; the CI intentionally does **not** imply that all 219 cases ran. The risk runner uses a dedicated real native UIAutomator session, Selenium Chromium and direct API/audit reconciliation. Web controls and native accessibility IDs must remain consistent with the app contract. The shipped seed check executes first to avoid the native top-10 list boundary. Each mutating scenario creates unique synthetic fixtures; suites never depend on each other's writes. The actual run writes JSON, JUnit and screenshots for failures. JSON explicitly includes NOT_EXECUTED for all unattempted inventory entries, and setup errors are separate. JUnit records only attempted cases plus any setup error.
+
+**Evidence boundary:** original local Appium/Selenium smoke remains 4/4 actual pass (see `evidence/local-report.json`). Expanded matrix was added afterward: 219 designed/runnable logical cases, 13 selected in CI, 0 expanded full native/browser cases executed locally as of the expansion. A fresh local backend projection independently passed 114 data-driven checks (60 valid price/quantity, 44 rejected inputs, 10 customer normalizations). That is **API-only partial evidence, not a full cross-surface run**. Runtime UI/browser claims require actual report artifacts. No existing or personal emulator was restarted for the expansion.

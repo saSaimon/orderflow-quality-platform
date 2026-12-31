@@ -62,6 +62,10 @@ The runner validates the emulator, verifies the local APK exists, installs only 
 
 Optional environment: `MAESTRO_BIN`, `ORDERFLOW_ADB`, `ORDERFLOW_CHROME_CHANNEL=chrome` (installed Chrome), `PYTHON`. Full mode is intentionally blocked unless a test-owned emulator is explicitly selected. No test result is fabricated if the emulator is unavailable.
 
+## Expanded regression inventory
+
+See [MATRIX.md](MATRIX.md) for 216 new executable cases (198 native cross-surface and 18 browser/API), case IDs and selective runs, and actual-vs-unexecuted evidence. Browser-only expanded matrix: `npm run test:matrix-web`; native matrix: `npm run test:matrix` with an explicit disposable emulator and `ORDERFLOW_CASE_FILTER`.
+
 ## Reports and CI
 
 Each run writes `.runs/<mode>-<timestamp>/`:

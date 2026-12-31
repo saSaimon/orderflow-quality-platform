@@ -1,0 +1,2214 @@
+[
+  {
+    "id": "OF-001",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 1
+    }
+  },
+  {
+    "id": "OF-002",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 2
+    }
+  },
+  {
+    "id": "OF-003",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 3
+    }
+  },
+  {
+    "id": "OF-004",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 4
+    }
+  },
+  {
+    "id": "OF-005",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 5
+    }
+  },
+  {
+    "id": "OF-006",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 6
+    }
+  },
+  {
+    "id": "OF-007",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 7
+    }
+  },
+  {
+    "id": "OF-008",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 8
+    }
+  },
+  {
+    "id": "OF-009",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 9
+    }
+  },
+  {
+    "id": "OF-010",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": 10
+    }
+  },
+  {
+    "id": "OF-011",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 1
+    }
+  },
+  {
+    "id": "OF-012",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 2
+    }
+  },
+  {
+    "id": "OF-013",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 3
+    }
+  },
+  {
+    "id": "OF-014",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 4
+    }
+  },
+  {
+    "id": "OF-015",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 5
+    }
+  },
+  {
+    "id": "OF-016",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 6
+    }
+  },
+  {
+    "id": "OF-017",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 7
+    }
+  },
+  {
+    "id": "OF-018",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 8
+    }
+  },
+  {
+    "id": "OF-019",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 9
+    }
+  },
+  {
+    "id": "OF-020",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": 10
+    }
+  },
+  {
+    "id": "OF-021",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 1
+    }
+  },
+  {
+    "id": "OF-022",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 2
+    }
+  },
+  {
+    "id": "OF-023",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 3
+    }
+  },
+  {
+    "id": "OF-024",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 4
+    }
+  },
+  {
+    "id": "OF-025",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 5
+    }
+  },
+  {
+    "id": "OF-026",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 6
+    }
+  },
+  {
+    "id": "OF-027",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 7
+    }
+  },
+  {
+    "id": "OF-028",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 8
+    }
+  },
+  {
+    "id": "OF-029",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 9
+    }
+  },
+  {
+    "id": "OF-030",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": 10
+    }
+  },
+  {
+    "id": "OF-031",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 1
+    }
+  },
+  {
+    "id": "OF-032",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 2
+    }
+  },
+  {
+    "id": "OF-033",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 3
+    }
+  },
+  {
+    "id": "OF-034",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 4
+    }
+  },
+  {
+    "id": "OF-035",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 5
+    }
+  },
+  {
+    "id": "OF-036",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 6
+    }
+  },
+  {
+    "id": "OF-037",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 7
+    }
+  },
+  {
+    "id": "OF-038",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 8
+    }
+  },
+  {
+    "id": "OF-039",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 9
+    }
+  },
+  {
+    "id": "OF-040",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": 10
+    }
+  },
+  {
+    "id": "OF-041",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 1
+    }
+  },
+  {
+    "id": "OF-042",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 2
+    }
+  },
+  {
+    "id": "OF-043",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 3
+    }
+  },
+  {
+    "id": "OF-044",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 4
+    }
+  },
+  {
+    "id": "OF-045",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 5
+    }
+  },
+  {
+    "id": "OF-046",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 6
+    }
+  },
+  {
+    "id": "OF-047",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 7
+    }
+  },
+  {
+    "id": "OF-048",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 8
+    }
+  },
+  {
+    "id": "OF-049",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 9
+    }
+  },
+  {
+    "id": "OF-050",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": 10
+    }
+  },
+  {
+    "id": "OF-051",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 1
+    }
+  },
+  {
+    "id": "OF-052",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 2
+    }
+  },
+  {
+    "id": "OF-053",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 3
+    }
+  },
+  {
+    "id": "OF-054",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 4
+    }
+  },
+  {
+    "id": "OF-055",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 5
+    }
+  },
+  {
+    "id": "OF-056",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 6
+    }
+  },
+  {
+    "id": "OF-057",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 7
+    }
+  },
+  {
+    "id": "OF-058",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 8
+    }
+  },
+  {
+    "id": "OF-059",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 9
+    }
+  },
+  {
+    "id": "OF-060",
+    "category": "create-quantity",
+    "risk": "Price/quantity persistence and boundary",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": 10
+    }
+  },
+  {
+    "id": "OF-061",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": "-1"
+    }
+  },
+  {
+    "id": "OF-062",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": "0"
+    }
+  },
+  {
+    "id": "OF-063",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": "11"
+    }
+  },
+  {
+    "id": "OF-064",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": "1.5"
+    }
+  },
+  {
+    "id": "OF-065",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "qty": ""
+    }
+  },
+  {
+    "id": "OF-066",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": "-1"
+    }
+  },
+  {
+    "id": "OF-067",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": "0"
+    }
+  },
+  {
+    "id": "OF-068",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": "11"
+    }
+  },
+  {
+    "id": "OF-069",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": "1.5"
+    }
+  },
+  {
+    "id": "OF-070",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "qty": ""
+    }
+  },
+  {
+    "id": "OF-071",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": "-1"
+    }
+  },
+  {
+    "id": "OF-072",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": "0"
+    }
+  },
+  {
+    "id": "OF-073",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": "11"
+    }
+  },
+  {
+    "id": "OF-074",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": "1.5"
+    }
+  },
+  {
+    "id": "OF-075",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "qty": ""
+    }
+  },
+  {
+    "id": "OF-076",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": "-1"
+    }
+  },
+  {
+    "id": "OF-077",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": "0"
+    }
+  },
+  {
+    "id": "OF-078",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": "11"
+    }
+  },
+  {
+    "id": "OF-079",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": "1.5"
+    }
+  },
+  {
+    "id": "OF-080",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "qty": ""
+    }
+  },
+  {
+    "id": "OF-081",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": "-1"
+    }
+  },
+  {
+    "id": "OF-082",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": "0"
+    }
+  },
+  {
+    "id": "OF-083",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": "11"
+    }
+  },
+  {
+    "id": "OF-084",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": "1.5"
+    }
+  },
+  {
+    "id": "OF-085",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "qty": ""
+    }
+  },
+  {
+    "id": "OF-086",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": "-1"
+    }
+  },
+  {
+    "id": "OF-087",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": "0"
+    }
+  },
+  {
+    "id": "OF-088",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": "11"
+    }
+  },
+  {
+    "id": "OF-089",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": "1.5"
+    }
+  },
+  {
+    "id": "OF-090",
+    "category": "invalid-quantity",
+    "risk": "Invalid numeric boundary, no write, corrected retry",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "qty": ""
+    }
+  },
+  {
+    "id": "OF-091",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "alpha",
+      "kind": "one-character"
+    }
+  },
+  {
+    "id": "OF-092",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "alpha",
+      "kind": "max-120"
+    }
+  },
+  {
+    "id": "OF-093",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "alpha",
+      "kind": "trim-spaces"
+    }
+  },
+  {
+    "id": "OF-094",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "alpha",
+      "kind": "unicode"
+    }
+  },
+  {
+    "id": "OF-095",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "alpha",
+      "kind": "blank"
+    }
+  },
+  {
+    "id": "OF-096",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "alpha",
+      "kind": "spaces-only"
+    }
+  },
+  {
+    "id": "OF-097",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "beta",
+      "kind": "one-character"
+    }
+  },
+  {
+    "id": "OF-098",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "beta",
+      "kind": "max-120"
+    }
+  },
+  {
+    "id": "OF-099",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "beta",
+      "kind": "trim-spaces"
+    }
+  },
+  {
+    "id": "OF-100",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "beta",
+      "kind": "unicode"
+    }
+  },
+  {
+    "id": "OF-101",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "beta",
+      "kind": "blank"
+    }
+  },
+  {
+    "id": "OF-102",
+    "category": "customer-validation",
+    "risk": "Customer normalization, accepted length and missing data",
+    "parameters": {
+      "tenant": "beta",
+      "kind": "spaces-only"
+    }
+  },
+  {
+    "id": "OF-103",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "customer-exact"
+    }
+  },
+  {
+    "id": "OF-104",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "customer-partial"
+    }
+  },
+  {
+    "id": "OF-105",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "customer-upcase"
+    }
+  },
+  {
+    "id": "OF-106",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "customer-lowcase"
+    }
+  },
+  {
+    "id": "OF-107",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "customer-trimmed"
+    }
+  },
+  {
+    "id": "OF-108",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "id-exact"
+    }
+  },
+  {
+    "id": "OF-109",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "id-partial"
+    }
+  },
+  {
+    "id": "OF-110",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "kind": "no-match"
+    }
+  },
+  {
+    "id": "OF-111",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "customer-exact"
+    }
+  },
+  {
+    "id": "OF-112",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "customer-partial"
+    }
+  },
+  {
+    "id": "OF-113",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "customer-upcase"
+    }
+  },
+  {
+    "id": "OF-114",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "customer-lowcase"
+    }
+  },
+  {
+    "id": "OF-115",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "customer-trimmed"
+    }
+  },
+  {
+    "id": "OF-116",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "id-exact"
+    }
+  },
+  {
+    "id": "OF-117",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "id-partial"
+    }
+  },
+  {
+    "id": "OF-118",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "kind": "no-match"
+    }
+  },
+  {
+    "id": "OF-119",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "customer-exact"
+    }
+  },
+  {
+    "id": "OF-120",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "customer-partial"
+    }
+  },
+  {
+    "id": "OF-121",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "customer-upcase"
+    }
+  },
+  {
+    "id": "OF-122",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "customer-lowcase"
+    }
+  },
+  {
+    "id": "OF-123",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "customer-trimmed"
+    }
+  },
+  {
+    "id": "OF-124",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "id-exact"
+    }
+  },
+  {
+    "id": "OF-125",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "id-partial"
+    }
+  },
+  {
+    "id": "OF-126",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "kind": "no-match"
+    }
+  },
+  {
+    "id": "OF-127",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "customer-exact"
+    }
+  },
+  {
+    "id": "OF-128",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "customer-partial"
+    }
+  },
+  {
+    "id": "OF-129",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "customer-upcase"
+    }
+  },
+  {
+    "id": "OF-130",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "customer-lowcase"
+    }
+  },
+  {
+    "id": "OF-131",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "customer-trimmed"
+    }
+  },
+  {
+    "id": "OF-132",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "id-exact"
+    }
+  },
+  {
+    "id": "OF-133",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "id-partial"
+    }
+  },
+  {
+    "id": "OF-134",
+    "category": "search",
+    "risk": "Search matching, tenant access, case/whitespace semantics",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "kind": "no-match"
+    }
+  },
+  {
+    "id": "OF-135",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "sku": "LAMP",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-136",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "sku": "LAMP",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-137",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "sku": "MUG",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-138",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "sku": "MUG",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-139",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "sku": "CABLE",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-140",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "sku": "CABLE",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-141",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "sku": "LAMP",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-142",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "sku": "LAMP",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-143",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "sku": "MUG",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-144",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "sku": "MUG",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-145",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "sku": "CABLE",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-146",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "sku": "CABLE",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-147",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "sku": "LAMP",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-148",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "sku": "LAMP",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-149",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "sku": "MUG",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-150",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "sku": "MUG",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-151",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "sku": "CABLE",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-152",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "sku": "CABLE",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-153",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "sku": "LAMP",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-154",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "sku": "LAMP",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-155",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "sku": "MUG",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-156",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "sku": "MUG",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-157",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "sku": "CABLE",
+      "state": "processing"
+    }
+  },
+  {
+    "id": "OF-158",
+    "category": "role-state",
+    "risk": "Role permissions, lifecycle action and tenant isolation",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "sku": "CABLE",
+      "state": "cancelled"
+    }
+  },
+  {
+    "id": "OF-159",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "kind": "confirm"
+    }
+  },
+  {
+    "id": "OF-160",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "kind": "dismiss-confirm"
+    }
+  },
+  {
+    "id": "OF-161",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "kind": "filter-abandons"
+    }
+  },
+  {
+    "id": "OF-162",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "kind": "logout-abandons"
+    }
+  },
+  {
+    "id": "OF-163",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "kind": "confirm"
+    }
+  },
+  {
+    "id": "OF-164",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "kind": "dismiss-confirm"
+    }
+  },
+  {
+    "id": "OF-165",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "kind": "filter-abandons"
+    }
+  },
+  {
+    "id": "OF-166",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "kind": "logout-abandons"
+    }
+  },
+  {
+    "id": "OF-167",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "kind": "confirm"
+    }
+  },
+  {
+    "id": "OF-168",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "kind": "dismiss-confirm"
+    }
+  },
+  {
+    "id": "OF-169",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "kind": "filter-abandons"
+    }
+  },
+  {
+    "id": "OF-170",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "kind": "logout-abandons"
+    }
+  },
+  {
+    "id": "OF-171",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "kind": "confirm"
+    }
+  },
+  {
+    "id": "OF-172",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "kind": "dismiss-confirm"
+    }
+  },
+  {
+    "id": "OF-173",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "kind": "filter-abandons"
+    }
+  },
+  {
+    "id": "OF-174",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "kind": "logout-abandons"
+    }
+  },
+  {
+    "id": "OF-175",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "kind": "confirm"
+    }
+  },
+  {
+    "id": "OF-176",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "kind": "dismiss-confirm"
+    }
+  },
+  {
+    "id": "OF-177",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "kind": "filter-abandons"
+    }
+  },
+  {
+    "id": "OF-178",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "kind": "logout-abandons"
+    }
+  },
+  {
+    "id": "OF-179",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "kind": "confirm"
+    }
+  },
+  {
+    "id": "OF-180",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "kind": "dismiss-confirm"
+    }
+  },
+  {
+    "id": "OF-181",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "kind": "filter-abandons"
+    }
+  },
+  {
+    "id": "OF-182",
+    "category": "cancel-lifecycle",
+    "risk": "Cancellation state transition or safe abandonment, exact audit",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "kind": "logout-abandons"
+    }
+  },
+  {
+    "id": "OF-183",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "count": 0
+    }
+  },
+  {
+    "id": "OF-184",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "count": 1
+    }
+  },
+  {
+    "id": "OF-185",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "count": 5
+    }
+  },
+  {
+    "id": "OF-186",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "count": 6
+    }
+  },
+  {
+    "id": "OF-187",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "count": 11
+    }
+  },
+  {
+    "id": "OF-188",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "count": 0
+    }
+  },
+  {
+    "id": "OF-189",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "count": 1
+    }
+  },
+  {
+    "id": "OF-190",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "count": 5
+    }
+  },
+  {
+    "id": "OF-191",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "count": 6
+    }
+  },
+  {
+    "id": "OF-192",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "count": 11
+    }
+  },
+  {
+    "id": "OF-193",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "count": 0
+    }
+  },
+  {
+    "id": "OF-194",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "count": 1
+    }
+  },
+  {
+    "id": "OF-195",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "count": 5
+    }
+  },
+  {
+    "id": "OF-196",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "count": 6
+    }
+  },
+  {
+    "id": "OF-197",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "count": 11
+    }
+  },
+  {
+    "id": "OF-198",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "count": 0
+    }
+  },
+  {
+    "id": "OF-199",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "count": 1
+    }
+  },
+  {
+    "id": "OF-200",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "count": 5
+    }
+  },
+  {
+    "id": "OF-201",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "count": 6
+    }
+  },
+  {
+    "id": "OF-202",
+    "category": "pagination",
+    "risk": "Exact page size/ordering, no duplicate rows, terminal controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "count": 11
+    }
+  },
+  {
+    "id": "OF-203",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "kind": "replay"
+    }
+  },
+  {
+    "id": "OF-204",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "kind": "payload-conflict"
+    }
+  },
+  {
+    "id": "OF-205",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "kind": "other-tenant-key"
+    }
+  },
+  {
+    "id": "OF-206",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "kind": "replay"
+    }
+  },
+  {
+    "id": "OF-207",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "kind": "payload-conflict"
+    }
+  },
+  {
+    "id": "OF-208",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "kind": "other-tenant-key"
+    }
+  },
+  {
+    "id": "OF-209",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "kind": "replay"
+    }
+  },
+  {
+    "id": "OF-210",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "kind": "payload-conflict"
+    }
+  },
+  {
+    "id": "OF-211",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "kind": "other-tenant-key"
+    }
+  },
+  {
+    "id": "OF-212",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "kind": "replay"
+    }
+  },
+  {
+    "id": "OF-213",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "kind": "payload-conflict"
+    }
+  },
+  {
+    "id": "OF-214",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "kind": "other-tenant-key"
+    }
+  },
+  {
+    "id": "OF-215",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "kind": "replay"
+    }
+  },
+  {
+    "id": "OF-216",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "kind": "payload-conflict"
+    }
+  },
+  {
+    "id": "OF-217",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "kind": "other-tenant-key"
+    }
+  },
+  {
+    "id": "OF-218",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "kind": "replay"
+    }
+  },
+  {
+    "id": "OF-219",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "kind": "payload-conflict"
+    }
+  },
+  {
+    "id": "OF-220",
+    "category": "idempotency",
+    "risk": "One order/audit per tenant and key; payload conflict",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "kind": "other-tenant-key"
+    }
+  }
+]

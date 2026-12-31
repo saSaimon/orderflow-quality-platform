@@ -1,0 +1,19 @@
+{
+  "suite": "Playwright TypeScript + Maestro cross-surface",
+  "mode": "web-matrix",
+  "started_utc": "2026-12-31T22:17:30.902Z",
+  "completed_utc": "2026-12-31T22:17:44.811Z",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "test_counts": {
+    "expected": 18,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "duration_ms": 13356.49
+  },
+  "browser": "chrome",
+  "maestro_version": null,
+  "case_filter": "all web cases",
+  "note": "Actual web/API only; no mobile test executed."
+}

@@ -1,30 +1,59 @@
 # OrderFlow API contract & lifecycle automation
 
-Runnable Python framework with black-box API assertions and a read-only storage oracle using typed HTTP client + unittest. It starts the **actual** local OrderFlow HTTP/SQLite application with an isolated database; no fake request responses. No packages required beyond Python 3.14/3.15. Only loopback HTTP is accepted.
+A runnable Python framework with typed HTTP client, unittest, and independent read-only SQLite reconciliation. It starts the real local OrderFlow HTTP/SQLite application with a fresh database, rather than faking responses. No third-party Python packages or external services are required.
 
-## Run
+## Run the expanded matrix
 
-From repository root:
+From the repository root:
+
 ```bash
-python3.15 suites/api-automation/run.py --port 8776 --output suites/api-automation/runs/run-01
+python3.15 suites/api-automation/run.py --port 8786 --output suites/api-automation/runs/matrix
+python3.15 suites/api-automation/render_matrix_report.py suites/api-automation/runs/matrix/report.json --output suites/api-automation/runs/matrix/index.html
 ```
-The runner refuses an occupied port, starts a fresh temporary database, waits for health, generates JSON/JUnit and terminates only its own server. Server logs are kept in ignored run folders. The test case count is determined by the actual run (not predeclared). Exit 1 blocks the gate for any failure, error, skip or missing case record.
 
-## Coverage
+The runner rejects an occupied port, creates a disposable isolated DB, waits for HTTP health, and stops only its own server. An exit code of 1 blocks the gate if any case fails, errors, skips or does not execute. JSON contains each case ID, title, risk area, measured HTTP status for each actual step and expected/actual database row changes. JUnit contains one test case per logical scenario.
 
-- Public health, all protected routes with missing/invalid authentication, catalog and seed contract.
-- Tenant isolation (search, list, detail, events, cancellation), RBAC and writes denied to viewers.
-- Created order fields, product total calculation, independent read-back and audit event reconciliation.
-- Same-key replay and changed-payload conflict, same key in distinct tenants, 8 concurrent same-key requests (exactly one create; seven replay responses; one stored record and event).
-- Invalid SKU, quantities, customer and idempotency header; malformed JSON; quantity boundaries; pagination/status/search.
-- Explicit cancellation confirmation, shipped/cancelled state transition rejection, cancelled-order persisted state and exact event count.
+## Case design
 
-Assertions are HTTP status + structured body + independent follow-up reads. The final case also reconciles actual orders, idempotency and events tables through a read-only SQLite connection to the runner-owned temporary database. This is a synthetic local fixture, not a production assessment or real customer data. Reported duration is execution time, not a load-testing SLA. See `evidence/` for actual executed report, and `runs/` for new runs.
+**249 independently scheduled, executable case IDs** in [case_matrix.json](case_matrix.json). The same reviewed risk model is separately executed by the Postman/Newman framework; these are not 498 distinct business scenarios. HTTP calls, assertions and repeated runtime runs do not inflate case counts.
 
-## Actual local evidence
+| Risk group | Logical cases |
+| --- | ---: |
+| Authentication | 25 |
+| Authorization / tenant isolation | 30 |
+| Quantity validation | 17 |
+| Customer validation | 13 |
+| SKU validation | 12 |
+| Invalid/missing body | 14 |
+| Invalid idempotency key | 5 |
+| Valid order creation and boundaries | 27 |
+| Replay, conflict, key tenancy | 20 |
+| Cancellation and audit | 31 |
+| Query validation | 19 |
+| Search | 24 |
+| Pagination | 12 |
+| **Total** | **249** |
 
-- Python 3.15.3: [24/24 PASS](evidence/report.json) and [JUnit](evidence/junit.xml).
-- Python 3.14.11: [24/24 PASS](evidence/report-python314.json) and [JUnit](evidence/junit-python314.xml).
-- [HTML report](evidence/index.html) and [concurrency diagnosis](evidence/diagnostic.md) showing the pre-fix blocked result and final independent reruns.
+Each multi-step scenario uses real order IDs from the create response where applicable. Positive paths check exact totals, state, authorized read-back and events. Negative paths verify response errors and no unintended order/event/request changes through per-case DB deltas. Expected fixtures, risk partitions and explicit assertions are declared in [build_matrix.py](build_matrix.py); the manifest is not an execution log. Deterministic regeneration:
 
-Generate the HTML view from a real report: `python3.15 suites/api-automation/render_report.py suites/api-automation/evidence/report.json --output suites/api-automation/evidence/index.html`.
+```bash
+python3.15 suites/api-automation/build_matrix.py
+python3.15 suites/postman-newman/build_matrix_collection.py
+```
+
+## Actual expanded execution evidence
+
+- Python 3.15.3: **249/249 PASS**, [interactive HTML](evidence/matrix/index.html), [JSON](evidence/matrix/report.json), [logical JUnit](evidence/matrix/junit.xml).
+- Python 3.14.11: **249/249 PASS**, [JSON](evidence/matrix/report-python314.json), [logical JUnit](evidence/matrix/junit-python314.xml).
+
+## Original baseline and concurrency diagnosis
+
+The original 24-case contract suite remains separately executable:
+
+```bash
+python3.15 suites/api-automation/run.py --suite baseline --port 8786 --output suites/api-automation/runs/baseline
+```
+
+Original evidence: [Python 3.15.3 24/24](evidence/report.json), [Python 3.14.11 24/24](evidence/report-python314.json), [HTML](evidence/index.html), [concurrency diagnosis](evidence/diagnostic.md). Its 8-thread same-key race verifies exactly one create, seven replays and one audit event. Original cases overlap with portions of the matrix and must not be added to the expanded case count as new risk coverage.
+
+All results apply to the included fictional local fixture only. No employer data, real credentials, external network or production performance claims.

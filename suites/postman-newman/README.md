@@ -1,30 +1,47 @@
-# Postman collection & Newman CLI regression
+# OrderFlow Postman & Newman API automation
 
-A versioned Postman v2.1 collection drives a **real** loopback OrderFlow API and disposable SQLite database. This is a portable multi-request Postman collection flow (not a paid visual Postman Flows workspace). It transfers response variables, checks negative paths, independently verifies records and reconciles audit events. The package-lock.json pins Newman and transitive dependencies.
+Versioned Postman v2.1 collections execute the real local OrderFlow HTTP/SQLite application, using response IDs, exact state, negative paths, authorization rules and audit reconciliation. Newman 6.2.3 is installed only in its project directory with the checked-in package lock. This is a Postman collection flow, not a paid visual Postman Flows workspace.
 
-## Run with CLI and regenerate
+## Run the complete risk matrix
+
 From repository root:
+
 ```bash
 npm ci --prefix suites/postman-newman
-python3.15 suites/postman-newman/run.py --port 8777 --output suites/postman-newman/runs/run-01
+python3.15 suites/postman-newman/run_matrix.py --port 8787 --output suites/postman-newman/runs/matrix
+python3.15 suites/api-automation/render_matrix_report.py suites/postman-newman/runs/matrix/report.json --output suites/postman-newman/runs/matrix/index.html
 ```
-The runner checks the port, starts only its own fixture, waits for HTTP health, launches the local Newman executable, saves CLI JSON and JUnit, and terminates its server. Exit status is a release gate; a partial/no-assertion execution cannot pass. The concise report.json preserves actual response status, elapsed duration and assertion outcomes without publishing raw request data.
 
-Import the collection and local environment into Postman if you prefer the UI. Start the local application with a fresh DB on port 8777, select the local environment, run the collection **from the beginning in order**. The health pre-request generates a unique GUID for each flow; order ID and snapshot are taken from the actual create response. Do not run this collection against real services.
+The runner creates an isolated disposable database, waits for health and invokes the actual Newman CLI. The report groups actual executions by unique case ID, validates every expected request step and assertion, and reconciles final DB row deltas and audit/request integrity. Missing execution/assertion evidence is blocked, not passed. Raw CLI and assertion-level reports are kept in ignored run folders; the logical JUnit and compact JSON expose all individual case results.
 
-To regenerate the checked-in JSON files:
+## Import and understand
+
+Import [OrderFlow.matrix.postman_collection.json](OrderFlow.matrix.postman_collection.json) into Postman. Each folder is one independently identified scenario; request steps and assertions are not separate test cases. The default baseUrl is loopback port 8787. Start the local app with a **fresh** database before running the complete collection in order. The CLI runner handles that automatically; never point the collection at external or production services.
+
+The [shared 249-case manifest](../api-automation/case_matrix.json) is produced deterministically from documented risk categories: authentication/tenant isolation, SKU/customer/quantity/body/key boundaries, order creation, key conflict/replay, cancellation, audit, search/filter and pagination. This is the same risk catalogue executed independently in two different frameworks, not 498 separate scenarios. Collection generation:
+
 ```bash
-python3.15 suites/postman-newman/build_collection.py
+python3.15 suites/api-automation/build_matrix.py
+python3.15 suites/postman-newman/build_matrix_collection.py
 ```
 
-## Flow
+## Actual expanded results
 
-Health + GUID-scoped test data → authentication/RBAC + catalog → create and capture response → independent GET → replay + conflicting key → list and event reconciliation → tenant/viewer denial → invalid payloads with no persisted writes → pagination setup and assert no gaps/duplicates → confirmed cancellation → independent state and events → verify filters.
+Newman 6.2.3 / Node v26.15.0 on the local synthetic app:
 
-The included environment values are **fictional local fixtures**, not actual authentication credentials. Run reports are synthetic tests against the included app and should not be presented as production results or latency SLAs.
+- **249/249 logical cases passed**, 0 failures, 0 blocked.
+- 450 real HTTP requests and 1,350 assertions passed. These counts are not test case counts.
+- Database changes exactly matched expectations: 78 orders, 87 audit events, 78 idempotency records; 0 detected orphan records or duplicate/missing required audit events.
+- [Case-level HTML](evidence/matrix/index.html) · [JSON](evidence/matrix/report.json) · [logical-case JUnit](evidence/matrix/junit.xml).
 
-## Actual local evidence
+## Original sequential flow
 
-Newman 6.2.3 on Node v26.15.0: 39/39 requests executed and 117/117 assertions passed, no failures. [JSON report](evidence/report.json) · [JUnit](evidence/junit.xml) · [HTML report](evidence/index.html). HTTP failure statuses here are intentional contract checks; assertion outcomes determine the verdict.
+The original 39-request collection remains separately available with its local environment and GUID-scoped flow variables.
 
-Generate the HTML view from a real report: `python3.15 suites/postman-newman/render_report.py suites/postman-newman/evidence/report.json --output suites/postman-newman/evidence/index.html`.
+```bash
+python3.15 suites/postman-newman/run.py --port 8787 --output suites/postman-newman/runs/baseline
+```
+
+The separate original run had **39 HTTP requests, 117 assertion passes**, not 39 independent business cases: [JSON](evidence/report.json), [JUnit](evidence/junit.xml), [HTML](evidence/index.html).
+
+All headers/tokens are fictional, scoped to loopback, and results describe the included local fixture only.

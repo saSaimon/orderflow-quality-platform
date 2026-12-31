@@ -37,7 +37,11 @@ Each framework has its own runnable entry point, scope, evidence and setup in it
 - Local-only artifacts, dependency caches, APK builds, and databases are ignored.
 - Report failures and blockers rather than claiming unexecuted tests passed.
 
-## Executed framework projects
+## Framework projects and expanded test evidence
+
+The [expanded risk matrix](docs/PORTFOLIO_RESULTS.md#expanded-risk-matrix--january-2027) contains 200–300 independently identified logical cases per expanded framework. See execution scope and unexecuted native coverage before interpreting totals.
+
+### Original executed baseline
 
 | Project | Source | Local result snapshot |
 |---|---|---|
@@ -55,4 +59,4 @@ Each framework has its own runnable entry point, scope, evidence and setup in it
 
 Each framework has its own run command and evidence; product, automation and infrastructure failures are kept distinct. Hosted CI is separate from local observations.
 
-**Verified hosted execution:** [Playwright Python 44/44](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281945), [Playwright TypeScript 44/44](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281836), [Selenium Grid 14/14](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281917), [API/Newman CI](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281844) and [k6 CI](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281860) passed. Native mobile local evidence remains verified; the initial hosted SDK setup issue has been corrected for rerun.
+**Verified hosted execution:** [Playwright Python 44/44](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281945), [Playwright TypeScript 44/44](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281836), [Selenium Grid 14/14](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281917), [API/Newman CI](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281844) and [k6 CI](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281860) passed. Native baselines also passed in hosted CI: [Appium/Walker 7/7](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045550971) and [Maestro: 1/1 native, 2/2 web](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045788972). Expanded native cases are distinct.

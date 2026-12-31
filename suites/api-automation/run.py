@@ -3,6 +3,7 @@
 import argparse
 import datetime as dt
 import json
+import hashlib
 import os
 from pathlib import Path
 import socket
@@ -31,6 +32,8 @@ class EvidenceResult(unittest.TextTestResult):
             outcome = "ERROR" if "ERROR" in {old["outcome"], outcome} else "FAIL"
             detail = "; ".join(x for x in (old["detail"], detail) if x)
         self.cases[test.id()] = {"case": test.id(), "outcome": outcome, "milliseconds": round((time.perf_counter()-self.started[test.id()])*1000,3), "detail":detail}
+        if hasattr(test,"observed"):
+            self.cases[test.id()].update(observed_steps=test.observed,db_actual=test.db_actual)
     def addSuccess(self, test):
         self.record(test, "PASS")
         super().addSuccess(test)
@@ -61,7 +64,8 @@ def junit(path, cases, summary):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--port", type=int, default=8776)
+    p.add_argument("--port", type=int, default=8786)
+    p.add_argument("--suite",choices=("matrix","baseline"),default="matrix")
     p.add_argument("--output", type=Path, default=HERE/"runs"/"latest")
     args = p.parse_args()
     output = args.output.resolve()
@@ -89,13 +93,19 @@ def main():
                 raise RuntimeError("Fixture health timeout")
             os.environ["ORDERFLOW_BASE_URL"] = base
             os.environ["ORDERFLOW_DB_PATH"] = str(db)
-            suite = unittest.defaultTestLoader.discover(str(HERE/"tests"), pattern="test_*.py")
+            suite = unittest.defaultTestLoader.discover(str(HERE/"tests"), pattern="test_matrix.py" if args.suite=="matrix" else "test_contract.py")
             result = unittest.TextTestRunner(verbosity=2, resultclass=EvidenceResult).run(suite)
             cases = list(result.cases.values())
-            gate = result.wasSuccessful() and len(cases)==result.testsRun and all(c["outcome"]=="PASS" for c in cases)
+            if args.suite=="matrix":
+                manifest=json.loads((HERE/"case_matrix.json").read_text())["cases"]
+                by_name={"test_"+x["id"].replace("-","_"):x for x in manifest}
+                for row in cases:
+                    spec=by_name[row["case"].rsplit(".",1)[-1]]
+                    row.update(case_id=spec["id"],group=spec["group"],title=spec["title"],steps=len(spec["steps"]),db_expected=spec["db_delta"])
+            gate = (args.suite!="matrix" or result.testsRun==len(manifest)) and result.wasSuccessful() and len(cases)==result.testsRun and all(c["outcome"]=="PASS" for c in cases)
             summary = {"project":"OrderFlow API contract","timestamp_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
-                       "python":sys.version.split()[0],"scope":"Real HTTP + one read-only storage oracle on fresh disposable SQLite; synthetic test data only",
-                       "scheduled":result.testsRun,"passed":sum(c["outcome"]=="PASS" for c in cases),
+                       "python":sys.version.split()[0],"scope":"Real HTTP and read-only SQLite reconciliation per matrix case; synthetic test data only" if args.suite=="matrix" else "Original HTTP + storage oracle regression",
+                       "suite":args.suite,"manifest_sha256":hashlib.sha256((HERE/"case_matrix.json").read_bytes()).hexdigest() if args.suite=="matrix" else None,"scheduled":result.testsRun,"passed":sum(c["outcome"]=="PASS" for c in cases),
                        "failures":sum(c["outcome"]=="FAIL" for c in cases),"errors":sum(c["outcome"]=="ERROR" for c in cases),"skipped":sum(c["outcome"]=="SKIP" for c in cases),"gate":"PASS" if gate else "BLOCKED"}
             (output/"report.json").write_text(json.dumps({"summary":summary,"cases":cases},indent=2)+"\n")
             junit(output/"junit.xml",cases,summary)

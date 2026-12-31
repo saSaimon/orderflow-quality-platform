@@ -5,3 +5,9 @@ results/
 *.log
 evidence/latest.json
 evidence/run-*.json
+
+# Repeated contract run artifacts
+evidence/run-contract-*
+
+evidence/run-ci-*.csv
+evidence/run-contract-*.csv

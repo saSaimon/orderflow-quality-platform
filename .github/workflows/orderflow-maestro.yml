@@ -13,6 +13,11 @@ on:
       - 'suites/playwright-maestro/**'
       - '.github/workflows/orderflow-maestro.yml'
   workflow_dispatch:
+    inputs:
+      matrix_filter:
+        description: Playwright ID regex for a bounded native matrix subset
+        required: false
+        default: "XM-(020|091|109|181)"
 
 permissions:
   contents: read
@@ -40,6 +45,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
       - run: npm run test:web
+      - run: npm run test:matrix-web
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,6 +61,7 @@ jobs:
       MAESTRO_CLI_NO_ANALYTICS: 'true'
       MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
       MAESTRO_DISABLE_UPDATE_CHECK: 'true'
+      ORDERFLOW_HOSTED_MATRIX_FILTER: ${{ github.event.inputs.matrix_filter || 'XM-(020|091|109|181)' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

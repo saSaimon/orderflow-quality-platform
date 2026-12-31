@@ -46,6 +46,8 @@ try {
   }
   if(!healthy) throw new Error('Service health timed out');
   const cmd=['node_modules/@playwright/test/cli.js','test',...projects.map(p=>'--project='+p)];
+  const filter=read('--case-filter',null);
+  if(filter)cmd.push('--grep',filter);
   const result=spawnSync(process.execPath,cmd,{cwd:here,stdio:'inherit',env:{...process.env,ORDERFLOW_URL:baseURL,ORDERFLOW_EVIDENCE:out}});
   resultCode=result.status??1;
   try {

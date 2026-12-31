@@ -1,0 +1,18 @@
+{
+  "scope": "k6 inspect initialization only; no HTTP workload issued",
+  "gate": "PASS",
+  "guards": [
+    {
+      "guard": "missing_opt_in",
+      "rejected_at_initialization": true,
+      "exit_code": 107,
+      "expected_message_present": true
+    },
+    {
+      "guard": "unsafe_target",
+      "rejected_at_initialization": true,
+      "exit_code": 107,
+      "expected_message_present": true
+    }
+  ]
+}

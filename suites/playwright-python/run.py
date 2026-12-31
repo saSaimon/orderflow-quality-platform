@@ -21,6 +21,7 @@ def main():
     p.add_argument("--engine", choices=["chromium", "firefox", "webkit"], default="chromium")
     p.add_argument("--profile", choices=["desktop", "mobile", "both"], default="both")
     p.add_argument("--out", default=None)
+    p.add_argument("--case-filter", default=None, help="Optional pytest -k selection for bounded smoke checks")
     args = p.parse_args()
     out = (HERE / args.out).resolve() if args.out else HERE / "runs" / datetime.now().strftime("%Y%m%d_%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
@@ -35,6 +36,8 @@ def main():
     env["ORDERFLOW_EVIDENCE"] = str(out)
     cmd = [sys.executable, "-m", "pytest", "-v", f"--engine={args.engine}", f"--profile={args.profile}",
            f"--junitxml={out / 'junit.xml'}", f"--html={out / 'report.html'}", "--self-contained-html"]
+    if args.case_filter:
+        cmd.extend(["-k",args.case_filter])
     with tempfile.TemporaryDirectory(prefix="orderflow-pw-py-") as data, (out / "service.log").open("w") as log:
         server = subprocess.Popen([sys.executable, str(ROOT / "app/server.py"), "--port", str(args.port),
                                    "--db", str(Path(data) / "orderflow.sqlite")], cwd=ROOT, stdout=log, stderr=log)

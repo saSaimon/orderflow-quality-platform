@@ -1,0 +1,40 @@
+<testsuites id="" name="" tests="18" failures="0" skipped="0" errors="0" time="13.356489999999999">
+<testsuite name="web-matrix.spec.ts" timestamp="2026-12-31T22:17:31.425Z" hostname="" tests="18" failures="0" skipped="0" time="12.692" errors="0">
+<testcase name="WB-001 web-filter-projection | alpha LAMP qty=1" classname="web-matrix.spec.ts" time="0.792">
+</testcase>
+<testcase name="WB-002 web-filter-projection | alpha LAMP qty=2" classname="web-matrix.spec.ts" time="0.738">
+</testcase>
+<testcase name="WB-003 web-filter-projection | alpha LAMP qty=10" classname="web-matrix.spec.ts" time="0.714">
+</testcase>
+<testcase name="WB-004 web-filter-projection | alpha MUG qty=1" classname="web-matrix.spec.ts" time="0.737">
+</testcase>
+<testcase name="WB-005 web-filter-projection | alpha MUG qty=2" classname="web-matrix.spec.ts" time="0.72">
+</testcase>
+<testcase name="WB-006 web-filter-projection | alpha MUG qty=10" classname="web-matrix.spec.ts" time="0.662">
+</testcase>
+<testcase name="WB-007 web-filter-projection | alpha CABLE qty=1" classname="web-matrix.spec.ts" time="0.725">
+</testcase>
+<testcase name="WB-008 web-filter-projection | alpha CABLE qty=2" classname="web-matrix.spec.ts" time="0.686">
+</testcase>
+<testcase name="WB-009 web-filter-projection | alpha CABLE qty=10" classname="web-matrix.spec.ts" time="0.75">
+</testcase>
+<testcase name="WB-010 web-filter-projection | beta LAMP qty=1" classname="web-matrix.spec.ts" time="0.679">
+</testcase>
+<testcase name="WB-011 web-filter-projection | beta LAMP qty=2" classname="web-matrix.spec.ts" time="0.659">
+</testcase>
+<testcase name="WB-012 web-filter-projection | beta LAMP qty=10" classname="web-matrix.spec.ts" time="0.655">
+</testcase>
+<testcase name="WB-013 web-filter-projection | beta MUG qty=1" classname="web-matrix.spec.ts" time="0.728">
+</testcase>
+<testcase name="WB-014 web-filter-projection | beta MUG qty=2" classname="web-matrix.spec.ts" time="0.7">
+</testcase>
+<testcase name="WB-015 web-filter-projection | beta MUG qty=10" classname="web-matrix.spec.ts" time="0.662">
+</testcase>
+<testcase name="WB-016 web-filter-projection | beta CABLE qty=1" classname="web-matrix.spec.ts" time="0.707">
+</testcase>
+<testcase name="WB-017 web-filter-projection | beta CABLE qty=2" classname="web-matrix.spec.ts" time="0.69">
+</testcase>
+<testcase name="WB-018 web-filter-projection | beta CABLE qty=10" classname="web-matrix.spec.ts" time="0.688">
+</testcase>
+</testsuite>
+</testsuites>

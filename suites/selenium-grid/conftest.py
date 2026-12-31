@@ -2,6 +2,7 @@ from __future__ import annotations
 import json, os, re, time
 from pathlib import Path
 from datetime import datetime, timezone
+from dataclasses import asdict
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
@@ -69,12 +70,24 @@ def driver(request):
     finally:d.quit()
 
 @pytest.fixture
-def page(driver,base_url):return OrderFlowPage(driver,base_url).open()
+def page(driver,base_url,request):
+    p=OrderFlowPage(driver,base_url);request.node._orderflow_observations=p.observations
+    return p.open()
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item,call):
     result=yield
     report=result.get_result()
+    # Each expanded parameter writes its independently traceable observed evidence
+    # once per scenario ID; the controller aggregates files from local xdist workers.
+    case=getattr(getattr(item,"callspec",None),"params",{}).get("case")
+    if case is not None and hasattr(case,"id") and (report.when=="call" or report.failed):
+        folder=output_dir()/"cases";folder.mkdir(parents=True,exist_ok=True)
+        evidence={"case":asdict(case),"nodeid":item.nodeid,"phase":report.when,
+                  "verdict":report.outcome.upper(),"seconds":round(report.duration,3),
+                  "observations":getattr(item,"_orderflow_observations",[]),
+                  "error":str(report.longrepr)[:2500] if report.failed else None}
+        (folder/f"{case.id}.json").write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+"\n")
     if report.passed and report.when=="call" and item.name in ("test_ui_create_reconciles_with_api_and_relogin","test_cancel_confirmation_dismiss_then_commit"):
         d=getattr(item,"_orderflow_driver",None)
         if d:
@@ -105,9 +118,16 @@ def pytest_sessionfinish(session,exitstatus):
     if hasattr(session.config,"workerinput"):return
     labels={r["test"]:r["verdict"] for r in REPORTS}
     counts={k:sum(v==k for v in labels.values()) for k in ("PASSED","FAILED","SKIPPED")}
+    cases_dir=output_dir()/"cases"
+    expanded=[json.loads(f.read_text()) for f in sorted(cases_dir.glob("SEL-*.json"))]
+    catalog_counts={k:sum(c["verdict"]==k for c in expanded) for k in ("PASSED","FAILED","SKIPPED")}
+    if expanded:
+        (output_dir()/"case-results.json").write_text(json.dumps({"unique_catalog_cases":len(expanded),"counts":catalog_counts,
+          "scope":"One logical case per explicit ID; browser execution multiplier excluded","cases":expanded},ensure_ascii=False,indent=2)+"\n")
     data={"timestamp_utc":datetime.now(timezone.utc).isoformat(),"synthetic_only":True,
           "execution":"remote Grid" if os.environ.get("ORDERFLOW_GRID_URL") else "local webdriver",
           "browser":os.environ.get("ORDERFLOW_BROWSER","chrome"),"elapsed_seconds":round(time.monotonic()-START,2),
           "exit_status":int(exitstatus),"counts":counts,"results":REPORTS,
+          "expanded_catalog_unique_executed":len(expanded),"expanded_catalog_counts":catalog_counts,
           "diagnostic_probe":bool(session.config.getoption("--diagnostic-probe"))}
     (output_dir()/"summary.json").write_text(json.dumps(data,indent=2)+"\n")

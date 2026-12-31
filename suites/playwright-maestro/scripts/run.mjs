@@ -10,11 +10,14 @@ import { fileURLToPath } from 'node:url';
 const suite = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = path.resolve(suite, '..', '..');
 const modes = process.argv.slice(2);
-if (modes.length !== 1 || !['--web-only', '--cross'].includes(modes[0])) {
-  console.error('Usage: node scripts/run.mjs --web-only | --cross');
+if (modes.length !== 1 || !['--web-only', '--cross', '--matrix', '--matrix-web'].includes(modes[0])) {
+  console.error('Usage: node scripts/run.mjs --web-only | --cross | --matrix | --matrix-web');
   process.exit(2);
 }
-const cross = modes[0] === '--cross';
+const matrix = ['--matrix','--matrix-web'].includes(modes[0]);
+const cross = ['--cross','--matrix'].includes(modes[0]);
+const filter = process.env.ORDERFLOW_CASE_FILTER;
+if (matrix && cross && !filter) { console.error('Set ORDERFLOW_CASE_FILTER to an XM case ID or explicitly choose XM- for all native matrix cases.'); process.exit(2); }
 const port = 8775;
 const base = 'http://127.0.0.1:' + port;
 let server;
@@ -22,7 +25,7 @@ let temp;
 let logHandle;
 let outputDir;
 let status = 1;
-const mode = cross ? 'cross-surface' : 'web-only';
+const mode = matrix ? (cross ? 'cross-matrix' : 'web-matrix') : (cross ? 'cross-surface' : 'web-only');
 const runId = new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-');
 outputDir = path.join(suite, '.runs', mode + '-' + runId);
 fs.mkdirSync(outputDir, { recursive: true });
@@ -105,8 +108,10 @@ try {
   }
   if (!ready) throw new Error('OrderFlow readiness timeout.');
   const playwright = path.join(suite,'node_modules','@playwright','test','cli.js');
-  const spec = cross ? 'cross-surface.spec.ts' : 'web-smoke.spec.ts';
-  const result = spawnSync(process.execPath, [playwright,'test',spec], { cwd: suite, env: environment, stdio: 'inherit', timeout: 10 * 60_000 });
+  const spec = matrix ? (cross ? 'cross-matrix.spec.ts' : 'web-matrix.spec.ts') : (cross ? 'cross-surface.spec.ts' : 'web-smoke.spec.ts');
+  const args=[playwright,'test',spec];
+  if(matrix && filter) args.push('--grep',filter);
+  const result = spawnSync(process.execPath, args, { cwd: suite, env: environment, stdio: 'inherit', timeout: matrix && cross ? 4*60*60_000 : 10*60_000 });
   if (result.error) throw result.error;
   status = result.status ?? 1;
   let counts = {};
@@ -115,7 +120,7 @@ try {
     const report = JSON.parse(fs.readFileSync(jsonFile,'utf8'));
     counts = { expected: report.stats.expected, unexpected: report.stats.unexpected, flaky: report.stats.flaky, skipped: report.stats.skipped, duration_ms: report.stats.duration };
   }
-  writeSummary(status === 0 ? 'PASS' : 'FAIL', { exit_code: status, test_counts: counts, browser: environment.ORDERFLOW_CHROME_CHANNEL || 'playwright-chromium', maestro_version: environment.ORDERFLOW_MAESTRO_VERSION || null, note: cross ? 'Actual web + mobile flow requested; consult Playwright and Maestro reports for assertions.' : 'Actual web/API smoke only; no mobile test executed.' });
+  writeSummary(status === 0 ? 'PASS' : 'FAIL', { exit_code: status, test_counts: counts, browser: environment.ORDERFLOW_CHROME_CHANNEL || 'playwright-chromium', maestro_version: environment.ORDERFLOW_MAESTRO_VERSION || null, case_filter: matrix ? (filter || 'all web cases') : null, note: cross ? 'Actual web + mobile flows requested; consult Playwright and Maestro reports for executed assertions.' : 'Actual web/API only; no mobile test executed.' });
   console.log('ORDERFLOW_REPORT_DIR=' + outputDir);
 } catch (e) {
   console.error(e.message);

@@ -25,7 +25,9 @@ jobs:
         with:
           python-version: '3.14'
       - name: Real HTTP contract regression
-        run: python suites/api-automation/run.py --output suites/api-automation/runs/ci
+        run: python suites/api-automation/run.py --output suites/api-automation/runs/ci/matrix
+      - name: Original concurrency suite
+        run: python suites/api-automation/run.py --suite baseline --output suites/api-automation/runs/ci/baseline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -46,7 +48,9 @@ jobs:
           cache-dependency-path: suites/postman-newman/package-lock.json
       - run: npm ci --prefix suites/postman-newman
       - name: Real Postman collection flow
-        run: python suites/postman-newman/run.py --output suites/postman-newman/runs/ci
+        run: python suites/postman-newman/run_matrix.py --output suites/postman-newman/runs/ci/matrix
+      - name: Original chained collection
+        run: python suites/postman-newman/run.py --output suites/postman-newman/runs/ci/baseline
       - uses: actions/upload-artifact@v4
         if: always()
         with:

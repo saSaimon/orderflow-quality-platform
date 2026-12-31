@@ -31,4 +31,24 @@ See each suite README and evidence directory for reproducible commands and exact
 | [Native Appium/Walker initial run](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281850) | Hosted runner lacked sdkmanager before test execution; SDK setup added for rerun. Actual local native tests passed above. |
 | [Maestro initial run](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281830) | Hosted web job passed; native job blocked before execution because sdkmanager was absent. SDK setup added for rerun. Actual local native journey passed above. |
 
+**Hosted native reruns (verified):** [Appium/Selenium and Walker](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045550971) passed actual emulator execution (4/4 + 3/3). [Maestro](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045788972) passed one actual web-to-native persisted-state journey and two web smoke cases. The earlier SDK failures are historical, not current blockers. These runs predate the expanded risk matrices.
+
 The Mac Firefox setup issue did not reproduce in hosted Linux CI. The original local reports are preserved. Native hosted environment setup is distinct from successful local emulator runs.
+
+## Expanded risk matrix — January 2027
+
+This second snapshot separates independently identifiable logical cases from browser permutations, assertions, and test-design-only coverage. All executed reports use a clean synthetic local fixture. Shared business scenarios are exercised through different framework adapters; they are not additive as globally distinct risks.
+
+| Framework | Expanded logical cases | Actual new evidence | Scope |
+|---|---:|---|---|
+| Playwright Python | 231 | [231/231 passed](../suites/playwright-python/evidence/expanded/index.html) | Local Chromium desktop; 220 additional cases plus 11 original. Expanded hosted browser matrix pending. |
+| Playwright TypeScript | 231 | [231/231 passed](../suites/playwright-typescript/evidence/expanded/index.html) | Local Chromium desktop, 2 workers; strict typecheck. Expanded hosted browser matrix pending. |
+| Selenium Grid + AI diagnostics | 251 | 251/251 passed ([expanded evidence](../suites/selenium-grid/evidence/expanded/)) | Two local Chrome workers, 244 new IDs plus 7 legacy cases; expanded hosted Grid pending. |
+| REST API automation | 249 | [249/249 passed](../suites/api-automation/evidence/matrix/index.html) | Each of Python 3.14 and 3.15; independent SQLite reconciliation. |
+| Postman/Newman | 249 | [249/249 passed](../suites/postman-newman/evidence/matrix/index.html) | 450 HTTP steps, 1,350 assertions, reconciled stored state. |
+| Appium + Selenium | 219 | [114 API projections passed](../suites/appium-selenium/evidence/expanded-validation.json) | 219 expanded native/browser journeys defined and runnable; none executed yet. Prior 4 native cases passed separately. |
+| Playwright + Mobile Walker | 219 | [114 API projections passed](../suites/playwright-mobile-walker/evidence/expanded-validation.json) | Same underlying risk scenarios independently adapted; no expanded native results yet. Prior 3 native cases passed separately. |
+| Playwright + Maestro | 216 | [18/18 browser/API cases passed](../suites/playwright-maestro/evidence/matrix-expansion-summary.json) | 198 native cross-surface cases discovered, not yet executed; prior 1 native journey preserved. |
+| k6 functional contract matrix | 278 | [278/278 passed](../suites/k6-performance/evidence/contract-index.html) | 341 requests, 1,115 checks, 48 DB checks; 4 distinct load profiles separately documented, not 278 load profiles. |
+
+A passing local result is not production capacity or certification. For native suites, a backend projection is not a native device test. Review the per-case report and the specific run before making a release decision.

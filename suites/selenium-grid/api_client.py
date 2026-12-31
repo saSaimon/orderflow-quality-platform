@@ -6,9 +6,10 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 
 class API:
-    def __init__(self, base_url, token):
+    def __init__(self, base_url, token, observations=None):
         self.base_url=base_url.rstrip("/")
         self.token=token
+        self.observations=observations
 
     def request(self, method, path, data=None, headers=None):
         final={"Authorization":f"Bearer {self.token}","Accept":"application/json"}
@@ -18,9 +19,19 @@ class API:
                     data=None if data is None else json.dumps(data).encode())
         try:
             with urlopen(req,timeout=5) as response:
-                return response.status,json.loads(response.read())
+                code,body=response.status,json.loads(response.read())
         except HTTPError as response:
-            return response.code,json.loads(response.read())
+            code,body=response.code,json.loads(response.read())
+        if self.observations is not None:
+            # All request/response fields are fictional; never include headers
+            # (such as credential material) in the evidence record.
+            observed=body
+            if isinstance(body,dict) and "items" in body and "total" in body:
+                observed={"total":body["total"],"page":body.get("page"),"limit":body.get("limit"),
+                          "order_ids":[x["id"] for x in body["items"]]}
+            self.observations.append({"channel":"http","actor":self.token,"method":method,"path":path,
+                                      "request":data,"status":code,"response":observed})
+        return code,body
 
     def order(self,order_id):
         return self.request("GET","/api/orders/"+order_id)
@@ -28,8 +39,8 @@ class API:
     def events(self,order_id):
         return self.request("GET","/api/orders/"+order_id+"/events")
 
-    def orders(self, search="", status=None, limit=10):
-        params={"search":search,"page":1,"limit":limit}
+    def orders(self, search="", status=None, limit=10,page=1):
+        params={"search":search,"page":page,"limit":limit}
         if status:params["status"]=status
         code,body=self.request("GET","/api/orders?"+urlencode(params))
         assert code==200,(code,body)

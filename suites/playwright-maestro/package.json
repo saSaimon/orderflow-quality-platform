@@ -10,7 +10,10 @@
     "test:web": "node scripts/run.mjs --web-only",
     "test:cross": "node scripts/run.mjs --cross",
     "typecheck": "tsc --noEmit",
-    "list": "playwright test --list"
+    "list": "playwright test --list",
+    "test:matrix": "node scripts/run.mjs --matrix",
+    "test:matrix-web": "node scripts/run.mjs --matrix-web",
+    "list:matrix": "playwright test --list cross-matrix.spec.ts web-matrix.spec.ts"
   },
   "keywords": [],
   "author": "",

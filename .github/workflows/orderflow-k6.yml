@@ -37,6 +37,22 @@ jobs:
         env:
           ALLOW_SYNTHETIC_WRITES: '1'
         run: bash run-local.sh lifecycle evidence/run-ci-lifecycle.json
+      - name: Sequential 278-case functional contract matrix
+        env:
+          ALLOW_SYNTHETIC_WRITES: '1'
+        run: bash run-contract.sh evidence/run-ci-contract
+      - name: Contract matrix rejects omitted write opt-in
+        run: |
+          if ./bin/k6 inspect contract-matrix.k6.js; then
+            echo "Contract matrix accepted missing synthetic write opt-in" >&2
+            exit 1
+          fi
+      - name: Contract matrix rejects remote target
+        run: |
+          if ./bin/k6 inspect -e ALLOW_SYNTHETIC_WRITES=1 -e BASE_URL=https://example.com contract-matrix.k6.js; then
+            echo "Contract matrix accepted external URL" >&2
+            exit 1
+          fi
       - name: Reject unsafe remote target without requests
         run: |
           if ./bin/k6 inspect -e BASE_URL=https://example.com orderflow.k6.js; then
@@ -48,5 +64,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: orderflow-k6-ci-evidence
-          path: suites/k6-performance/evidence/run-ci-*.json
+          path: |
+            suites/k6-performance/evidence/run-ci-*.json
+            suites/k6-performance/evidence/run-ci-*.csv
           if-no-files-found: warn

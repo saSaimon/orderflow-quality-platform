@@ -66,3 +66,44 @@ Open [executed results](evidence/RESULTS.md). Raw JSON reports include per-metri
 ```
 
 The exact URL above is illustrative; no request is issued.
+
+## Expanded API contract matrix (278 independently identified functional cases)
+
+This is **a separate functional suite executed with k6**, not 278 unique load profiles. The four original load/lifecycle profiles above remain unchanged. The 278 matrix cases use one isolated local app, one sequential VU, and an explicit 100 ms inter-request delay. Each distinct case is a business contract/endpoint/input boundary with its own identifier and expected outcome. Multi-request lifecycle journeys count as one case each, not one case per HTTP request/assertion.
+
+| Category | Unique cases | Coverage |
+| --- | ---: | --- |
+| Authentication | 32 | Eight missing, malformed, incorrect, unsupported or wrong-tenant header variants against four protected endpoint surfaces |
+| Catalog and public health | 5 | Public health and all four role contexts see correct SKU/name/price |
+| Visibility | 32 | Each actor × known seed × detail/audit, plus missing orders; exact owner rows or opaque not-found |
+| Status filters | 20 | Default, explicit all, processing, shipped, cancelled; all four actor contexts |
+| Search | 40 | Product/customer/ID, case folding, whitespace, foreign/missing term, literal wildcard and Unicode search |
+| Combined filters | 16 | Matching and contradictory status/search combinations; explicit tenant isolation |
+| Pagination | 24 | Limits 1, 2, 50, first/next/empty pages and ordering under each actor |
+| Query validation | 26 | Invalid page/limit types, bounds, blank values, invalid status and oversized search in both tenants |
+| Create validation | 54 | Missing/invalid SKU, integer quantity boundaries, customer and key boundaries, malformed/non-object/empty JSON across both manager contexts |
+| Role denial | 6 | Viewer cannot create or cancel own/foreign processing orders |
+| Cancellation validation | 15 | Strict boolean confirmation, foreign/unknown ID and shipped order denial |
+| Lifecycle | 8 | Each tenant/SKU pricing and quantity boundaries, canonical replay, conflict, exact state/audit, and same idempotency key isolated per tenant |
+| **Total** | **278** | **No case count derived from requests, VUs, repeated runs or assertions** |
+
+### Reproduce
+
+```sh
+cd suites/k6-performance
+python3.15 generate_contract_matrix.py
+# JSON and CSV are versioned test-design artifacts.
+ALLOW_SYNTHETIC_WRITES=1 ORDERFLOW_PYTHON=python3.15 bash run-contract.sh evidence/run-contract-01
+```
+
+The opt-in runner always creates its own disposable fixture and binds exclusively to numeric loopback port 8788 (override only with `ORDERFLOW_K6_CONTRACT_PORT` if necessary). It refuses a running listener. The negative/input validation cases execute before positive lifecycles; all original seeded orders and events must remain unchanged. Only nine legitimate orders are created and then cancelled in eight bounded lifecycle cases. Same-key replay/conflict, unauthorized and invalid requests must not create extra rows.
+
+### Design and evidence
+
+- [Contract matrix CSV](contract-cases.csv) and [JSON](contract-cases.json): one uniquely labeled case per documented input/outcome, independent seed expectations.
+- `generate_contract_matrix.py`: deterministic design generator with duplicate input signature guard and 200–300 case bound.
+- `contract-matrix.k6.js`: actual HTTP execution with exact status/body/tenant checks, per-case structured result logs, separate completion and integrity gates. No test external network target.
+- `collect_contract_evidence.py`: independently parses exactly one result per matrix ID, recomputes the verdict from assertion booleans, verifies no duplicate/missing/unknown IDs, reconciles k6 checks and request totals including three preflight requests, and uses a read-only SQLite state oracle for original seed rows, all legitimate order/audit/idempotency writes, total counts and absence of unapproved side effects.
+- [Case-level results and gate](evidence/CONTRACT-RESULTS.md), [case output CSV](evidence/contract-local-cases.csv), [summary JSON](evidence/contract-local-summary.json), [SQLite oracle JSON](evidence/contract-local-db-oracle.json), [k6 metrics](evidence/contract-local-k6.json).
+
+The original performance evidence ([four local profiles](evidence/RESULTS.md)) stays separate. This matrix intentionally uses sequential bounded execution: no claim of capacity, scalability, concurrency or production quality beyond the tested synthetic contract inputs. A missing fixture, skipped/duplicate case, failed check, mismatched persisted state or threshold failure is a failing gate, not a counted pass.

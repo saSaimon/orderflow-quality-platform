@@ -1,0 +1,46 @@
+appId: io.orderflow.qa
+name: Native manager reads unchanged valid marker
+tags:
+  - matrix
+---
+- launchApp:
+    clearState: true
+    arguments:
+      baseUrl: ${BASE_URL}
+- extendedWaitUntil:
+    visible: "${ACCOUNT}"
+    timeout: 20000
+- tapOn: "${ACCOUNT}"
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Signed in: ${ACCOUNT}"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "${ORDER_ID}"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "${ORDER_ID}"
+- scrollUntilVisible:
+    element:
+      text: "${DETAILS}"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "${DETAILS}"
+- scrollUntilVisible:
+    element:
+      text: "status-${ORDER_ID}"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "status-${ORDER_ID}"
+- assertVisible:
+    text: "${STATUS}"
+    below:
+      text: "${DETAILS}"
+- scrollUntilVisible:
+    element:
+      text: "Cancel ${ORDER_ID}"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Cancel ${ORDER_ID}"
+- takeScreenshot: matrix-processing-marker

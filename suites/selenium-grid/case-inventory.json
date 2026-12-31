@@ -1,0 +1,2864 @@
+{
+  "unique_logical_cases": 244,
+  "scope": "expanded browser-visible synthetic scenarios, no browser multiplier",
+  "category_counts": {
+    "Price/domain": 60,
+    "Customer field": 25,
+    "Invalid quantities": 14,
+    "Required-field forms": 4,
+    "Role/state": 10,
+    "Foreign scope": 10,
+    "Account switch": 12,
+    "Session reload": 4,
+    "Search/literals": 27,
+    "Product/status search": 8,
+    "Search length": 3,
+    "Pagination": 11,
+    "Pagination/filter reset": 4,
+    "Cancel confirm": 12,
+    "Cancel dismiss": 6,
+    "Pending cancellation": 4,
+    "Malformed confirmation": 9,
+    "Repeat cancel": 2,
+    "Idempotent replay": 6,
+    "Idempotency conflict": 6,
+    "Idempotency/state extras": 7
+  },
+  "cases": [
+    {
+      "id": "SEL-PRICE-A-LAMP-Q01",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 1,
+        "tenant": "alpha",
+        "total_cents": 2500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q02",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 2,
+        "tenant": "alpha",
+        "total_cents": 5000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q03",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 3,
+        "tenant": "alpha",
+        "total_cents": 7500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q04",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 4,
+        "tenant": "alpha",
+        "total_cents": 10000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q05",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 5,
+        "tenant": "alpha",
+        "total_cents": 12500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q06",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 6,
+        "tenant": "alpha",
+        "total_cents": 15000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q07",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 7,
+        "tenant": "alpha",
+        "total_cents": 17500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q08",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 8,
+        "tenant": "alpha",
+        "total_cents": 20000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q09",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 9,
+        "tenant": "alpha",
+        "total_cents": 22500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-LAMP-Q10",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 10,
+        "tenant": "alpha",
+        "total_cents": 25000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q01",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 1,
+        "tenant": "alpha",
+        "total_cents": 1500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q02",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 2,
+        "tenant": "alpha",
+        "total_cents": 3000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q03",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 3,
+        "tenant": "alpha",
+        "total_cents": 4500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q04",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 4,
+        "tenant": "alpha",
+        "total_cents": 6000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q05",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 5,
+        "tenant": "alpha",
+        "total_cents": 7500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q06",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 6,
+        "tenant": "alpha",
+        "total_cents": 9000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q07",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 7,
+        "tenant": "alpha",
+        "total_cents": 10500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q08",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 8,
+        "tenant": "alpha",
+        "total_cents": 12000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q09",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 9,
+        "tenant": "alpha",
+        "total_cents": 13500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-MUG-Q10",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 10,
+        "tenant": "alpha",
+        "total_cents": 15000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q01",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 1,
+        "tenant": "alpha",
+        "total_cents": 800
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q02",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 2,
+        "tenant": "alpha",
+        "total_cents": 1600
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q03",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 3,
+        "tenant": "alpha",
+        "total_cents": 2400
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q04",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 4,
+        "tenant": "alpha",
+        "total_cents": 3200
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q05",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 5,
+        "tenant": "alpha",
+        "total_cents": 4000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q06",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 6,
+        "tenant": "alpha",
+        "total_cents": 4800
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q07",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 7,
+        "tenant": "alpha",
+        "total_cents": 5600
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q08",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 8,
+        "tenant": "alpha",
+        "total_cents": 6400
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q09",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 9,
+        "tenant": "alpha",
+        "total_cents": 7200
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-A-CABLE-Q10",
+      "group": "PRICE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 10,
+        "tenant": "alpha",
+        "total_cents": 8000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q01",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 1,
+        "tenant": "beta",
+        "total_cents": 2500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q02",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 2,
+        "tenant": "beta",
+        "total_cents": 5000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q03",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 3,
+        "tenant": "beta",
+        "total_cents": 7500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q04",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 4,
+        "tenant": "beta",
+        "total_cents": 10000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q05",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 5,
+        "tenant": "beta",
+        "total_cents": 12500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q06",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 6,
+        "tenant": "beta",
+        "total_cents": 15000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q07",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 7,
+        "tenant": "beta",
+        "total_cents": 17500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q08",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 8,
+        "tenant": "beta",
+        "total_cents": 20000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q09",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 9,
+        "tenant": "beta",
+        "total_cents": 22500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-LAMP-Q10",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 10,
+        "tenant": "beta",
+        "total_cents": 25000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q01",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 1,
+        "tenant": "beta",
+        "total_cents": 1500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q02",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 2,
+        "tenant": "beta",
+        "total_cents": 3000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q03",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 3,
+        "tenant": "beta",
+        "total_cents": 4500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q04",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 4,
+        "tenant": "beta",
+        "total_cents": 6000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q05",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 5,
+        "tenant": "beta",
+        "total_cents": 7500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q06",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 6,
+        "tenant": "beta",
+        "total_cents": 9000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q07",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 7,
+        "tenant": "beta",
+        "total_cents": 10500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q08",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 8,
+        "tenant": "beta",
+        "total_cents": 12000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q09",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 9,
+        "tenant": "beta",
+        "total_cents": 13500
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-MUG-Q10",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 10,
+        "tenant": "beta",
+        "total_cents": 15000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q01",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 1,
+        "tenant": "beta",
+        "total_cents": 800
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q02",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 2,
+        "tenant": "beta",
+        "total_cents": 1600
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q03",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 3,
+        "tenant": "beta",
+        "total_cents": 2400
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q04",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 4,
+        "tenant": "beta",
+        "total_cents": 3200
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q05",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 5,
+        "tenant": "beta",
+        "total_cents": 4000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q06",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 6,
+        "tenant": "beta",
+        "total_cents": 4800
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q07",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 7,
+        "tenant": "beta",
+        "total_cents": 5600
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q08",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 8,
+        "tenant": "beta",
+        "total_cents": 6400
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q09",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 9,
+        "tenant": "beta",
+        "total_cents": 7200
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-PRICE-B-CABLE-Q10",
+      "group": "PRICE",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 10,
+        "tenant": "beta",
+        "total_cents": 8000
+      },
+      "expected": "UI creates exactly one processing order; product/qty/customer/tenant/total and created audit event reconcile",
+      "risk": "Pricing, valid quantity domain, tenant ownership and write persistence"
+    },
+    {
+      "id": "SEL-CUSTOMER-ONE",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "single",
+        "value": "X",
+        "constraint": "minimum length 1",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-TWO",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "Xz",
+        "constraint": "length immediately above minimum",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-LEN119",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "length",
+        "value": 119,
+        "constraint": "one below maxlength",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-LEN120",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "length",
+        "value": 120,
+        "constraint": "exact maxlength",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-LEN121",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "length",
+        "value": 121,
+        "constraint": "native maxlength truncates to 120",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-LEADSPACE",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "   {m}",
+        "constraint": "trim leading spaces",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-TRAILSPACE",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m}   ",
+        "constraint": "trim trailing spaces",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-BOTHSPACE",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "   {m}   ",
+        "constraint": "trim surrounding spaces",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-DOUBLESPACE",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m}  Sample  Name",
+        "constraint": "preserve internal double spaces",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-HYPHEN",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m}-Test-Customer",
+        "constraint": "literal hyphens",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-APOSTROPHE",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} O'Connor",
+        "constraint": "apostrophe literal",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-QUOTE",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} \"Quoted\"",
+        "constraint": "double quotes literal",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-COMMA",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m}, Example",
+        "constraint": "comma literal",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-DECIMAL",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} 1.25",
+        "constraint": "dot and numeric characters",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-SLASH",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m}/A",
+        "constraint": "slash literal",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-AMPERSAND",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} A&B",
+        "constraint": "ampersand round-trip",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-MARKUP",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} <b>example</b>",
+        "constraint": "markup displayed as text, not active DOM",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-PERCENT",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} 100%",
+        "constraint": "percent literal",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-UNDERSCORE",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m}_example",
+        "constraint": "underscore literal",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-BRACKETS",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} (A) [B]",
+        "constraint": "brackets literal",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-PLUS",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} A+B",
+        "constraint": "plus literal",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-BANGLA",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} গ্রাহক",
+        "constraint": "Bangla Unicode preservation",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-JAPANESE",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} 顧客",
+        "constraint": "CJK Unicode preservation",
+        "sku": "MUG"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-ACCENT",
+      "group": "CUSTOMER",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} José Café",
+        "constraint": "accented Unicode preservation",
+        "sku": "CABLE"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-CUSTOMER-ARABIC",
+      "group": "CUSTOMER",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "pattern",
+        "value": "{m} عميل",
+        "constraint": "right-to-left Unicode preservation",
+        "sku": "LAMP"
+      },
+      "expected": "Only intended trim/length constraint applied; stored customer and rendered text match exactly",
+      "risk": "Customer field boundary, encoding and safe rendering"
+    },
+    {
+      "id": "SEL-QINVALID-EMPTY",
+      "group": "QINVALID",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity_input": "",
+        "sku": "LAMP"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-ZERO",
+      "group": "QINVALID",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity_input": "0",
+        "sku": "MUG"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-NEGATIVE",
+      "group": "QINVALID",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity_input": "-1",
+        "sku": "CABLE"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-ABOVE",
+      "group": "QINVALID",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity_input": "12",
+        "sku": "LAMP"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-HIGH",
+      "group": "QINVALID",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity_input": "99",
+        "sku": "MUG"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-FRACTION",
+      "group": "QINVALID",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity_input": "1.5",
+        "sku": "CABLE"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-BELOW",
+      "group": "QINVALID",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity_input": "0.1",
+        "sku": "LAMP"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-ABOVE_FRACTION",
+      "group": "QINVALID",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity_input": "10.1",
+        "sku": "MUG"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-NEG_FRACTION",
+      "group": "QINVALID",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity_input": "-2.5",
+        "sku": "CABLE"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-SCI_HIGH",
+      "group": "QINVALID",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity_input": "1e2",
+        "sku": "LAMP"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-SCI_FRACTION",
+      "group": "QINVALID",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity_input": "1e-2",
+        "sku": "MUG"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-EXCESS",
+      "group": "QINVALID",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity_input": "999999999999999",
+        "sku": "CABLE"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-SCI_OVERFLOW",
+      "group": "QINVALID",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity_input": "1e309",
+        "sku": "LAMP"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-QINVALID-MIN_FRACTION",
+      "group": "QINVALID",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity_input": "0.999",
+        "sku": "MUG"
+      },
+      "expected": "Validation error appears and no order is persisted for isolated customer",
+      "risk": "Invalid quantity, numeric boundary or browser number conversion"
+    },
+    {
+      "id": "SEL-FORM-EMPTY-CUSTOMER",
+      "group": "FORM",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity": 1,
+        "customer": ""
+      },
+      "expected": "Service validation message replaces signed-in state; no new visible order created by this invalid form",
+      "risk": "Required fields and compound validation"
+    },
+    {
+      "id": "SEL-FORM-SPACES-CUSTOMER",
+      "group": "FORM",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity": 1,
+        "customer": "   "
+      },
+      "expected": "Service validation message replaces signed-in state; no new visible order created by this invalid form",
+      "risk": "Required fields and compound validation"
+    },
+    {
+      "id": "SEL-FORM-EMPTY-BOTH",
+      "group": "FORM",
+      "actor": "alpha-manager",
+      "inputs": {
+        "quantity": "",
+        "customer": ""
+      },
+      "expected": "Service validation message replaces signed-in state; no new visible order created by this invalid form",
+      "risk": "Required fields and compound validation"
+    },
+    {
+      "id": "SEL-FORM-ZERO-WHITESPACE",
+      "group": "FORM",
+      "actor": "beta-manager",
+      "inputs": {
+        "quantity": 0,
+        "customer": "     "
+      },
+      "expected": "Service validation message replaces signed-in state; no new visible order created by this invalid form",
+      "risk": "Required fields and compound validation"
+    },
+    {
+      "id": "SEL-ROLE-A-M-PROCESSING",
+      "group": "ROLE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "state": "processing"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-A-M-CANCELLED",
+      "group": "ROLE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "state": "cancelled"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-A-M-SHIPPED",
+      "group": "ROLE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "state": "shipped"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-A-V-PROCESSING",
+      "group": "ROLE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "state": "processing"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-A-V-CANCELLED",
+      "group": "ROLE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "state": "cancelled"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-A-V-SHIPPED",
+      "group": "ROLE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "state": "shipped"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-B-M-PROCESSING",
+      "group": "ROLE",
+      "actor": "beta-manager",
+      "inputs": {
+        "state": "processing"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-B-M-CANCELLED",
+      "group": "ROLE",
+      "actor": "beta-manager",
+      "inputs": {
+        "state": "cancelled"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-B-V-PROCESSING",
+      "group": "ROLE",
+      "actor": "beta-viewer",
+      "inputs": {
+        "state": "processing"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ROLE-B-V-CANCELLED",
+      "group": "ROLE",
+      "actor": "beta-viewer",
+      "inputs": {
+        "state": "cancelled"
+      },
+      "expected": "Own order visible; only manager + processing exposes cancel, only manager exposes create; event count unchanged",
+      "risk": "Role and lifecycle action visibility"
+    },
+    {
+      "id": "SEL-ISOLATE-A-M-PROCESSING",
+      "group": "ISOLATE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "foreign_state": "processing"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-A-M-CANCELLED",
+      "group": "ISOLATE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "foreign_state": "cancelled"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-A-V-PROCESSING",
+      "group": "ISOLATE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "foreign_state": "processing"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-A-V-CANCELLED",
+      "group": "ISOLATE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "foreign_state": "cancelled"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-B-M-PROCESSING",
+      "group": "ISOLATE",
+      "actor": "beta-manager",
+      "inputs": {
+        "foreign_state": "processing"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-B-M-CANCELLED",
+      "group": "ISOLATE",
+      "actor": "beta-manager",
+      "inputs": {
+        "foreign_state": "cancelled"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-B-M-SHIPPED",
+      "group": "ISOLATE",
+      "actor": "beta-manager",
+      "inputs": {
+        "foreign_state": "shipped"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-B-V-PROCESSING",
+      "group": "ISOLATE",
+      "actor": "beta-viewer",
+      "inputs": {
+        "foreign_state": "processing"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-B-V-CANCELLED",
+      "group": "ISOLATE",
+      "actor": "beta-viewer",
+      "inputs": {
+        "foreign_state": "cancelled"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-ISOLATE-B-V-SHIPPED",
+      "group": "ISOLATE",
+      "actor": "beta-viewer",
+      "inputs": {
+        "foreign_state": "shipped"
+      },
+      "expected": "Foreign ID/customer is absent in the UI; detail and events return 404",
+      "risk": "Cross-tenant data isolation across lifecycle and roles"
+    },
+    {
+      "id": "SEL-SWITCH-A-M-TO-A-V",
+      "group": "SWITCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "next_actor": "alpha-viewer"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-A-M-TO-B-M",
+      "group": "SWITCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "next_actor": "beta-manager"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-A-M-TO-B-V",
+      "group": "SWITCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "next_actor": "beta-viewer"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-A-V-TO-A-M",
+      "group": "SWITCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "next_actor": "alpha-manager"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-A-V-TO-B-M",
+      "group": "SWITCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "next_actor": "beta-manager"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-A-V-TO-B-V",
+      "group": "SWITCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "next_actor": "beta-viewer"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-B-M-TO-A-M",
+      "group": "SWITCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "next_actor": "alpha-manager"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-B-M-TO-A-V",
+      "group": "SWITCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "next_actor": "alpha-viewer"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-B-M-TO-B-V",
+      "group": "SWITCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "next_actor": "beta-viewer"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-B-V-TO-A-M",
+      "group": "SWITCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "next_actor": "alpha-manager"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-B-V-TO-A-V",
+      "group": "SWITCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "next_actor": "alpha-viewer"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SWITCH-B-V-TO-B-M",
+      "group": "SWITCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "next_actor": "beta-manager"
+      },
+      "expected": "Sign-out hides stale data; next account resets filters, role and tenant scope before independent read",
+      "risk": "Ordered role/tenant transitions and stale session state"
+    },
+    {
+      "id": "SEL-SESSION-A-M-RELOAD",
+      "group": "SESSION",
+      "actor": "alpha-manager",
+      "inputs": {
+        "action": "browser reload"
+      },
+      "expected": "Browser reload starts signed out; no prior order data or role controls shown; fresh sign-in reads persisted own order",
+      "risk": "Session lifecycle and unauthorized stale DOM exposure"
+    },
+    {
+      "id": "SEL-SESSION-A-V-RELOAD",
+      "group": "SESSION",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "action": "browser reload"
+      },
+      "expected": "Browser reload starts signed out; no prior order data or role controls shown; fresh sign-in reads persisted own order",
+      "risk": "Session lifecycle and unauthorized stale DOM exposure"
+    },
+    {
+      "id": "SEL-SESSION-B-M-RELOAD",
+      "group": "SESSION",
+      "actor": "beta-manager",
+      "inputs": {
+        "action": "browser reload"
+      },
+      "expected": "Browser reload starts signed out; no prior order data or role controls shown; fresh sign-in reads persisted own order",
+      "risk": "Session lifecycle and unauthorized stale DOM exposure"
+    },
+    {
+      "id": "SEL-SESSION-B-V-RELOAD",
+      "group": "SESSION",
+      "actor": "beta-viewer",
+      "inputs": {
+        "action": "browser reload"
+      },
+      "expected": "Browser reload starts signed out; no prior order data or role controls shown; fresh sign-in reads persisted own order",
+      "risk": "Session lifecycle and unauthorized stale DOM exposure"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-EXACT",
+      "group": "SEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "exact",
+        "value": "Match Token",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-PREFIX",
+      "group": "SEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "mode": "prefix",
+        "value": "prefix-target",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-SUFFIX",
+      "group": "SEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "suffix",
+        "value": "_suffix-target",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-INNER",
+      "group": "SEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "mode": "inner",
+        "value": "Alpha scope target",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-UPPER",
+      "group": "SEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "upper",
+        "value": "mixed Case",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-LOWER",
+      "group": "SEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "mode": "lower",
+        "value": "MiXeD Case",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-TRIM",
+      "group": "SEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "trim",
+        "value": "trim-target",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-CUSTOMER-SPACES",
+      "group": "SEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "mode": "pattern",
+        "value": "  multiple  space",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-PERCENT",
+      "group": "SEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "100%",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-UNDERSCORE",
+      "group": "SEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "mode": "literal",
+        "value": "item_42",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-APOSTROPHE",
+      "group": "SEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "O'Brian",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-QUOTES",
+      "group": "SEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "mode": "literal",
+        "value": "Say \"Hello\"",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-AMPERSAND",
+      "group": "SEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "A&B",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-PLUS",
+      "group": "SEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "mode": "literal",
+        "value": "A+B",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-HYPHEN",
+      "group": "SEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "A-B",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-DOT",
+      "group": "SEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "mode": "literal",
+        "value": "1.25",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-SLASH",
+      "group": "SEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "A/B",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-MARKUP",
+      "group": "SEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "mode": "literal",
+        "value": "<test>",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-UNICODE-BANGLA",
+      "group": "SEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "গ্রাহক",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-UNICODE-JAPANESE",
+      "group": "SEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "mode": "literal",
+        "value": "商品",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-UNICODE-ACCENT",
+      "group": "SEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "Café",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-ID-EXACT",
+      "group": "SEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "mode": "id",
+        "value": "",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-ID-CASE",
+      "group": "SEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "id_case",
+        "value": "",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-ID-SUFFIX",
+      "group": "SEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "mode": "id_suffix",
+        "value": "",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-MARKER-MULTIPLE",
+      "group": "SEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "mode": "multiple",
+        "value": "multi",
+        "fixture_sku": "LAMP"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-NO-MATCH",
+      "group": "SEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "mode": "missing",
+        "value": "missing",
+        "fixture_sku": "MUG"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-SEARCH-LITERAL-SQL-LIKE",
+      "group": "SEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "mode": "literal",
+        "value": "' OR 1=1",
+        "fixture_sku": "CABLE"
+      },
+      "expected": "Rendered result set exactly matches isolated literal search expectation and independent API result",
+      "risk": "Search exact/partial/trim, literal symbols or Unicode and role visibility"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-DESK-PREFIX",
+      "group": "PRODUCTSEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "query": "Desk",
+        "sku": "LAMP",
+        "state": "all"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-LAMP-LOWER-SHIPPED",
+      "group": "PRODUCTSEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "query": "desk lamp",
+        "sku": "LAMP",
+        "state": "shipped"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-LAMP-UPPER-PROCESSING",
+      "group": "PRODUCTSEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "query": "LAMP",
+        "sku": "LAMP",
+        "state": "processing"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-MUG-EXACT",
+      "group": "PRODUCTSEARCH",
+      "actor": "alpha-manager",
+      "inputs": {
+        "query": "Travel Mug",
+        "sku": "MUG",
+        "state": "processing"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-MUG-MIXED-CANCELLED",
+      "group": "PRODUCTSEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "query": "mUG",
+        "sku": "MUG",
+        "state": "cancelled"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-USB-PREFIX",
+      "group": "PRODUCTSEARCH",
+      "actor": "beta-viewer",
+      "inputs": {
+        "query": "USB",
+        "sku": "CABLE",
+        "state": "all"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-CABLE-SUFFIX",
+      "group": "PRODUCTSEARCH",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "query": "Cable",
+        "sku": "CABLE",
+        "state": "processing"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-PRODUCTSEARCH-LAMP-TRIM",
+      "group": "PRODUCTSEARCH",
+      "actor": "beta-manager",
+      "inputs": {
+        "query": "  Desk Lamp  ",
+        "sku": "LAMP",
+        "state": "all"
+      },
+      "expected": "Nonempty UI rows satisfy product/customer/id literal predicate, expected status, visible tenant ownership; fixture exists in independently traversed API pages",
+      "risk": "Product-name matching and composed status filters"
+    },
+    {
+      "id": "SEL-SEARCHLIMIT-AT200",
+      "group": "SEARCHLIMIT",
+      "actor": "alpha-manager",
+      "inputs": {
+        "length": 200,
+        "padding": 0,
+        "valid": true
+      },
+      "expected": "Allowed trimmed length yields empty results; length above 200 shows explicit error and API rejects",
+      "risk": "Maximum search length and normalization"
+    },
+    {
+      "id": "SEL-SEARCHLIMIT-ABOVE201",
+      "group": "SEARCHLIMIT",
+      "actor": "beta-viewer",
+      "inputs": {
+        "length": 201,
+        "padding": 0,
+        "valid": false
+      },
+      "expected": "Allowed trimmed length yields empty results; length above 200 shows explicit error and API rejects",
+      "risk": "Maximum search length and normalization"
+    },
+    {
+      "id": "SEL-SEARCHLIMIT-TRIMMED200",
+      "group": "SEARCHLIMIT",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "length": 200,
+        "padding": 4,
+        "valid": true
+      },
+      "expected": "Allowed trimmed length yields empty results; length above 200 shows explicit error and API rejects",
+      "risk": "Maximum search length and normalization"
+    },
+    {
+      "id": "SEL-PAGE-N00",
+      "group": "PAGE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "count": 0
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N01",
+      "group": "PAGE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "count": 1
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N04",
+      "group": "PAGE",
+      "actor": "beta-manager",
+      "inputs": {
+        "count": 4
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N05",
+      "group": "PAGE",
+      "actor": "beta-viewer",
+      "inputs": {
+        "count": 5
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N06",
+      "group": "PAGE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "count": 6
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N09",
+      "group": "PAGE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "count": 9
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N10",
+      "group": "PAGE",
+      "actor": "beta-manager",
+      "inputs": {
+        "count": 10
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N11",
+      "group": "PAGE",
+      "actor": "beta-viewer",
+      "inputs": {
+        "count": 11
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N14",
+      "group": "PAGE",
+      "actor": "alpha-manager",
+      "inputs": {
+        "count": 14
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N15",
+      "group": "PAGE",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "count": 15
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGE-N16",
+      "group": "PAGE",
+      "actor": "beta-manager",
+      "inputs": {
+        "count": 16
+      },
+      "expected": "All filtered rows appear once in newest-first order; previous/next button states and exact page label match count, both directions",
+      "risk": "0/1/page-size boundaries, multi-page integrity"
+    },
+    {
+      "id": "SEL-PAGERESET-SIX-FOUR",
+      "group": "PAGERESET",
+      "actor": "alpha-manager",
+      "inputs": {
+        "processing": 6,
+        "cancelled": 4,
+        "status": "cancelled"
+      },
+      "expected": "Changing status from page 2 resets to page 1, retains search and shows only matching rows and pagination count",
+      "risk": "Composed status/search filters, page-reset and shrinking results"
+    },
+    {
+      "id": "SEL-PAGERESET-FOUR-SIX",
+      "group": "PAGERESET",
+      "actor": "beta-viewer",
+      "inputs": {
+        "processing": 4,
+        "cancelled": 6,
+        "status": "processing"
+      },
+      "expected": "Changing status from page 2 resets to page 1, retains search and shows only matching rows and pagination count",
+      "risk": "Composed status/search filters, page-reset and shrinking results"
+    },
+    {
+      "id": "SEL-PAGERESET-FIVE-FIVE",
+      "group": "PAGERESET",
+      "actor": "alpha-viewer",
+      "inputs": {
+        "processing": 5,
+        "cancelled": 5,
+        "status": "cancelled"
+      },
+      "expected": "Changing status from page 2 resets to page 1, retains search and shows only matching rows and pagination count",
+      "risk": "Composed status/search filters, page-reset and shrinking results"
+    },
+    {
+      "id": "SEL-PAGERESET-ELEVEN-ONE",
+      "group": "PAGERESET",
+      "actor": "beta-manager",
+      "inputs": {
+        "processing": 11,
+        "cancelled": 1,
+        "status": "cancelled"
+      },
+      "expected": "Changing status from page 2 resets to page 1, retains search and shows only matching rows and pagination count",
+      "risk": "Composed status/search filters, page-reset and shrinking results"
+    },
+    {
+      "id": "SEL-CANCEL-A-M-LAMP-Q01",
+      "group": "CANCEL",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 1
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-A-M-LAMP-Q10",
+      "group": "CANCEL",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 10
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-A-M-MUG-Q01",
+      "group": "CANCEL",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 1
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-A-M-MUG-Q10",
+      "group": "CANCEL",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 10
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-A-M-CABLE-Q01",
+      "group": "CANCEL",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 1
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-A-M-CABLE-Q10",
+      "group": "CANCEL",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 10
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-B-M-LAMP-Q01",
+      "group": "CANCEL",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 1
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-B-M-LAMP-Q10",
+      "group": "CANCEL",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "quantity": 10
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-B-M-MUG-Q01",
+      "group": "CANCEL",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 1
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-B-M-MUG-Q10",
+      "group": "CANCEL",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "quantity": 10
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-B-M-CABLE-Q01",
+      "group": "CANCEL",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 1
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-CANCEL-B-M-CABLE-Q10",
+      "group": "CANCEL",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "quantity": 10
+      },
+      "expected": "Explicit confirm changes processing to cancelled; filtered UI status, API and exactly one cancellation event agree",
+      "risk": "Cancellation lifecycle and persisted audit on both quantity boundaries / catalog types"
+    },
+    {
+      "id": "SEL-DISMISS-A-M-LAMP",
+      "group": "DISMISS",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP"
+      },
+      "expected": "Dismiss closes prompt; status remains processing, cancel still available, no event added even after reopen/dismiss",
+      "risk": "Non-committing confirmation path"
+    },
+    {
+      "id": "SEL-DISMISS-A-M-MUG",
+      "group": "DISMISS",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG"
+      },
+      "expected": "Dismiss closes prompt; status remains processing, cancel still available, no event added even after reopen/dismiss",
+      "risk": "Non-committing confirmation path"
+    },
+    {
+      "id": "SEL-DISMISS-A-M-CABLE",
+      "group": "DISMISS",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE"
+      },
+      "expected": "Dismiss closes prompt; status remains processing, cancel still available, no event added even after reopen/dismiss",
+      "risk": "Non-committing confirmation path"
+    },
+    {
+      "id": "SEL-DISMISS-B-M-LAMP",
+      "group": "DISMISS",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP"
+      },
+      "expected": "Dismiss closes prompt; status remains processing, cancel still available, no event added even after reopen/dismiss",
+      "risk": "Non-committing confirmation path"
+    },
+    {
+      "id": "SEL-DISMISS-B-M-MUG",
+      "group": "DISMISS",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG"
+      },
+      "expected": "Dismiss closes prompt; status remains processing, cancel still available, no event added even after reopen/dismiss",
+      "risk": "Non-committing confirmation path"
+    },
+    {
+      "id": "SEL-DISMISS-B-M-CABLE",
+      "group": "DISMISS",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE"
+      },
+      "expected": "Dismiss closes prompt; status remains processing, cancel still available, no event added even after reopen/dismiss",
+      "risk": "Non-committing confirmation path"
+    },
+    {
+      "id": "SEL-PENDING-A-M-FILTER",
+      "group": "PENDING",
+      "actor": "alpha-manager",
+      "inputs": {
+        "transition": "filter"
+      },
+      "expected": "Pending confirmation disappears on filter or logout; no accidental write and persisted order unchanged",
+      "risk": "Interrupted pending action and session/filter safety"
+    },
+    {
+      "id": "SEL-PENDING-A-M-LOGOUT",
+      "group": "PENDING",
+      "actor": "alpha-manager",
+      "inputs": {
+        "transition": "logout"
+      },
+      "expected": "Pending confirmation disappears on filter or logout; no accidental write and persisted order unchanged",
+      "risk": "Interrupted pending action and session/filter safety"
+    },
+    {
+      "id": "SEL-PENDING-B-M-FILTER",
+      "group": "PENDING",
+      "actor": "beta-manager",
+      "inputs": {
+        "transition": "filter"
+      },
+      "expected": "Pending confirmation disappears on filter or logout; no accidental write and persisted order unchanged",
+      "risk": "Interrupted pending action and session/filter safety"
+    },
+    {
+      "id": "SEL-PENDING-B-M-LOGOUT",
+      "group": "PENDING",
+      "actor": "beta-manager",
+      "inputs": {
+        "transition": "logout"
+      },
+      "expected": "Pending confirmation disappears on filter or logout; no accidental write and persisted order unchanged",
+      "risk": "Interrupted pending action and session/filter safety"
+    },
+    {
+      "id": "SEL-CONFIRM-FALSE",
+      "group": "CONFIRM",
+      "actor": "alpha-manager",
+      "inputs": {
+        "body": {
+          "confirmed": false
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-MISSING",
+      "group": "CONFIRM",
+      "actor": "beta-manager",
+      "inputs": {
+        "body": {}
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-NULL",
+      "group": "CONFIRM",
+      "actor": "alpha-manager",
+      "inputs": {
+        "body": {
+          "confirmed": null
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-STRING",
+      "group": "CONFIRM",
+      "actor": "beta-manager",
+      "inputs": {
+        "body": {
+          "confirmed": "true"
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-INT1",
+      "group": "CONFIRM",
+      "actor": "alpha-manager",
+      "inputs": {
+        "body": {
+          "confirmed": 1
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-INT0",
+      "group": "CONFIRM",
+      "actor": "beta-manager",
+      "inputs": {
+        "body": {
+          "confirmed": 0
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-ARRAY",
+      "group": "CONFIRM",
+      "actor": "alpha-manager",
+      "inputs": {
+        "body": {
+          "confirmed": [
+            true
+          ]
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-OBJECT",
+      "group": "CONFIRM",
+      "actor": "beta-manager",
+      "inputs": {
+        "body": {
+          "confirmed": {
+            "value": true
+          }
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CONFIRM-EMPTY-STRING",
+      "group": "CONFIRM",
+      "actor": "alpha-manager",
+      "inputs": {
+        "body": {
+          "confirmed": ""
+        }
+      },
+      "expected": "Real UI processing row unchanged after rejected malformed/negative raw confirmation; no cancel audit added",
+      "risk": "Explicit server-side confirmation type validation"
+    },
+    {
+      "id": "SEL-CANCELRETRY-A-M",
+      "group": "CANCELRETRY",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG"
+      },
+      "expected": "After browser confirmation, repeat HTTP cancellation rejects 409; cancelled UI row remains non-actionable and two events only",
+      "risk": "Duplicate cancellation prevention after successful UI commit"
+    },
+    {
+      "id": "SEL-CANCELRETRY-B-M",
+      "group": "CANCELRETRY",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG"
+      },
+      "expected": "After browser confirmation, repeat HTTP cancellation rejects 409; cancelled UI row remains non-actionable and two events only",
+      "risk": "Duplicate cancellation prevention after successful UI commit"
+    },
+    {
+      "id": "SEL-IDEMP-A-M-LAMP-REPLAY",
+      "group": "IDEMP",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "kind": "same"
+      },
+      "expected": "Replay same tenant/key/payload returns same ID (201 then 200); UI exact one row, one created audit event",
+      "risk": "Idempotent retry and persisted state for each product/tenant"
+    },
+    {
+      "id": "SEL-IDEMP-A-M-MUG-REPLAY",
+      "group": "IDEMP",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "MUG",
+        "kind": "same"
+      },
+      "expected": "Replay same tenant/key/payload returns same ID (201 then 200); UI exact one row, one created audit event",
+      "risk": "Idempotent retry and persisted state for each product/tenant"
+    },
+    {
+      "id": "SEL-IDEMP-A-M-CABLE-REPLAY",
+      "group": "IDEMP",
+      "actor": "alpha-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "kind": "same"
+      },
+      "expected": "Replay same tenant/key/payload returns same ID (201 then 200); UI exact one row, one created audit event",
+      "risk": "Idempotent retry and persisted state for each product/tenant"
+    },
+    {
+      "id": "SEL-IDEMP-B-M-LAMP-REPLAY",
+      "group": "IDEMP",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "LAMP",
+        "kind": "same"
+      },
+      "expected": "Replay same tenant/key/payload returns same ID (201 then 200); UI exact one row, one created audit event",
+      "risk": "Idempotent retry and persisted state for each product/tenant"
+    },
+    {
+      "id": "SEL-IDEMP-B-M-MUG-REPLAY",
+      "group": "IDEMP",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "MUG",
+        "kind": "same"
+      },
+      "expected": "Replay same tenant/key/payload returns same ID (201 then 200); UI exact one row, one created audit event",
+      "risk": "Idempotent retry and persisted state for each product/tenant"
+    },
+    {
+      "id": "SEL-IDEMP-B-M-CABLE-REPLAY",
+      "group": "IDEMP",
+      "actor": "beta-manager",
+      "inputs": {
+        "sku": "CABLE",
+        "kind": "same"
+      },
+      "expected": "Replay same tenant/key/payload returns same ID (201 then 200); UI exact one row, one created audit event",
+      "risk": "Idempotent retry and persisted state for each product/tenant"
+    },
+    {
+      "id": "SEL-IDEMPCONFLICT-A-M-SKU",
+      "group": "IDEMPCONFLICT",
+      "actor": "alpha-manager",
+      "inputs": {
+        "field": "sku"
+      },
+      "expected": "Reuse key with changed payload yields HTTP 409; original order and UI remain unchanged, exactly one row/event",
+      "risk": "Request idempotency payload conflict per changed business field"
+    },
+    {
+      "id": "SEL-IDEMPCONFLICT-A-M-QUANTITY",
+      "group": "IDEMPCONFLICT",
+      "actor": "alpha-manager",
+      "inputs": {
+        "field": "quantity"
+      },
+      "expected": "Reuse key with changed payload yields HTTP 409; original order and UI remain unchanged, exactly one row/event",
+      "risk": "Request idempotency payload conflict per changed business field"
+    },
+    {
+      "id": "SEL-IDEMPCONFLICT-A-M-CUSTOMER",
+      "group": "IDEMPCONFLICT",
+      "actor": "alpha-manager",
+      "inputs": {
+        "field": "customer"
+      },
+      "expected": "Reuse key with changed payload yields HTTP 409; original order and UI remain unchanged, exactly one row/event",
+      "risk": "Request idempotency payload conflict per changed business field"
+    },
+    {
+      "id": "SEL-IDEMPCONFLICT-B-M-SKU",
+      "group": "IDEMPCONFLICT",
+      "actor": "beta-manager",
+      "inputs": {
+        "field": "sku"
+      },
+      "expected": "Reuse key with changed payload yields HTTP 409; original order and UI remain unchanged, exactly one row/event",
+      "risk": "Request idempotency payload conflict per changed business field"
+    },
+    {
+      "id": "SEL-IDEMPCONFLICT-B-M-QUANTITY",
+      "group": "IDEMPCONFLICT",
+      "actor": "beta-manager",
+      "inputs": {
+        "field": "quantity"
+      },
+      "expected": "Reuse key with changed payload yields HTTP 409; original order and UI remain unchanged, exactly one row/event",
+      "risk": "Request idempotency payload conflict per changed business field"
+    },
+    {
+      "id": "SEL-IDEMPCONFLICT-B-M-CUSTOMER",
+      "group": "IDEMPCONFLICT",
+      "actor": "beta-manager",
+      "inputs": {
+        "field": "customer"
+      },
+      "expected": "Reuse key with changed payload yields HTTP 409; original order and UI remain unchanged, exactly one row/event",
+      "risk": "Request idempotency payload conflict per changed business field"
+    },
+    {
+      "id": "SEL-IDEMPX-TRIM-KEY",
+      "group": "IDEMPX",
+      "actor": "alpha-manager",
+      "inputs": {
+        "kind": "key_trim"
+      },
+      "expected": "Whitespace-normalized key replay returns same ID; one UI row and event",
+      "risk": "Idempotency key normalization"
+    },
+    {
+      "id": "SEL-IDEMPX-TRIM-CUSTOMER",
+      "group": "IDEMPX",
+      "actor": "beta-manager",
+      "inputs": {
+        "kind": "customer_trim"
+      },
+      "expected": "Trimmed customer spelling replays same payload; one UI row and event",
+      "risk": "Payload normalization and replay"
+    },
+    {
+      "id": "SEL-IDEMPX-CROSS-TENANT",
+      "group": "IDEMPX",
+      "actor": "alpha-manager",
+      "inputs": {
+        "kind": "tenant"
+      },
+      "expected": "Same key allowed per tenant; IDs differ, each UI session sees only own row",
+      "risk": "Tenant-scoped idempotency namespace"
+    },
+    {
+      "id": "SEL-IDEMPX-CONCURRENT-A",
+      "group": "IDEMPX",
+      "actor": "alpha-manager",
+      "inputs": {
+        "kind": "concurrent"
+      },
+      "expected": "Two concurrent identical API requests return 200 and 201 for same ID; one UI row/event",
+      "risk": "Atomic concurrent retry"
+    },
+    {
+      "id": "SEL-IDEMPX-CONCURRENT-B",
+      "group": "IDEMPX",
+      "actor": "beta-manager",
+      "inputs": {
+        "kind": "concurrent"
+      },
+      "expected": "Two concurrent identical API requests return 200 and 201 for same ID; one UI row/event",
+      "risk": "Atomic concurrent retry across tenant"
+    },
+    {
+      "id": "SEL-IDEMPX-UI-FRESH-A",
+      "group": "IDEMPX",
+      "actor": "alpha-manager",
+      "inputs": {
+        "kind": "fresh"
+      },
+      "expected": "Two intentional browser creates with identical payload produce distinct IDs, one event each; UI finds both",
+      "risk": "Independent submissions receive distinct keys"
+    },
+    {
+      "id": "SEL-IDEMPX-UI-FRESH-B",
+      "group": "IDEMPX",
+      "actor": "beta-manager",
+      "inputs": {
+        "kind": "fresh"
+      },
+      "expected": "Two intentional browser creates with identical payload produce distinct IDs, one event each; UI finds both",
+      "risk": "Independent submissions under second tenant"
+    }
+  ]
+}

@@ -17,3 +17,23 @@ Reports JSON + JUnit XML include per-step outcomes and independent observations.
 
 ## Verified local result
 2026-12-31 UTC / Jan 1, 2027 local: **3/3 scenarios, all 39 of 39 executable YAML steps passed** on the dedicated API 36 Android emulator, local Appium/UIAutomator2, Playwright Chrome and actual local backend. See [JSON report](evidence/local-report.json) and [JUnit](evidence/local-junit.xml). This is independent synthetic local evidence, not employer QA or device/browsers beyond this tested configuration.
+
+## Expanded risk matrix: 219 declarative logical scenarios
+
+The original hand-authored `flows/cross-surface.yml` is still the three-flow native/Web/API smoke proof. The new `flows/risk-matrix.yml` provides a deterministic high-level YAML catalogue of 219 executable risk scenarios with explicit IDs, title, risk, parameters, layer and targeted CI membership. `risk_walker.py` loads only the fixed generated catalogue (rejecting unknown or mutated YAML), delegates native and API contract assertions to the shared risk runner, and uses its own **Playwright Python** browser adapter for web verification, cancellation, role controls, session logout, and empty search checks. This intentionally shares the synthetic contract data and native fixture plumbing with the Appium/Selenium project; browser engines, report IDs, YAML parser and suite execution are separate.
+
+Scope is 60 valid quantity/product/tenant creations; 26 native validation/normalization cases; 36 cancel/lifecycle; 32 access/role/tenant; 44 API invalid; 12 idempotency; 9 state guards. Total **219 unique logical cases**, not steps or browser permutations. See `risk-manifest.json` for filterable IDs.
+
+```bash
+# Repository root; no emulator required for the following lints.
+suites/appium-selenium/.venv/bin/python suites/appium-selenium/risk_matrix.py
+suites/appium-selenium/.venv/bin/python suites/playwright-mobile-walker/risk_walker.py --lint --selection all
+# Once dedicated local emulator and suite-local drivers are ready:
+suites/appium-selenium/run-both.sh
+# With isolated backend/Appium/emulator already running, target specific YAML cases:
+suites/appium-selenium/.venv/bin/python suites/playwright-mobile-walker/risk_walker.py --case PW-RISK-001 --output /tmp/orderflow-walker-example
+```
+
+Defaults to the bounded 13-case CI selection; explicit `--selection all` or repeatable `--case` / `--group` are available. Isolated execution writes JUnit, JSON with attempted and unexecuted cases, and failure screenshots. This is not a claim of 219 passing tests.
+
+**Evidence boundary:** original local native/Playwright Walker proof remains 3/3 actual scenario passes (39/39 steps, see `evidence/local-report.json`). Expanded 219-case YAML catalogue passed static validation; 0 expanded full native/browser runs locally at the time of expansion. The shared local backend projection passed 114 complete API-only data checks, but those are not Playwright or native passes. The hosted CI subset and subsequent full isolated runs must produce real evidence before counting additional cross-surface cases.

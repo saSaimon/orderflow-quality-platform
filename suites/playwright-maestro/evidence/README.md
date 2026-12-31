@@ -10,3 +10,7 @@ Execution date: 2027-01-01 local (UTC+06). Synthetic localhost OrderFlow service
 - GitHub Actions run status is not asserted in local evidence.
 
 All records, IDs and credentials are synthetic. No employer/client material is included. Full run reports are generated in locally ignored `.runs/` with private local filesystem detail; these selected public artifacts omit local environment paths.
+
+## Expanded matrix (UTC 2026-12-31 22:17)
+
+The new [matrix inventory](matrix-inventory.csv) contains 216 unique parameterized cases, 198 requiring a real native emulator and 18 browser/API. The 18 browser/API cases actually ran and passed (see `web-matrix-junit.xml` and `web-matrix-summary.json`). All 198 additional native cases remain NOT_EXECUTED in this local report; prior native smoke evidence above remains unchanged. See `matrix-expansion-summary.json` and [MATRIX.md](../MATRIX.md).

@@ -1,0 +1,2938 @@
+[
+  {
+    "id": "AS-RISK-001",
+    "group": "valid-create",
+    "title": "alpha LAMP x1: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 1,
+      "total_cents": 2500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-002",
+    "group": "valid-create",
+    "title": "alpha LAMP x2: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 2,
+      "total_cents": 5000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-003",
+    "group": "valid-create",
+    "title": "alpha LAMP x3: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 3,
+      "total_cents": 7500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-004",
+    "group": "valid-create",
+    "title": "alpha LAMP x4: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 4,
+      "total_cents": 10000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-005",
+    "group": "valid-create",
+    "title": "alpha LAMP x5: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 5,
+      "total_cents": 12500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-006",
+    "group": "valid-create",
+    "title": "alpha LAMP x6: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 6,
+      "total_cents": 15000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-007",
+    "group": "valid-create",
+    "title": "alpha LAMP x7: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 7,
+      "total_cents": 17500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-008",
+    "group": "valid-create",
+    "title": "alpha LAMP x8: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 8,
+      "total_cents": 20000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-009",
+    "group": "valid-create",
+    "title": "alpha LAMP x9: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 9,
+      "total_cents": 22500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-010",
+    "group": "valid-create",
+    "title": "alpha LAMP x10: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "quantity": 10,
+      "total_cents": 25000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-011",
+    "group": "valid-create",
+    "title": "alpha MUG x1: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 1,
+      "total_cents": 1500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-012",
+    "group": "valid-create",
+    "title": "alpha MUG x2: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 2,
+      "total_cents": 3000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-013",
+    "group": "valid-create",
+    "title": "alpha MUG x3: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 3,
+      "total_cents": 4500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-014",
+    "group": "valid-create",
+    "title": "alpha MUG x4: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 4,
+      "total_cents": 6000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-015",
+    "group": "valid-create",
+    "title": "alpha MUG x5: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 5,
+      "total_cents": 7500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-016",
+    "group": "valid-create",
+    "title": "alpha MUG x6: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 6,
+      "total_cents": 9000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-017",
+    "group": "valid-create",
+    "title": "alpha MUG x7: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 7,
+      "total_cents": 10500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-018",
+    "group": "valid-create",
+    "title": "alpha MUG x8: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 8,
+      "total_cents": 12000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-019",
+    "group": "valid-create",
+    "title": "alpha MUG x9: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 9,
+      "total_cents": 13500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-020",
+    "group": "valid-create",
+    "title": "alpha MUG x10: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "quantity": 10,
+      "total_cents": 15000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-021",
+    "group": "valid-create",
+    "title": "alpha CABLE x1: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 1,
+      "total_cents": 800
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-022",
+    "group": "valid-create",
+    "title": "alpha CABLE x2: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 2,
+      "total_cents": 1600
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-023",
+    "group": "valid-create",
+    "title": "alpha CABLE x3: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 3,
+      "total_cents": 2400
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-024",
+    "group": "valid-create",
+    "title": "alpha CABLE x4: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 4,
+      "total_cents": 3200
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-025",
+    "group": "valid-create",
+    "title": "alpha CABLE x5: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 5,
+      "total_cents": 4000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-026",
+    "group": "valid-create",
+    "title": "alpha CABLE x6: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 6,
+      "total_cents": 4800
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-027",
+    "group": "valid-create",
+    "title": "alpha CABLE x7: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 7,
+      "total_cents": 5600
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-028",
+    "group": "valid-create",
+    "title": "alpha CABLE x8: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 8,
+      "total_cents": 6400
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-029",
+    "group": "valid-create",
+    "title": "alpha CABLE x9: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 9,
+      "total_cents": 7200
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-030",
+    "group": "valid-create",
+    "title": "alpha CABLE x10: persisted price and quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "quantity": 10,
+      "total_cents": 8000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-031",
+    "group": "valid-create",
+    "title": "beta LAMP x1: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 1,
+      "total_cents": 2500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-032",
+    "group": "valid-create",
+    "title": "beta LAMP x2: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 2,
+      "total_cents": 5000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-033",
+    "group": "valid-create",
+    "title": "beta LAMP x3: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 3,
+      "total_cents": 7500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-034",
+    "group": "valid-create",
+    "title": "beta LAMP x4: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 4,
+      "total_cents": 10000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-035",
+    "group": "valid-create",
+    "title": "beta LAMP x5: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 5,
+      "total_cents": 12500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-036",
+    "group": "valid-create",
+    "title": "beta LAMP x6: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 6,
+      "total_cents": 15000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-037",
+    "group": "valid-create",
+    "title": "beta LAMP x7: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 7,
+      "total_cents": 17500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-038",
+    "group": "valid-create",
+    "title": "beta LAMP x8: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 8,
+      "total_cents": 20000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-039",
+    "group": "valid-create",
+    "title": "beta LAMP x9: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 9,
+      "total_cents": 22500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-040",
+    "group": "valid-create",
+    "title": "beta LAMP x10: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "quantity": 10,
+      "total_cents": 25000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-041",
+    "group": "valid-create",
+    "title": "beta MUG x1: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 1,
+      "total_cents": 1500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-042",
+    "group": "valid-create",
+    "title": "beta MUG x2: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 2,
+      "total_cents": 3000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-043",
+    "group": "valid-create",
+    "title": "beta MUG x3: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 3,
+      "total_cents": 4500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-044",
+    "group": "valid-create",
+    "title": "beta MUG x4: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 4,
+      "total_cents": 6000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-045",
+    "group": "valid-create",
+    "title": "beta MUG x5: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 5,
+      "total_cents": 7500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-046",
+    "group": "valid-create",
+    "title": "beta MUG x6: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 6,
+      "total_cents": 9000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-047",
+    "group": "valid-create",
+    "title": "beta MUG x7: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 7,
+      "total_cents": 10500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-048",
+    "group": "valid-create",
+    "title": "beta MUG x8: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 8,
+      "total_cents": 12000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-049",
+    "group": "valid-create",
+    "title": "beta MUG x9: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 9,
+      "total_cents": 13500
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-050",
+    "group": "valid-create",
+    "title": "beta MUG x10: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "quantity": 10,
+      "total_cents": 15000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-051",
+    "group": "valid-create",
+    "title": "beta CABLE x1: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 1,
+      "total_cents": 800
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-052",
+    "group": "valid-create",
+    "title": "beta CABLE x2: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 2,
+      "total_cents": 1600
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-053",
+    "group": "valid-create",
+    "title": "beta CABLE x3: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 3,
+      "total_cents": 2400
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-054",
+    "group": "valid-create",
+    "title": "beta CABLE x4: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 4,
+      "total_cents": 3200
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-055",
+    "group": "valid-create",
+    "title": "beta CABLE x5: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 5,
+      "total_cents": 4000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-056",
+    "group": "valid-create",
+    "title": "beta CABLE x6: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 6,
+      "total_cents": 4800
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-057",
+    "group": "valid-create",
+    "title": "beta CABLE x7: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 7,
+      "total_cents": 5600
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-058",
+    "group": "valid-create",
+    "title": "beta CABLE x8: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 8,
+      "total_cents": 6400
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-059",
+    "group": "valid-create",
+    "title": "beta CABLE x9: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 9,
+      "total_cents": 7200
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-060",
+    "group": "valid-create",
+    "title": "beta CABLE x10: persisted price and quantity",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "quantity": 10,
+      "total_cents": 8000
+    },
+    "risk": "price, quantity, stored order, event and tenant separation",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-061",
+    "group": "native-invalid-quantity",
+    "title": "alpha: native rejects quantity ''",
+    "parameters": {
+      "tenant": "alpha",
+      "quantity": ""
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-062",
+    "group": "native-invalid-quantity",
+    "title": "alpha: native rejects quantity '0'",
+    "parameters": {
+      "tenant": "alpha",
+      "quantity": "0"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-063",
+    "group": "native-invalid-quantity",
+    "title": "alpha: native rejects quantity '11'",
+    "parameters": {
+      "tenant": "alpha",
+      "quantity": "11"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-064",
+    "group": "native-invalid-quantity",
+    "title": "alpha: native rejects quantity '99'",
+    "parameters": {
+      "tenant": "alpha",
+      "quantity": "99"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-065",
+    "group": "native-invalid-quantity",
+    "title": "alpha: native rejects quantity '2147483648'",
+    "parameters": {
+      "tenant": "alpha",
+      "quantity": "2147483648"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-066",
+    "group": "native-invalid-customer",
+    "title": "alpha: native rejects blank customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "blank",
+      "customer": ""
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-067",
+    "group": "native-invalid-customer",
+    "title": "alpha: native rejects space-only customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "space-only",
+      "customer": "   "
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-068",
+    "group": "native-invalid-customer",
+    "title": "alpha: native rejects over-120 customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "over-120",
+      "customer": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-069",
+    "group": "native-valid-customer",
+    "title": "alpha: native accepts one-character customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "one-character",
+      "customer": "A"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-070",
+    "group": "native-valid-customer",
+    "title": "alpha: native accepts boundary-120 customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "boundary-120",
+      "customer": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-071",
+    "group": "native-valid-customer",
+    "title": "alpha: native accepts trim customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "trim",
+      "customer": "  Ada Test  "
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-072",
+    "group": "native-valid-customer",
+    "title": "alpha: native accepts internal-spaces customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "internal-spaces",
+      "customer": "Ada   Test"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-073",
+    "group": "native-valid-customer",
+    "title": "alpha: native accepts punctuation customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "punctuation",
+      "customer": "Ada-Test. Jr"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-074",
+    "group": "native-invalid-quantity",
+    "title": "beta: native rejects quantity ''",
+    "parameters": {
+      "tenant": "beta",
+      "quantity": ""
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-075",
+    "group": "native-invalid-quantity",
+    "title": "beta: native rejects quantity '0'",
+    "parameters": {
+      "tenant": "beta",
+      "quantity": "0"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-076",
+    "group": "native-invalid-quantity",
+    "title": "beta: native rejects quantity '11'",
+    "parameters": {
+      "tenant": "beta",
+      "quantity": "11"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-077",
+    "group": "native-invalid-quantity",
+    "title": "beta: native rejects quantity '99'",
+    "parameters": {
+      "tenant": "beta",
+      "quantity": "99"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-078",
+    "group": "native-invalid-quantity",
+    "title": "beta: native rejects quantity '2147483648'",
+    "parameters": {
+      "tenant": "beta",
+      "quantity": "2147483648"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-079",
+    "group": "native-invalid-customer",
+    "title": "beta: native rejects blank customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "blank",
+      "customer": ""
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-080",
+    "group": "native-invalid-customer",
+    "title": "beta: native rejects space-only customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "space-only",
+      "customer": "   "
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-081",
+    "group": "native-invalid-customer",
+    "title": "beta: native rejects over-120 customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "over-120",
+      "customer": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    },
+    "risk": "no order generated",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-082",
+    "group": "native-valid-customer",
+    "title": "beta: native accepts one-character customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "one-character",
+      "customer": "A"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-083",
+    "group": "native-valid-customer",
+    "title": "beta: native accepts boundary-120 customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "boundary-120",
+      "customer": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-084",
+    "group": "native-valid-customer",
+    "title": "beta: native accepts trim customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "trim",
+      "customer": "  Ada Test  "
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-085",
+    "group": "native-valid-customer",
+    "title": "beta: native accepts internal-spaces customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "internal-spaces",
+      "customer": "Ada   Test"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-086",
+    "group": "native-valid-customer",
+    "title": "beta: native accepts punctuation customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "punctuation",
+      "customer": "Ada-Test. Jr"
+    },
+    "risk": "customer normalization and persistence",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-087",
+    "group": "lifecycle",
+    "title": "alpha LAMP: dismiss cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "action": "dismiss"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-088",
+    "group": "lifecycle",
+    "title": "alpha LAMP: confirm cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "action": "confirm"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-089",
+    "group": "lifecycle",
+    "title": "alpha LAMP: repeat cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "action": "repeat"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-090",
+    "group": "lifecycle",
+    "title": "alpha LAMP: web-to-native cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "action": "web-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-091",
+    "group": "lifecycle",
+    "title": "alpha LAMP: api-to-native cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "action": "api-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-092",
+    "group": "lifecycle",
+    "title": "alpha LAMP: unconfirmed-api cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "LAMP",
+      "action": "unconfirmed-api"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-093",
+    "group": "lifecycle",
+    "title": "alpha MUG: dismiss cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "action": "dismiss"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-094",
+    "group": "lifecycle",
+    "title": "alpha MUG: confirm cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "action": "confirm"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-095",
+    "group": "lifecycle",
+    "title": "alpha MUG: repeat cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "action": "repeat"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-096",
+    "group": "lifecycle",
+    "title": "alpha MUG: web-to-native cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "action": "web-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-097",
+    "group": "lifecycle",
+    "title": "alpha MUG: api-to-native cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "action": "api-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-098",
+    "group": "lifecycle",
+    "title": "alpha MUG: unconfirmed-api cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "MUG",
+      "action": "unconfirmed-api"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-099",
+    "group": "lifecycle",
+    "title": "alpha CABLE: dismiss cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "action": "dismiss"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-100",
+    "group": "lifecycle",
+    "title": "alpha CABLE: confirm cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "action": "confirm"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-101",
+    "group": "lifecycle",
+    "title": "alpha CABLE: repeat cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "action": "repeat"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-102",
+    "group": "lifecycle",
+    "title": "alpha CABLE: web-to-native cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "action": "web-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-103",
+    "group": "lifecycle",
+    "title": "alpha CABLE: api-to-native cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "action": "api-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-104",
+    "group": "lifecycle",
+    "title": "alpha CABLE: unconfirmed-api cancellation",
+    "parameters": {
+      "tenant": "alpha",
+      "sku": "CABLE",
+      "action": "unconfirmed-api"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-105",
+    "group": "lifecycle",
+    "title": "beta LAMP: dismiss cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "action": "dismiss"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-106",
+    "group": "lifecycle",
+    "title": "beta LAMP: confirm cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "action": "confirm"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-107",
+    "group": "lifecycle",
+    "title": "beta LAMP: repeat cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "action": "repeat"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-108",
+    "group": "lifecycle",
+    "title": "beta LAMP: web-to-native cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "action": "web-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-109",
+    "group": "lifecycle",
+    "title": "beta LAMP: api-to-native cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "action": "api-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-110",
+    "group": "lifecycle",
+    "title": "beta LAMP: unconfirmed-api cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "LAMP",
+      "action": "unconfirmed-api"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-111",
+    "group": "lifecycle",
+    "title": "beta MUG: dismiss cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "action": "dismiss"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-112",
+    "group": "lifecycle",
+    "title": "beta MUG: confirm cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "action": "confirm"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-113",
+    "group": "lifecycle",
+    "title": "beta MUG: repeat cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "action": "repeat"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-114",
+    "group": "lifecycle",
+    "title": "beta MUG: web-to-native cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "action": "web-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-115",
+    "group": "lifecycle",
+    "title": "beta MUG: api-to-native cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "action": "api-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-116",
+    "group": "lifecycle",
+    "title": "beta MUG: unconfirmed-api cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "MUG",
+      "action": "unconfirmed-api"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-117",
+    "group": "lifecycle",
+    "title": "beta CABLE: dismiss cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "action": "dismiss"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-118",
+    "group": "lifecycle",
+    "title": "beta CABLE: confirm cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "action": "confirm"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-119",
+    "group": "lifecycle",
+    "title": "beta CABLE: repeat cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "action": "repeat"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-120",
+    "group": "lifecycle",
+    "title": "beta CABLE: web-to-native cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "action": "web-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-121",
+    "group": "lifecycle",
+    "title": "beta CABLE: api-to-native cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "action": "api-to-native"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-122",
+    "group": "lifecycle",
+    "title": "beta CABLE: unconfirmed-api cancellation",
+    "parameters": {
+      "tenant": "beta",
+      "sku": "CABLE",
+      "action": "unconfirmed-api"
+    },
+    "risk": "confirmation, side effects and audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-123",
+    "group": "access",
+    "title": "alpha-manager: own-read",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "own-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-124",
+    "group": "access",
+    "title": "alpha-manager: foreign-read",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "foreign-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-125",
+    "group": "access",
+    "title": "alpha-manager: foreign-events",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "foreign-events"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-126",
+    "group": "access",
+    "title": "alpha-manager: foreign-cancel",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "foreign-cancel"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-127",
+    "group": "access",
+    "title": "alpha-manager: foreign-hidden",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "foreign-hidden"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-128",
+    "group": "access",
+    "title": "alpha-manager: role-controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "role-controls"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-129",
+    "group": "access",
+    "title": "alpha-manager: logout",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "logout"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-130",
+    "group": "access",
+    "title": "alpha-manager: account-switch",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "account-switch"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-131",
+    "group": "access",
+    "title": "alpha-viewer: own-read",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "own-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-132",
+    "group": "access",
+    "title": "alpha-viewer: foreign-read",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "foreign-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-133",
+    "group": "access",
+    "title": "alpha-viewer: foreign-events",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "foreign-events"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-134",
+    "group": "access",
+    "title": "alpha-viewer: foreign-cancel",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "foreign-cancel"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-135",
+    "group": "access",
+    "title": "alpha-viewer: foreign-hidden",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "foreign-hidden"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-136",
+    "group": "access",
+    "title": "alpha-viewer: role-controls",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "role-controls"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-137",
+    "group": "access",
+    "title": "alpha-viewer: logout",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "logout"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-138",
+    "group": "access",
+    "title": "alpha-viewer: account-switch",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "account-switch"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-139",
+    "group": "access",
+    "title": "beta-manager: own-read",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "own-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-140",
+    "group": "access",
+    "title": "beta-manager: foreign-read",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "foreign-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-141",
+    "group": "access",
+    "title": "beta-manager: foreign-events",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "foreign-events"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-142",
+    "group": "access",
+    "title": "beta-manager: foreign-cancel",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "foreign-cancel"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-143",
+    "group": "access",
+    "title": "beta-manager: foreign-hidden",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "foreign-hidden"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-144",
+    "group": "access",
+    "title": "beta-manager: role-controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "role-controls"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-145",
+    "group": "access",
+    "title": "beta-manager: logout",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "logout"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-146",
+    "group": "access",
+    "title": "beta-manager: account-switch",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "account-switch"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-147",
+    "group": "access",
+    "title": "beta-viewer: own-read",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "own-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-148",
+    "group": "access",
+    "title": "beta-viewer: foreign-read",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "foreign-read"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-149",
+    "group": "access",
+    "title": "beta-viewer: foreign-events",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "foreign-events"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-150",
+    "group": "access",
+    "title": "beta-viewer: foreign-cancel",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "foreign-cancel"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-151",
+    "group": "access",
+    "title": "beta-viewer: foreign-hidden",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "foreign-hidden"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-152",
+    "group": "access",
+    "title": "beta-viewer: role-controls",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "role-controls"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-153",
+    "group": "access",
+    "title": "beta-viewer: logout",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "logout"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-154",
+    "group": "access",
+    "title": "beta-viewer: account-switch",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "account-switch"
+    },
+    "risk": "identity, read/write boundary and UI leakage",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-155",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-negative",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-negative",
+      "field": "quantity",
+      "value": -1
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-156",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-zero",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-zero",
+      "field": "quantity",
+      "value": 0
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-157",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-above-max",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-above-max",
+      "field": "quantity",
+      "value": 11
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-158",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-fraction",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-fraction",
+      "field": "quantity",
+      "value": 1.5
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-159",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-string",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-string",
+      "field": "quantity",
+      "value": "2"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-160",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-boolean",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-boolean",
+      "field": "quantity",
+      "value": true
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-161",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-null",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-null",
+      "field": "quantity",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-162",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects quantity-array",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "quantity-array",
+      "field": "quantity",
+      "value": [
+        2
+      ]
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-163",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects sku-unknown",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "sku-unknown",
+      "field": "sku",
+      "value": "GHOST"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-164",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects sku-number",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "sku-number",
+      "field": "sku",
+      "value": 42
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-165",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects sku-null",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "sku-null",
+      "field": "sku",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-166",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects customer-null",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "customer-null",
+      "field": "customer",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-167",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects customer-number",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "customer-number",
+      "field": "customer",
+      "value": 42
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-168",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects missing-quantity",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "missing-quantity",
+      "field": "quantity",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-169",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects missing-sku",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "missing-sku",
+      "field": "sku",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-170",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects missing-customer",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "missing-customer",
+      "field": "customer",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-171",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects customer-empty",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "customer-empty",
+      "field": "customer",
+      "value": ""
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-172",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects customer-space-only",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "customer-space-only",
+      "field": "customer",
+      "value": "   "
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-173",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects customer-over-120",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "customer-over-120",
+      "field": "customer",
+      "value": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-174",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects missing-key",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "missing-key",
+      "field": "key",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-175",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects blank-key",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "blank-key",
+      "field": "key",
+      "value": "   "
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-176",
+    "group": "api-invalid",
+    "title": "alpha: direct API rejects oversize-key",
+    "parameters": {
+      "tenant": "alpha",
+      "label": "oversize-key",
+      "field": "key",
+      "value": "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-177",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-negative",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-negative",
+      "field": "quantity",
+      "value": -1
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-178",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-zero",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-zero",
+      "field": "quantity",
+      "value": 0
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-179",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-above-max",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-above-max",
+      "field": "quantity",
+      "value": 11
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-180",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-fraction",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-fraction",
+      "field": "quantity",
+      "value": 1.5
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-181",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-string",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-string",
+      "field": "quantity",
+      "value": "2"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-182",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-boolean",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-boolean",
+      "field": "quantity",
+      "value": true
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-183",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-null",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-null",
+      "field": "quantity",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-184",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects quantity-array",
+    "parameters": {
+      "tenant": "beta",
+      "label": "quantity-array",
+      "field": "quantity",
+      "value": [
+        2
+      ]
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-185",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects sku-unknown",
+    "parameters": {
+      "tenant": "beta",
+      "label": "sku-unknown",
+      "field": "sku",
+      "value": "GHOST"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-186",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects sku-number",
+    "parameters": {
+      "tenant": "beta",
+      "label": "sku-number",
+      "field": "sku",
+      "value": 42
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-187",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects sku-null",
+    "parameters": {
+      "tenant": "beta",
+      "label": "sku-null",
+      "field": "sku",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-188",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects customer-null",
+    "parameters": {
+      "tenant": "beta",
+      "label": "customer-null",
+      "field": "customer",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-189",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects customer-number",
+    "parameters": {
+      "tenant": "beta",
+      "label": "customer-number",
+      "field": "customer",
+      "value": 42
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-190",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects missing-quantity",
+    "parameters": {
+      "tenant": "beta",
+      "label": "missing-quantity",
+      "field": "quantity",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-191",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects missing-sku",
+    "parameters": {
+      "tenant": "beta",
+      "label": "missing-sku",
+      "field": "sku",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-192",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects missing-customer",
+    "parameters": {
+      "tenant": "beta",
+      "label": "missing-customer",
+      "field": "customer",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-193",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects customer-empty",
+    "parameters": {
+      "tenant": "beta",
+      "label": "customer-empty",
+      "field": "customer",
+      "value": ""
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-194",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects customer-space-only",
+    "parameters": {
+      "tenant": "beta",
+      "label": "customer-space-only",
+      "field": "customer",
+      "value": "   "
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-195",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects customer-over-120",
+    "parameters": {
+      "tenant": "beta",
+      "label": "customer-over-120",
+      "field": "customer",
+      "value": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-196",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects missing-key",
+    "parameters": {
+      "tenant": "beta",
+      "label": "missing-key",
+      "field": "key",
+      "value": null
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-197",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects blank-key",
+    "parameters": {
+      "tenant": "beta",
+      "label": "blank-key",
+      "field": "key",
+      "value": "   "
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-198",
+    "group": "api-invalid",
+    "title": "beta: direct API rejects oversize-key",
+    "parameters": {
+      "tenant": "beta",
+      "label": "oversize-key",
+      "field": "key",
+      "value": "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+    },
+    "risk": "server-side validation bypass",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-199",
+    "group": "idempotency",
+    "title": "alpha-manager: replay",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "replay"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-200",
+    "group": "idempotency",
+    "title": "alpha-manager: conflict-qty",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "conflict-qty"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-201",
+    "group": "idempotency",
+    "title": "alpha-manager: conflict-sku",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "conflict-sku"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-202",
+    "group": "idempotency",
+    "title": "alpha-manager: conflict-customer",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "conflict-customer"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-203",
+    "group": "idempotency",
+    "title": "alpha-manager: cross-tenant-key",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "manager",
+      "action": "cross-tenant-key"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-204",
+    "group": "idempotency",
+    "title": "alpha-viewer: viewer-write",
+    "parameters": {
+      "tenant": "alpha",
+      "role": "viewer",
+      "action": "viewer-write"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-205",
+    "group": "idempotency",
+    "title": "beta-manager: replay",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "replay"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-206",
+    "group": "idempotency",
+    "title": "beta-manager: conflict-qty",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "conflict-qty"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-207",
+    "group": "idempotency",
+    "title": "beta-manager: conflict-sku",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "conflict-sku"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-208",
+    "group": "idempotency",
+    "title": "beta-manager: conflict-customer",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "conflict-customer"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-209",
+    "group": "idempotency",
+    "title": "beta-manager: cross-tenant-key",
+    "parameters": {
+      "tenant": "beta",
+      "role": "manager",
+      "action": "cross-tenant-key"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-210",
+    "group": "idempotency",
+    "title": "beta-viewer: viewer-write",
+    "parameters": {
+      "tenant": "beta",
+      "role": "viewer",
+      "action": "viewer-write"
+    },
+    "risk": "one actual order per key, event integrity or viewer rejection",
+    "layers": "api+native+web",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-211",
+    "group": "state-guards",
+    "title": "alpha: cancelled-no-control",
+    "parameters": {
+      "tenant": "alpha",
+      "action": "cancelled-no-control"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-212",
+    "group": "state-guards",
+    "title": "alpha: shipped-read-only",
+    "parameters": {
+      "tenant": "alpha",
+      "action": "shipped-read-only"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": true
+  },
+  {
+    "id": "AS-RISK-213",
+    "group": "state-guards",
+    "title": "alpha: viewer-cancel",
+    "parameters": {
+      "tenant": "alpha",
+      "action": "viewer-cancel"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-214",
+    "group": "state-guards",
+    "title": "alpha: missing-confirmation",
+    "parameters": {
+      "tenant": "alpha",
+      "action": "missing-confirmation"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-215",
+    "group": "state-guards",
+    "title": "alpha: false-confirmation",
+    "parameters": {
+      "tenant": "alpha",
+      "action": "false-confirmation"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-216",
+    "group": "state-guards",
+    "title": "beta: cancelled-no-control",
+    "parameters": {
+      "tenant": "beta",
+      "action": "cancelled-no-control"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-217",
+    "group": "state-guards",
+    "title": "beta: viewer-cancel",
+    "parameters": {
+      "tenant": "beta",
+      "action": "viewer-cancel"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-218",
+    "group": "state-guards",
+    "title": "beta: missing-confirmation",
+    "parameters": {
+      "tenant": "beta",
+      "action": "missing-confirmation"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  },
+  {
+    "id": "AS-RISK-219",
+    "group": "state-guards",
+    "title": "beta: false-confirmation",
+    "parameters": {
+      "tenant": "beta",
+      "action": "false-confirmation"
+    },
+    "risk": "status transitions and immutable audit",
+    "layers": "native+web+api",
+    "smoke": false
+  }
+]

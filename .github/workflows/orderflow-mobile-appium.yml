@@ -37,6 +37,12 @@ jobs:
         run: mobile-app/build.sh
       - name: Install suite-local dependencies
         run: suites/appium-selenium/install-local.sh
+      - name: Validate both generated 219-case inventories before emulator
+        run: |
+          suites/appium-selenium/.venv/bin/python suites/appium-selenium/risk_matrix.py
+          suites/appium-selenium/.venv/bin/python suites/appium-selenium/test_risk_matrix.py
+          suites/appium-selenium/.venv/bin/python suites/appium-selenium/risk_runner.py --lint --selection all
+          suites/appium-selenium/.venv/bin/python suites/playwright-mobile-walker/risk_walker.py --lint --selection all
       - name: Enable KVM for the ephemeral runner
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -62,4 +68,8 @@ jobs:
             mobile-app/build/ci-evidence/appium/junit.xml
             mobile-app/build/ci-evidence/walker/report.json
             mobile-app/build/ci-evidence/walker/junit.xml
+            mobile-app/build/ci-evidence/appium-risk/report.json
+            mobile-app/build/ci-evidence/appium-risk/junit.xml
+            mobile-app/build/ci-evidence/walker-risk/report.json
+            mobile-app/build/ci-evidence/walker-risk/junit.xml
           if-no-files-found: warn

@@ -1,0 +1,18 @@
+{
+  "total_actual_sessions": 251,
+  "capabilities": [
+    {
+      "count": 251,
+      "browserName": "chrome",
+      "browserVersion": "159.0.8154.113",
+      "execution": "local webdriver",
+      "platformName": "mac",
+      "se:cdpVersion": null
+    }
+  ],
+  "workers": 2,
+  "app_target": "http://127.0.0.1:8781 (disposable synthetic app)",
+  "python": "3.15.3",
+  "selenium": "4.40.0",
+  "session_identifiers": "omitted"
+}

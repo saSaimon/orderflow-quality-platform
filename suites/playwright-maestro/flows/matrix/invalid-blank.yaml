@@ -1,0 +1,28 @@
+appId: io.orderflow.qa
+name: Native manager rejects blank customer
+tags:
+  - matrix
+---
+- launchApp:
+    clearState: true
+    arguments:
+      baseUrl: ${BASE_URL}
+- extendedWaitUntil:
+    visible: "${ACCOUNT}"
+    timeout: 20000
+- tapOn: "${ACCOUNT}"
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Signed in: ${ACCOUNT}"
+    timeout: 20000
+- tapOn: "${SKU}"
+- tapOn:
+    text: "quantity"
+- eraseText: 4
+- inputText: "${QTY}"
+- hideKeyboard
+- tapOn: "Create order"
+- extendedWaitUntil:
+    visible: "Error: Valid product.*"
+    timeout: 20000
+- takeScreenshot: matrix-native-blank

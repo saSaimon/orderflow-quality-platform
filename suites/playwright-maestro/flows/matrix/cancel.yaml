@@ -1,0 +1,30 @@
+appId: io.orderflow.qa
+name: Native manager confirms exact order
+tags:
+  - matrix
+---
+- launchApp:
+    clearState: true
+    arguments:
+      baseUrl: ${BASE_URL}
+- extendedWaitUntil:
+    visible: "${ACCOUNT}"
+    timeout: 20000
+- tapOn: "${ACCOUNT}"
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Signed in: ${ACCOUNT}"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "Cancel ${ORDER_ID}"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Cancel ${ORDER_ID}"
+- assertVisible: "Confirm cancellation"
+- tapOn: "Confirm cancellation"
+- extendedWaitUntil:
+    visible: "Cancelled ${ORDER_ID}"
+    timeout: 20000
+- assertNotVisible: "Cancel ${ORDER_ID}"
+- takeScreenshot: matrix-cancel

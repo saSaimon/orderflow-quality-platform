@@ -14,6 +14,7 @@ on:
 jobs:
   grid:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -45,6 +46,11 @@ jobs:
           ORDERFLOW_PORT: 8771
           ORDERFLOW_EVIDENCE_DIR: ${{ github.workspace }}/suites/selenium-grid/runs/grid-${{ matrix.browser }}
         run: bash suites/selenium-grid/run.sh
+      - name: Verify complete logical-case identities and observed evidence
+        run: |
+          python suites/selenium-grid/verify_catalog.py \
+            --evidence "suites/selenium-grid/runs/grid-${{ matrix.browser }}" \
+            --require-complete --require-green
       - name: Capture Grid logs
         if: always()
         run: docker logs orderflow-grid > selenium-grid-${{ matrix.browser }}.log 2>&1 || true

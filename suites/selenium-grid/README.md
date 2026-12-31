@@ -57,3 +57,14 @@ The failure retains browser screenshot, DOM and metadata. With a running local O
 python3.15 suites/selenium-grid/triage.py suites/selenium-grid/evidence/framework-stale-failure/failure.json --output /tmp/selenium-ai-triage.json
 ```
 Only synthetic metadata is sent to the local model. The model's suggestions may be incorrect or overcautious; the original pytest verdict, screenshot and DOM are authoritative and unchanged. No retry or AI answer automatically changes the release result.
+
+## Expanded browser contract matrix
+
+244 additional independently identified browser/API risk cases plus seven legacy regressions: **251/251 passed** in actual local headless Chrome using two parallel WebDriver workers (145.08s). Each expanded case has its own browser observation and independent HTTP evidence. The prior hosted 14/14 Grid baseline remains separate; the expanded remote Chrome/Firefox run is not yet verified.
+
+- [Standalone interactive report](evidence/expanded/report.html)
+- [Case inventory](case-inventory.json) and [executed case CSV](evidence/expanded/case-results.csv)
+- [Strict evidence verification](evidence/expanded/verification.json)
+- [JUnit](evidence/expanded/junit.xml) and [summary](evidence/expanded/summary.json)
+
+Run the existing WebDriver entry point; it discovers the expanded matrix by default. The independent verifier checks exact case IDs, result completeness and observations. AI diagnostic advice does not determine pass/fail.

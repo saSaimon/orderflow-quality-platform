@@ -1,0 +1,534 @@
+{
+  "timestamp_utc": "2026-12-31T22:20:41.985259+00:00",
+  "synthetic_only": true,
+  "execution": "local webdriver",
+  "browser": "chrome",
+  "elapsed_seconds": 42.79,
+  "exit_status": 0,
+  "counts": {
+    "PASSED": 74,
+    "FAILED": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "test": "tests/test_catalog_browser.py::test_invalid_browser_quantity_rejected[SEL-QINVALID-EMPTY]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.554,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_price_quantity_tenant_matrix[SEL-PRICE-A-LAMP-Q01]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.603,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_invalid_browser_quantity_rejected[SEL-QINVALID-ABOVE_FRACTION]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.446,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_price_quantity_tenant_matrix[SEL-PRICE-B-LAMP-Q01]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.469,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_invalid_browser_quantity_rejected[SEL-QINVALID-SCI_OVERFLOW]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.571,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_price_quantity_tenant_matrix[SEL-PRICE-B-CABLE-Q10]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.584,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_invalid_browser_quantity_rejected[SEL-QINVALID-MIN_FRACTION]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.455,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_customer_boundary_and_literal_roundtrip[SEL-CUSTOMER-ONE]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.598,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_required_fields_rejected[SEL-FORM-EMPTY-CUSTOMER]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.274,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_required_fields_rejected[SEL-FORM-EMPTY-BOTH]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.147,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_customer_boundary_and_literal_roundtrip[SEL-CUSTOMER-LEN121]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.61,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_required_fields_rejected[SEL-FORM-ZERO-WHITESPACE]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.254,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_customer_boundary_and_literal_roundtrip[SEL-CUSTOMER-COMMA]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.608,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_own_order_role_and_lifecycle_visibility[SEL-ROLE-A-M-PROCESSING]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.287,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_customer_boundary_and_literal_roundtrip[SEL-CUSTOMER-MARKUP]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.423,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_own_order_role_and_lifecycle_visibility[SEL-ROLE-A-V-SHIPPED]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.363,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_customer_boundary_and_literal_roundtrip[SEL-CUSTOMER-BANGLA]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.695,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_own_order_role_and_lifecycle_visibility[SEL-ROLE-B-V-CANCELLED]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.327,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_foreign_lifecycle_data_unavailable[SEL-ISOLATE-A-M-PROCESSING]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.542,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_customer_boundary_and_literal_roundtrip[SEL-CUSTOMER-ARABIC]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.603,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_foreign_lifecycle_data_unavailable[SEL-ISOLATE-B-M-CANCELLED]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.533,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_product_search_status_and_scope_invariants[SEL-PRODUCTSEARCH-DESK-PREFIX]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.495,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_product_search_status_and_scope_invariants[SEL-PRODUCTSEARCH-MUG-MIXED-CANCELLED]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.265,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_foreign_lifecycle_data_unavailable[SEL-ISOLATE-B-V-SHIPPED]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.536,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_product_search_status_and_scope_invariants[SEL-PRODUCTSEARCH-LAMP-TRIM]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.541,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_switch_resets_role_filter_and_tenant_context[SEL-SWITCH-A-M-TO-A-V]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.7,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_search_length_boundary[SEL-SEARCHLIMIT-AT200]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.431,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_search_length_boundary[SEL-SEARCHLIMIT-ABOVE201]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.338,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_switch_resets_role_filter_and_tenant_context[SEL-SWITCH-B-M-TO-A-M]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.82,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_search_length_boundary[SEL-SEARCHLIMIT-TRIMMED200]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.375,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_switch_resets_role_filter_and_tenant_context[SEL-SWITCH-B-V-TO-B-M]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.636,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_pagination_exact_boundaries_and_order[SEL-PAGE-N00]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.28,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_browser_reload_requires_new_session[SEL-SESSION-A-M-RELOAD]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.4,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_pagination_exact_boundaries_and_order[SEL-PAGE-N09]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.514,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_browser_reload_requires_new_session[SEL-SESSION-B-M-RELOAD]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.339,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_browser_reload_requires_new_session[SEL-SESSION-B-V-RELOAD]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.599,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_pagination_exact_boundaries_and_order[SEL-PAGE-N16]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 1.172,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_isolated_search_literal_and_transformations[SEL-SEARCH-CUSTOMER-EXACT]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.339,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_filter_change_resets_pagination[SEL-PAGERESET-SIX-FOUR]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.846,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_isolated_search_literal_and_transformations[SEL-SEARCH-LITERAL-PLUS]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.429,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_isolated_search_literal_and_transformations[SEL-SEARCH-LITERAL-SQL-LIKE]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.318,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_filter_change_resets_pagination[SEL-PAGERESET-FIVE-FIVE]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.727,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_dismiss_never_commits_even_reopen[SEL-DISMISS-B-M-LAMP]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.574,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_filter_change_resets_pagination[SEL-PAGERESET-ELEVEN-ONE]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.749,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_dismiss_never_commits_even_reopen[SEL-DISMISS-B-M-CABLE]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.553,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_confirm_cancel_persists_once[SEL-CANCEL-A-M-LAMP-Q01]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.756,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_pending_cancel_invalidated_by_filter_or_logout[SEL-PENDING-A-M-FILTER]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.538,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_pending_cancel_invalidated_by_filter_or_logout[SEL-PENDING-B-M-FILTER]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.284,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_confirm_cancel_persists_once[SEL-CANCEL-B-M-LAMP-Q01]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 1.036,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_pending_cancel_invalidated_by_filter_or_logout[SEL-PENDING-B-M-LOGOUT]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.771,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_confirm_cancel_persists_once[SEL-CANCEL-B-M-CABLE-Q10]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.978,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_confirmation_protocol_rejection_reconciled_in_ui[SEL-CONFIRM-FALSE]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.549,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_dismiss_never_commits_even_reopen[SEL-DISMISS-A-M-LAMP]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.485,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_confirmation_protocol_rejection_reconciled_in_ui[SEL-CONFIRM-INT1]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.574,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_repeat_cancel_after_browser_confirmation[SEL-CANCELRETRY-B-M]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.519,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_confirmation_protocol_rejection_reconciled_in_ui[SEL-CONFIRM-EMPTY-STRING]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.441,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_same_key_replay_one_order_visible[SEL-IDEMP-A-M-LAMP-REPLAY]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.378,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_repeat_cancel_after_browser_confirmation[SEL-CANCELRETRY-A-M]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.598,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_same_key_replay_one_order_visible[SEL-IDEMP-B-M-LAMP-REPLAY]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.352,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_same_key_replay_one_order_visible[SEL-IDEMP-B-M-CABLE-REPLAY]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.455,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_changed_payload_conflict_preserves_original[SEL-IDEMPCONFLICT-B-M-SKU]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.227,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_changed_payload_conflict_preserves_original[SEL-IDEMPCONFLICT-A-M-SKU]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.369,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_changed_payload_conflict_preserves_original[SEL-IDEMPCONFLICT-B-M-CUSTOMER]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.438,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_extended_idempotency_state_semantics[SEL-IDEMPX-TRIM-KEY]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.274,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_extended_idempotency_state_semantics[SEL-IDEMPX-CONCURRENT-A]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.368,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_extended_idempotency_state_semantics[SEL-IDEMPX-CONCURRENT-B]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.335,
+      "error": null
+    },
+    {
+      "test": "tests/test_catalog_browser.py::test_extended_idempotency_state_semantics[SEL-IDEMPX-UI-FRESH-B]",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.752,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_role_viewer_cannot_write",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.358,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_ui_create_reconciles_with_api_and_relogin",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.759,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_tenant_isolation_and_switch",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 1.096,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_status_and_search_filters",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.654,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_pagination_matches_api_order_set",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.502,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_cancel_confirmation_dismiss_then_commit",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.794,
+      "error": null
+    },
+    {
+      "test": "tests/test_orderflow_ui.py::test_invalid_quantity_has_no_persisted_order",
+      "phase": "call",
+      "verdict": "PASSED",
+      "seconds": 0.42,
+      "error": null
+    }
+  ],
+  "diagnostic_probe": false
+}
