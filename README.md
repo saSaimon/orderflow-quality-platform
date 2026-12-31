@@ -54,3 +54,5 @@ Each framework has its own runnable entry point, scope, evidence and setup in it
 [Detailed execution summary](docs/PORTFOLIO_RESULTS.md) · [Risk-based test strategy](docs/TEST_STRATEGY.md) · [Portfolio website](https://sasaimon.github.io/automation/)
 
 Each framework has its own run command and evidence; product, automation and infrastructure failures are kept distinct. Hosted CI is separate from local observations.
+
+**Verified hosted execution:** [Playwright Python 44/44](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281945), [Playwright TypeScript 44/44](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281836), [Selenium Grid 14/14](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281917), [API/Newman CI](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281844) and [k6 CI](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53045281860) passed. Native mobile local evidence remains verified; the initial hosted SDK setup issue has been corrected for rerun.

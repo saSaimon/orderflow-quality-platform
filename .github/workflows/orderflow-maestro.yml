@@ -69,6 +69,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: suites/playwright-maestro/package-lock.json
+      - uses: android-actions/setup-android@v3
       - name: Build synthetic native APK
         run: |
           sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0'
