@@ -52,3 +52,12 @@ This second snapshot separates independently identifiable logical cases from bro
 | k6 functional contract matrix | 278 | [278/278 passed](../suites/k6-performance/evidence/contract-index.html) | 341 requests, 1,115 checks, 48 DB checks; 4 distinct load profiles separately documented, not 278 load profiles. |
 
 A passing local result is not production capacity or certification. For native suites, a backend projection is not a native device test. Review the per-case report and the specific run before making a release decision.
+
+## Hosted expanded execution — first expanded commit `3783ba8`
+
+- [Playwright Python](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53048244969): 924/924 actual executions across Chromium desktop/mobile (462), Firefox (231) and WebKit (231), representing 231 logical cases.
+- [Playwright TypeScript](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53048245007): 924/924 actual executions across the same four browser projects; 231 logical cases.
+- [API and Newman](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53048245015): 249/249 actual cases passed in each framework's hosted job.
+- [k6](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53048245048): 278/278 sequential functional contract cases passed in hosted CI, distinct from four previous load profiles.
+- [Native Appium and Walker](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53048245029): 13/13 selected expanded mixed native/browser/API cases passed per suite; 206 of 219 expanded cases in each remain unexecuted on device. Earlier native baseline and local API projections are separate.
+- [Maestro](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53048245065): web job passed; the native legacy smoke genuinely failed before the expanded matrix reached execution. [Evidence](../suites/playwright-maestro/evidence/hosted-53048245065-failure.json) establishes an Android Pixel Launcher ANR obscured the app. A lean AOSP image and explicit login-readiness gate are configured, pending hosted rerun. No false pass or automatic retry.

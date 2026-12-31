@@ -58,7 +58,7 @@ ORDERFLOW_DISPOSABLE_EMULATOR=1 \
 npm run test:cross
 ```
 
-The runner validates the emulator, verifies the local APK exists, installs only that APK, starts an isolated Python service at 127.0.0.1:8775 with a temporary SQLite database, and invokes Playwright and Maestro. Android's emulator bridge uses `http://10.0.2.2:8775`. Maestro has analytics/update checks disabled, no cloud auth, and an isolated JVM home. The script stops only its own service and removes its own fixture DB. It does not shut down your emulator.
+The runner validates the emulator, verifies the local APK exists, installs only that APK, checks the synthetic login screen in two consecutive UI snapshots before starting tests (without dismissing ANRs), starts an isolated Python service at 127.0.0.1:8775 with a temporary SQLite database, and invokes Playwright and Maestro. Android's emulator bridge uses `http://10.0.2.2:8775`. Maestro has analytics/update checks disabled, no cloud auth, and an isolated JVM home. The script stops only its own service and removes its own fixture DB. It does not shut down your emulator.
 
 Optional environment: `MAESTRO_BIN`, `ORDERFLOW_ADB`, `ORDERFLOW_CHROME_CHANNEL=chrome` (installed Chrome), `PYTHON`. Full mode is intentionally blocked unless a test-owned emulator is explicitly selected. No test result is fabricated if the emulator is unavailable.
 
@@ -76,7 +76,7 @@ Each run writes `.runs/<mode>-<timestamp>/`:
 - JSON attachments at each lifecycle step: actual API order and audit state; saved browser/native screenshots.
 - `orderflow-service.log`: isolated service output.
 
-See `evidence/` for redacted, actual checked-in observations. CI workflow `.github/workflows/orderflow-maestro.yml` runs browser smoke and a separate emulator-backed full cross-surface job. CI test reports are uploaded as run artifacts; the workflow's availability is not itself passing evidence. Emulator/device execution is reported separately from browser smoke.
+See `evidence/` for redacted, actual checked-in observations. CI workflow `.github/workflows/orderflow-maestro.yml` runs browser smoke and a separate emulator-backed full cross-surface job. CI test reports are uploaded as run artifacts; the workflow's availability is not itself passing evidence. Emulator/device execution is reported separately from browser smoke. Hosted CI uses an AOSP system image to avoid unnecessary Google launcher services. Native readiness artifacts distinguish environmental OS modal blockage from OrderFlow startup failure. See `evidence/hosted-53048245065-failure.json` for the retained earlier failed hosted run.
 
 ### Framework references
 

@@ -1,0 +1,26 @@
+{
+  "run_id": 53048245065,
+  "url": "https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53048245065",
+  "job": "cross-surface",
+  "job_id": 164264014279,
+  "web_job": "SUCCESS",
+  "native_job": "FAILURE",
+  "source_verdict": "FAIL",
+  "native_smoke_cases_failed": 1,
+  "expanded_native_matrix_executed": 0,
+  "failed_step": "dismiss-web-order: assertion alpha-manager is visible",
+  "native_ui_hierarchy_observed": {
+    "dialog_title": "Pixel Launcher isn't responding",
+    "android_resource_ids": [
+      "android:id/aerr_close",
+      "android:id/aerr_wait"
+    ]
+  },
+  "device_logcat_observed": {
+    "timestamp": "2026-12-31 22:28:47.705 UTC",
+    "message": "Displayed io.orderflow.qa/.MainActivity for user 0: +1s616ms"
+  },
+  "screenshot": "hosted-53048245065-launcher-anr.png",
+  "diagnosis": "Hosted Android Google APIs Pixel Launcher ANR over normally displayed OrderFlow login. App login controls visible behind modal; native case genuinely failed and matrix was not reached. No passing verdict inferred.",
+  "patch": "Hosted Android API 34 AOSP default image with smaller profile and explicit memory/cores; bounded synthetic app login readiness gate preserves hierarchy, screenshot and classification; no retry or dialog suppression. Hosted rerun required."
+}

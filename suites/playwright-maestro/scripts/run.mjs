@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import net from 'node:net';
 import { fileURLToPath } from 'node:url';
+import {nativeReadiness} from './native-readiness.mjs';
 
 const suite = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = path.resolve(suite, '..', '..');
@@ -89,6 +90,13 @@ try {
     cmd(adb, ['-s', serial, 'install', '-r', apk]);
     // Only the explicitly selected disposable emulator and only the synthetic app are touched.
     environment.ORDERFLOW_ANDROID_SERIAL = serial;
+    const readiness = await nativeReadiness(adb,serial,outputDir,environment);
+    fs.writeFileSync(path.join(outputDir,'native-readiness-summary.json'), JSON.stringify(readiness,null,2)+'\n');
+    if(readiness.classification!=='READY'){
+      const verdict=readiness.classification==='APP_STARTUP_FAILURE'?'FAIL':'BLOCKED';
+      writeSummary(verdict,{phase:'native-startup-readiness',executed:0,reason:readiness.classification,readiness,note:'No native test case executed; preflight captured hierarchy and screenshot.'});
+      throw new Error('Native startup readiness failed: '+readiness.classification);
+    }
   }
   temp = fs.mkdtempSync(path.join(os.tmpdir(), 'orderflow-maestro-'));
   const db = path.join(temp, 'fixture.sqlite');

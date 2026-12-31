@@ -14,3 +14,7 @@ All records, IDs and credentials are synthetic. No employer/client material is i
 ## Expanded matrix (UTC 2026-12-31 22:17)
 
 The new [matrix inventory](matrix-inventory.csv) contains 216 unique parameterized cases, 198 requiring a real native emulator and 18 browser/API. The 18 browser/API cases actually ran and passed (see `web-matrix-junit.xml` and `web-matrix-summary.json`). All 198 additional native cases remain NOT_EXECUTED in this local report; prior native smoke evidence above remains unchanged. See `matrix-expansion-summary.json` and [MATRIX.md](../MATRIX.md).
+
+## Hosted failure diagnosis (run 53048245065)
+
+The web job succeeded, native smoke failed before the matrix, and the artifact proves an Android **Pixel Launcher ANR** overlay over the actual OrderFlow login. See `hosted-53048245065-failure.json` and `hosted-53048245065-launcher-anr.png`. This failure is retained; the AOSP/readiness fix requires a new hosted execution to establish success.
