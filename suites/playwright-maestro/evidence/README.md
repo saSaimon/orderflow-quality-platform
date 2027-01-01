@@ -22,3 +22,7 @@ The web job succeeded, native smoke failed before the matrix, and the artifact p
 ## Corrected hosted verification (run 53049213282)
 
 Legacy native 1/1 and expanded native subset 4/4 passed; actual selected IDs are XM-020, XM-091, XM-109, XM-181. The five native Maestro flow JUnit files (XM-109 has two flows) and Playwright JUnit evidence are saved alongside `hosted-53049213282-success.json`. Remaining native matrix cases are not represented as passed.
+
+## Full current-source hosted native matrix (run 53068296701)
+
+All 198 exact cross-surface logical cases passed across 11 isolated AOSP shards. Independently verified all Playwright case IDs and 216 successful native Maestro JUnit attachments (constituent flows, not additional cases). See [raw XML and case reconciliation](hosted-full-53068296701/). The earlier full campaign [53054415080](hosted-full-53054415080/) remains immutable. 18 browser/API cases were executed separately.
