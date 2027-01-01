@@ -55,3 +55,5 @@ gh run download <run-id> --repo saSaimon/orderflow-quality-platform --name walke
 ```
 
 [Actual targeted retest 53054817666](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53054817666) passed 109/109 selected cases. The original 110 passes and exact 109 targeted passes reconcile the 219 distinct IDs observed passing across both environments; not a single full clean run. See [case reconciliation](evidence/hosted-full-53054817666/reconciliation.json).
+
+**Complete single-campaign AOSP rerun:** [53060066849](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53060066849) 219/219 on the same source and lean AOSP 34 image family in four independent shards. This is no longer merely a cross-run reconciliation. Original 110 PASS/54 FAIL/55 NOT_RUN and the 109 targeted retest remain unchanged. [Verified aggregate and raw reports](../../evidence/hosted-native-53060066849/).

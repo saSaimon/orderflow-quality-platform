@@ -77,3 +77,5 @@ python3 suites/appium-selenium/aggregate_risk_shards.py --artifacts shard-artifa
 ```
 
 Aggregate validates suite/shard metadata, manifest digest, exact selected IDs, no duplicate or off-shard executed IDs, observed verdicts and summary arithmetic. It emits per-suite PASS/FAIL/NOT_RUN totals and exact case IDs; BLOCKED is included in NOT_RUN and tracked separately as an infrastructure attempt. Missing artifacts or failed setups remain NOT_RUN and fail the complete-pass gate. The aggregate is produced even for partial or failed shards where the workflow remains able to run. Case-ID partitioning and aggregation unit fixtures were locally validated; no full hosted execution is implied by that validation.
+
+**Complete AOSP hosted rerun:** [53060066849](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53060066849) 219/219 exact case IDs and 219/219 actual JUnit pass; four isolated shards on source 0c1ef6d. [Aggregate + raw shard proof](../../evidence/hosted-native-53060066849/).

@@ -40,3 +40,7 @@ A PASS requires one actual non-retried Playwright pass, exactly the expected one
 The scripts are unit-tested using artificial result fixtures, clearly separate from real execution evidence. In addition, the actual corrected hosted four-case native result was parsed: four PASS and 194 NOT_RUN, correctly failing a full-matrix completion gate. Unit fixtures do not constitute native execution.
 
 Until the optional full workflow is actually dispatched and finished, the existing verified evidence remains the selected four native cases plus legacy native journey; the remaining 194 native matrix IDs are not yet executed in the corrected hosted campaign.
+
+## Executed full matrix
+
+[Hosted campaign 53054415080](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53054415080) completed 198/198 cross-case passes across eleven shards. [Exact aggregate, verification and 216 genuine native JUnit attachments](evidence/hosted-full-53054415080/). Immutable source bfa9b297 precedes correction of two web races; a distinct [post-fix campaign](https://github.com/saSaimon/orderflow-quality-platform/actions/runs/53068296701) is scheduled independently. Earlier selected-only note above is historical.
